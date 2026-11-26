@@ -1,32 +1,47 @@
-const submitButton = document.querySelector('#submitbt');
-const emailInput = document.querySelector('#email');
-const passwordInput = document.querySelector('#password');
-const confirmPasswordInput = document.querySelector('#confirm_password');
-const form = document.querySelector('#formregistro');
+const form = document.querySelector('#formaccesibilidad');
+const esconderLogo = document.querySelector('#esconderlogo');
+const btnRestablecer = document.querySelector('#restablecer');
+const modoClaro = document.querySelector('#modooscuro');
+const modoOscuro = document.querySelector('#modoclaro');
+const tamanioFuente = document.querySelector('#tamaniofuente');
+const contrasteAlto = document.querySelector('#contrastealto');
 
-if (!form) {
-    console.error('No se encontró el formulario #formregistro');
-} else{
+if (!form || !esconderLogo) {
+    console.error('No se encontró el formulario o la opción para esconder el logo.');
+} else {
+    esconderLogo.checked = window.preferencias.esconderlogo;
+    modoClaro.checked = !window.preferencias.modooscuro;
+    modoOscuro.checked = window.preferencias.modooscuro;
+    tamanioFuente.value = window.preferencias.tamaniofuente;
+    contrasteAlto.checked = window.preferencias.contrastealto;
+
     form.addEventListener('submit', (event) => {
-    //enviar a bbdd
-    if(!emailInput || !passwordInput || !confirmPasswordInput) {
-        event.preventDefault(); // Evita que el formulario se envíe automáticamente
-        console.error('No se encontraron los campos de entrada requeridos.');
-        return;
-    } else if (passwordInput.value !== confirmPasswordInput.value) {
-        event.preventDefault(); // Evita que el formulario se envíe automáticamente
-        alert('Las contraseñas no coinciden. Por favor, inténtelo de nuevo.');
-        return;
-    } else {
-        event.preventDefault(); //esto de momento hasta que tengamos el procesar.php
-        window.preferencias[1] = {
-            esconderlogo: document.querySelector('#esconderlogo').checked,
-            modooscuro: document.querySelector('#modooscuro').checked,
-            tamaniofuente: document.querySelector('input[name="tamaniofuente"]:checked').value,
-            contrastealto: document.querySelector('#contrastealto').checked
+        event.preventDefault();
+
+        window.preferencias = {
+            ...window.preferencias,
+            esconderlogo: esconderLogo.checked,
+            modooscuro: modoOscuro.checked,
+            tamaniofuente: tamanioFuente.value,
+            contrastealto: contrasteAlto.checked
         };
-        alert('Registro exitoso.');
-        return;
+        window.aplicarPreferencias();
+
+        try {
+            localStorage.setItem('preferencias', JSON.stringify(window.preferencias));
+        } catch (error) {
+            console.error('No se pudieron guardar las preferencias:', error);
+        }
+    });
+
+    if (btnRestablecer) {
+        btnRestablecer.addEventListener('click', () => {
+            window.restablecerPreferencias();
+            esconderLogo.checked = window.preferencias.esconderlogo;
+            modoClaro.checked = true;
+            modoOscuro.checked = false;
+            tamanioFuente.value = window.preferencias.tamaniofuente;
+            contrasteAlto.checked = window.preferencias.contrastealto;
+        });
     }
-});
 }

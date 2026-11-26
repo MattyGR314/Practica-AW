@@ -311,3 +311,118 @@ li a {
         padding: 0.25rem;
     }
 }
+
+body.modo-oscuro {
+    background-image: none;
+    background-color: #121212;
+    color: #eeeeee;
+}
+
+body.modo-oscuro * {
+    color: inherit;
+    text-shadow: none;
+}
+
+body.modo-oscuro .header,
+body.modo-oscuro .footer {
+    background-color: #1d3326;
+}
+
+body.modo-oscuro #main-menu {
+    background-color: #26362c;
+    border-color: #536458;
+}
+
+body.modo-oscuro main,
+body.modo-oscuro .container,
+body.modo-oscuro form,
+body.modo-oscuro .lista,
+body.modo-oscuro .lista-con-imagen,
+body.modo-oscuro .cursoinfo,
+body.modo-oscuro .containertressecciones,
+body.modo-oscuro .divaccesibilidad {
+    background-color: #242424;
+    border-color: #505050;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.35);
+}
+
+body.modo-oscuro input:not([type="checkbox"]):not([type="radio"]),
+body.modo-oscuro textarea,
+body.modo-oscuro select {
+    background-color: #333333;
+    border-color: #777777;
+    color: #eeeeee;
+    color-scheme: dark;
+}
+
+body.modo-oscuro input::placeholder {
+    color: #cccccc;
+}
+
+body.modo-oscuro .breadcrumb-item + .breadcrumb-item::before {
+    color: #cccccc;
+}
+
+body.contraste-alto {
+    background-image: none;
+    background-color: #000000;
+    color: #ffffff;
+}
+
+body.contraste-alto * {
+    color: inherit;
+    text-shadow: none;
+}
+
+body.contraste-alto .header,
+body.contraste-alto .footer,
+body.contraste-alto #main-menu,
+body.contraste-alto main,
+body.contraste-alto .container,
+body.contraste-alto form,
+body.contraste-alto .lista,
+body.contraste-alto .lista-con-imagen,
+body.contraste-alto .cursoinfo,
+body.contraste-alto .containertressecciones,
+body.contraste-alto .divaccesibilidad {
+    background-color: #000000;
+    border: 2px solid #ffffff;
+    box-shadow: none;
+}
+
+body.contraste-alto a {
+    color: #00ffff;
+    text-decoration: underline;
+}
+
+body.contraste-alto button,
+body.contraste-alto input[type="button"],
+body.contraste-alto input[type="submit"] {
+    background-color: #ffff00;
+    border: 2px solid #ffffff;
+    color: #000000;
+    text-shadow: none;
+}
+
+body.contraste-alto input:not([type="checkbox"]):not([type="radio"]),
+body.contraste-alto textarea,
+body.contraste-alto select {
+    background-color: #000000;
+    border: 2px solid #ffffff;
+    color: #ffffff;
+    color-scheme: dark;
+}
+
+body.contraste-alto input[type="checkbox"],
+body.contraste-alto input[type="radio"] {
+    accent-color: #ffff00;
+}
+
+body.contraste-alto :focus-visible {
+    outline: 3px solid #ffff00 !important;
+    outline-offset: 3px;
+}
+
+body.contraste-alto .breadcrumb-item + .breadcrumb-item::before {
+    color: #ffffff;
+}

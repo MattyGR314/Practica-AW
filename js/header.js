@@ -13,6 +13,18 @@ if (!headerContainer) {
         .then(html => {
             headerContainer.innerHTML = html;
 
+            if (typeof window.aplicarPreferencias === 'function') {
+                window.aplicarPreferencias();
+            } else {
+                const preferenciasScript = document.createElement('script');
+                preferenciasScript.src = '../js/General/preferencias.js';
+                preferenciasScript.onload = () => window.aplicarPreferencias();
+                preferenciasScript.onerror = () => {
+                    console.error('No se pudo cargar js/General/preferencias.js.');
+                };
+                document.body.appendChild(preferenciasScript);
+            }
+
             const menuScript = document.createElement('script');
             menuScript.src = '../js/menu.js';
             menuScript.onerror = () => {

@@ -119,7 +119,7 @@ form{
     }
 }
 
-.modo-oscuro{
+div.modo-oscuro{
     display: flex;
     flex-direction: row;
 
