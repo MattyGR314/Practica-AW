@@ -7,7 +7,7 @@ const db = mysqkl.createConnection({
     host: 'localhost',
     user: 'root',
     password: '',
-    database: 'AWBBDD'
+    database: 'aw_practica'
 });
 
 //por si da error

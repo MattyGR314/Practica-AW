@@ -1,8 +1,8 @@
 li button,
 .barrabusqueda > button,
 .containertressecciones > button {
-    background-color: #2c5f47c4;
-    color: #dce1ded3;
+    background-color: var(--old-green);
+    color: var(--peach-blush);
     border: none;
     padding: 0.5rem 1rem;
     border-radius: 5px;
@@ -11,7 +11,7 @@ li button,
 }
 
 li button:hover {
-    background-color: #163c2ac4;
+    background-color: var(--dark-green-soft);
     transform: translateY(2px);
 }
 
@@ -22,7 +22,7 @@ li{
     align-items: center;
     gap: 1rem;
     padding: 0.5rem 1rem;
-    /*border-bottom: 1px solid #2c5f47c4;*/
+    /* Border removed for the list layout */
 }
 
 .cursoinfo{
@@ -31,13 +31,13 @@ li{
     align-items: start;
     max-width: 1000px;
     margin: 0.5rem auto;
-    background-color: #dce1ded3;
+    background-color: var(--old-green);
     padding: 1.5rem;
     border-radius: 12px;
-    border-color:#b59d3f;
+    border-color: var(--true-red);
     border-width: 20px;
-    box-shadow: 0 4px 12px rgba(24, 61, 36, 0.833);
-    color : #2c5f47;
+    box-shadow: 0 4px 12px rgba(18, 55, 42, 0.35);
+    color : var(--dark-green);
     img{
         width: 100%;
         max-width: 600px;
@@ -50,17 +50,17 @@ li{
     }
 
     button{
-        background-color: #a38922;
-        color: #dce1ded3;
-        border: #87721f;
+        background-color: var(--true-red);
+        color: var(--peach-blush);
+        border: 1px solid var(--true-red-dark);
         padding: 0.5rem 1rem;
         border-radius: 5px;
         cursor: pointer;
     }
 
     button:hover{
-        background-color: #7c6b0a;
-        color: #d9d8d2;
+        background-color: var(--true-red-dark);
+        color: var(--peach-blush);
     }
 }
 
@@ -74,28 +74,28 @@ li{
     height: auto;
     box-sizing: border-box;
     margin: 2rem auto;
-    background-color: #9cc5a1d4;
+    background-color: var(--dark-green);
     padding: 0.5rem;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(24, 61, 36, 0.833);
-    color : #dce1de;
-    text-shadow: #2c5f47 4px 4px 8px;
+    box-shadow: 0 4px 12px rgba(18, 55, 42, 0.35);
+    color : var(--dark-green);
+    text-shadow: none;
 
     button{
-        background-color: #a38922;
-        color: #dce1ded3;
-        border: #87721f;
+        background-color: var(--true-red);
+        color: var(--peach-blush);
+        border: 1px solid var(--true-red-dark);
         padding: 0.5rem 1rem;
         border-radius: 5px;
         cursor: pointer;
         box-shadow: none;
         font-weight: bold;
-        box-shadow:  2px 2px 2px #7c6b0a, -2px 2px 2px #7c6b0a;
+        box-shadow: 2px 2px 2px var(--true-red-dark), -2px 2px 2px var(--true-red-dark);
         transition: transform 0.2s ease;
     }
     button:hover {
-        background-color: #7c6b0a;
-        color: #d9d8d2;
+        background-color: var(--true-red-dark);
+        color: var(--peach-blush);
         transform: translateY(1px);
     }
 }
@@ -115,7 +115,7 @@ li{
     max-width: 90%;
     min-width: 10px;
     button:hover{
-        background-color: #7c6b0a;
+        background-color: var(--true-red-dark);
         transform: translateY(1px);
 
     }
@@ -173,13 +173,13 @@ li{
     width: min(100% - 2rem, 1000px);
     box-sizing: border-box;
     margin: 2rem auto;
-    background-color: #dce1de8f;
+    background-color: var(--old-green);
     padding: 1.5rem;
     border-radius: 12px;
-    border-color:#b59d3f;
+    border-color: var(--true-red);
     border-width: 20px;
-    box-shadow: 0 4px 12px rgba(24, 61, 36, 0.833);
-    color : #2c5f47;
+    box-shadow: 0 4px 12px rgba(18, 55, 42, 0.35);
+    color : var(--dark-green);
 
     .imagen{
         width: clamp(4rem, 20vw, 9rem);
@@ -225,15 +225,15 @@ li{
     gap: 0.75rem;
 
     button{
-        background-color: #a38922;
-        color: #dce1de;
-        border: #87721f;
+        background-color: var(--true-red);
+        color: var(--peach-blush);
+        border: 1px solid var(--true-red-dark);
         padding: 0.5rem 1rem;
         border-radius: 5px;
         cursor: pointer;
         box-shadow: none;
         font-weight: bold;
-        box-shadow:  1px 1px 1px #7c6b0a, -1px 1px 1px #7c6b0a;
+        box-shadow: 1px 1px 1px var(--true-red-dark), -1px 1px 1px var(--true-red-dark);
     }
 
 }
@@ -247,11 +247,11 @@ li{
     box-sizing: border-box;
     width: 100%;
     padding: clamp(0.5rem, 2vw, 1rem) clamp(0.5rem, 2vw, 1rem);
-    background-color: #dce1de8f;
+    background-color: var(--old-green);
     border-radius: 12px;
-    border-color:#b59d3f;
+    border-color: var(--true-red);
     border-width: 20px;
-    box-shadow: 0 2px 15px rgba(16, 46, 25, 0.675);
+    box-shadow: 0 2px 15px rgba(18, 55, 42, 0.35);
 
     .info {
         display: flex;
@@ -269,9 +269,9 @@ li{
         gap: 0.75rem;
 
         button {
-            background-color: #a38922;
-            color: #dce1de;
-            border: #87721f;
+            background-color: var(--true-red);
+            color: var(--peach-blush);
+            border: 1px solid var(--true-red-dark);
             padding: 0.5rem 1rem;
             border-radius: 5px;
             cursor: pointer;
@@ -280,8 +280,8 @@ li{
         }
 
         button:hover {
-        background-color: #7c6b0a;
-        color: #d9d8d2;
+        background-color: var(--true-red-dark);
+        color: var(--peach-blush);
         }
     }
 }
@@ -412,7 +412,7 @@ li{
 body{
     font-family: 'Manrope', sans-serif;
     text-align: center;
-    color: #2c5f47;
+    color: var(--dark-green);
 }
 
 .listadocentes{
@@ -422,7 +422,7 @@ body{
     align-items: start;
     width: min(100%, 70rem);
     margin: 2rem auto;
-    background-color: #dce1de00;
+    background-color: transparent;
     padding: clamp(0.5rem, 3vw, 1.5rem);
 
     .imagen{
@@ -445,10 +445,10 @@ body{
     box-sizing: border-box;
     width: 100%;
     padding: clamp(0.5rem, 2vw, 1rem) clamp(0.5rem, 2vw, 1rem);
-    background-color: #dce1de8f;
+    background-color: var(--old-green);
     border-radius: 12px;
-    border-color:#b59d3f;
+    border-color: var(--true-red);
     border-width: 20px;
-    box-shadow: 0 2px 15px rgba(16, 46, 25, 0.675);
+    box-shadow: 0 2px 15px rgba(18, 55, 42, 0.35);
     }
 }
