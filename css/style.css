@@ -1,17 +1,17 @@
  :root {
-    --dark-green: #12372A;
-    --dark-green-soft: #1E4D3A;
-    --peach-blush: #FFD1C1;
-    --peach-blush-soft: rgba(255, 209, 193, 0.82);
-    --old-green: rgba(184, 214, 188, 0.88);
-    --black-c: #000000;
-    --true-red: #D50032;
-    --true-red-dark: #A90027;
+     --dark-green: #072947;
+     --dark-green-soft: #0A3557;
+     --peach-blush: #FEFEFE;
+     --peach-blush-soft: rgba(254, 254, 254, 0.82);
+     --old-green: #FEFEFE;
+     --black-c: #072947;
+     --true-red: #D90611;
+     --true-red-dark: #A7040C;
 }
 
 body {
     font-family: 'Poppins', sans-serif;
-    background-image: url('../img/FondoGlass5.png');
+    background-image: none;
     background-attachment: fixed;
     background-repeat: no-repeat;
     background-size: cover;
@@ -108,7 +108,71 @@ nav > ul{
     border-radius: 12px;
     border-color: var(--true-red);
     border-width: 20px;
-    box-shadow: 0 2px 15px rgba(18, 55, 42, 0.35);
+    box-shadow: 0 2px 15px rgba(7, 41, 71, 0.35);
+}
+
+.container.index{
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 2rem;
+    margin-top: 2rem;
+    height: auto;
+}
+
+.container.banner {
+    display: flex;
+    background-color: var(--dark-green);
+    border: 0;
+    border: 2px solid var(--true-red);
+    border-radius: 0px, 0px, 0px, 0px;
+    color: var(--peach-blush);
+    width: 100%;
+    margin: 0;
+    height: clamp(4.5rem, 8vw, 7rem);
+    align-items: stretch;
+    box-sizing: border-box;
+    box-shadow: none;
+    position: static;
+    top: 0;
+    align-self: flex-start;
+}
+
+.container.banner .banner-logo {
+    order: 1;
+    width: 24%;
+    height: 100%;
+    object-fit: contain;
+    background-color: var(--dark-green);
+    flex-shrink: 0;
+    border-radius: 20px 0px 0px 20px;
+}
+
+.container.banner .banner-image {
+    order: 2;
+    width: 76%;
+    height: 100%;
+    object-fit: contain;
+    object-position: right center;
+    background-color: var(--dark-green);
+    margin-left: auto;
+    border-radius: 0px 20px 20px 0px;
+}
+
+@media (max-width: 576px) {
+    .container.banner {
+        flex-direction: row;
+    }
+
+    .container.banner .banner-logo {
+        width: 35%;
+        order: 1;
+    }
+
+    .container.banner .banner-image {
+        width: 65%;
+        order: 2;
+    }
 }
 
 main {
@@ -160,7 +224,7 @@ main {
 }
 
 .menu-button:hover {
-    background-color: rgba(30, 77, 58, 0.55);
+    background-color: rgba(254, 254, 254, 0.18);
     text-shadow: none;
     color: var(--peach-blush);
     transform: translateY(2px);
@@ -214,7 +278,7 @@ main {
 
 #main-menu li:hover,
 #barra-principal li:hover {
-    background-color: rgba(30, 77, 58, 0.55);
+    background-color: rgba(254, 254, 254, 0.18);
     text-shadow: none;
     transform: translateY(2px);
 }

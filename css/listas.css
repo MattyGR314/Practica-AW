@@ -1,8 +1,8 @@
 li button,
 .barrabusqueda > button,
 .containertressecciones > button {
-    background-color: var(--old-green);
-    color: var(--peach-blush);
+    background-color: var(--true-red);
+    color: #FEFEFE;
     border: none;
     padding: 0.5rem 1rem;
     border-radius: 5px;
@@ -11,7 +11,7 @@ li button,
 }
 
 li button:hover {
-    background-color: var(--dark-green-soft);
+    background-color: var(--true-red-dark);
     transform: translateY(2px);
 }
 
@@ -36,7 +36,7 @@ li{
     border-radius: 12px;
     border-color: var(--true-red);
     border-width: 20px;
-    box-shadow: 0 4px 12px rgba(18, 55, 42, 0.35);
+    box-shadow: 0 4px 12px rgba(7, 41, 71, 0.35);
     color : var(--dark-green);
     img{
         width: 100%;
@@ -77,7 +77,7 @@ li{
     background-color: var(--dark-green);
     padding: 0.5rem;
     border-radius: 12px;
-    box-shadow: 0 4px 12px rgba(18, 55, 42, 0.35);
+    box-shadow: 0 4px 12px rgba(7, 41, 71, 0.35);
     color : var(--dark-green);
     text-shadow: none;
 
@@ -104,6 +104,7 @@ li{
     justify-self: start;
     white-space: nowrap;
     margin-left: 1rem;
+    color: var(--peach-blush);
 }
 
 .barrabusqueda {
@@ -178,7 +179,7 @@ li{
     border-radius: 12px;
     border-color: var(--true-red);
     border-width: 20px;
-    box-shadow: 0 4px 12px rgba(18, 55, 42, 0.35);
+    box-shadow: 0 4px 12px rgba(7, 41, 71, 0.35);
     color : var(--dark-green);
 
     .imagen{
@@ -251,7 +252,7 @@ li{
     border-radius: 12px;
     border-color: var(--true-red);
     border-width: 20px;
-    box-shadow: 0 2px 15px rgba(18, 55, 42, 0.35);
+    box-shadow: 0 2px 15px rgba(7, 41, 71, 0.35);
 
     .info {
         display: flex;
@@ -449,6 +450,6 @@ body{
     border-radius: 12px;
     border-color: var(--true-red);
     border-width: 20px;
-    box-shadow: 0 2px 15px rgba(18, 55, 42, 0.35);
+    box-shadow: 0 2px 15px rgba(7, 41, 71, 0.35);
     }
 }

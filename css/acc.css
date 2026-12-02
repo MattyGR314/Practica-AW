@@ -7,10 +7,10 @@
     height: auto;
     padding: 2rem;
     background-color: var(--old-green);
-    box-shadow: 0 2px 15px rgba(18, 55, 42, 0.35);
+    box-shadow: 0 2px 15px rgba(7, 41, 71, 0.35);
     font-weight: normal;
     font-size: clamp(0.7rem, 2.5vw, 1rem);
-    text-shadow: rgba(18, 55, 42, 0.5) 1px 1px 2px;
+    text-shadow: rgba(7, 41, 71, 0.5) 1px 1px 2px;
 
     
     p{
@@ -73,15 +73,14 @@
 
 body {
     font-family: "Roboto", sans-serif;
-    /*background-image: url('../img/banner.png');*/
-    background-color: var(--peach-blush);
+    background-image: none;
+    background-color: #FEFEFE;
     margin: 0;
     min-height: 100vh;
 }
 
 form{
-    display: block
-    ;
+    display: block;
     place-items: center;
     align-self: center;
     align-self: center;
@@ -93,10 +92,10 @@ form{
     margin: 2rem auto;
     padding: 2rem;
     background-color: var(--old-green);
-    box-shadow: 0 2px 15px rgba(18, 55, 42, 0.35);
+    box-shadow: 0 2px 15px rgba(7, 41, 71, 0.35);
     font-weight: normal;
     font-size: clamp(0.7rem, 2.5vw, 1rem);
-    text-shadow: rgba(18, 55, 42, 0.5) 1px 1px 2px;
+    text-shadow: rgba(7, 41, 71, 0.5)  1px 1px 2px;
 
     > button{
         background-color: var(--true-red);
