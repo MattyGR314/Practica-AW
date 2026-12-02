@@ -1,69 +1,48 @@
+require('dotenv').config(); //convierte el .env en variables de entorno
+
 const express = require('express');
 const path = require('path');
 const morgan = require('morgan');
 const cookieParser = require('cookie-parser');
-const fs = require('fs');
+const apiRoutes = require('./routes/api');
+const pageRoutes = require('./routes/pages');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-/* ======================
-     MIDDLEWARES
-   ====================== */
-app.use(morgan('dev'));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
-app.use(cookieParser());
-
-/* ======================
-     STATIC FILES
-   ====================== */
-app.use(express.static(path.join(__dirname, 'public')));
-
-/* ======================
-     VIEW ENGINE
-   ====================== */
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
 
-/* ======================
-     CARGA INICIAL DE DATOS (JSON)
-	 si procede
-   ====================== */
+app.use(morgan('dev')); //mostrar peticiones en la consola
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
+app.use(express.static(path.join(__dirname, 'public')));    //para coger directamente los archivos de public (como el css o las imgenes)
 
+app.get('/', (req, res) => {
+    res.redirect('/General/index.html');
+});
 
-// Array en memoria
-app.locals.personal = data.personal;
-
-/* ======================
-     ROUTES
-   ====================== */
-const apiRoutes = require('./routes/api');
-
+app.use(pageRoutes);
 app.use('/api', apiRoutes);
 
-/* ======================
-     ERROR HANDLING
-   ====================== */
-
-// 404
-app.use((req, res, next) => {
+app.use((req, res) => {
     res.status(404).render('error', {
-        message: 'Página no encontrada....'
+        message: 'Página no encontrada.'
     });
 });
 
-// 500
 app.use((err, req, res, next) => {
     console.error(err.stack);
     res.status(500).render('error', {
-        message: 'Error interno del servidor...'
+        message: 'Error interno del servidor.'
     });
 });
 
-/* ======================
-   SERVER
-   ====================== */
-app.listen(PORT, () => {
-    console.log(`Biblioteca UCM en ejecución en at http://localhost:${PORT}`);
-});
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(`Servidor en http://localhost:${PORT}`);
+    });
+}
+
+module.exports = app;
