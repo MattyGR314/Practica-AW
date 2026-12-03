@@ -151,11 +151,46 @@ li{
 }
 
 .botones #lista-botones > li > button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.75rem;
     width: 100%;
-    min-height: 4rem;
+    min-height: 5rem;
     flex: 1;
+    padding: 0.75rem 1rem;
+    background-color: #FFFFFF;
+    color: var(--dark-green);
+    border: 2px solid var(--true-red);
+    border-radius: 8px;
     box-shadow: none;
     font-weight: bold;
+    text-align: left;
+}
+
+.botones #lista-botones > li > button:hover {
+    background-color: #FFFFFF;
+    color: var(--dark-green);
+    border-color: var(--true-red-dark);
+    transform: translateY(1px);
+}
+
+.botones #lista-botones > li > button:focus-visible {
+    outline: 3px solid var(--true-red);
+    outline-offset: 3px;
+}
+
+.botones #lista-botones .botonesadmin {
+    width: clamp(2.75rem, 8vw, 4rem);
+    height: clamp(2.75rem, 8vw, 4rem);
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+
+@media (max-width: 576px) {
+    .botones #lista-botones {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 #header #barra-principal li,

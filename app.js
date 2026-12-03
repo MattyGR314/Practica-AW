@@ -4,8 +4,7 @@ const express = require('express');
 const path = require('path');
 const morgan = require('morgan');
 const cookieParser = require('cookie-parser');
-const apiRoutes = require('./routes/api');
-const pageRoutes = require('./routes/pages');
+const apiRoutes = require('./routes/api.js');
 const mariadb = require('mariadb');
 
 const app = express();
@@ -30,11 +29,17 @@ app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));    //para coger directamente los archivos de public (como el css o las imgenes)
 
 app.get('/', (req, res) => {
-    res.redirect('/General/index.html');
+    res.redirect('/index');
 });
 
-app.use(pageRoutes);
+app.use('/administracion', require('./routes/AdministracionRouter.js', app.locals.db));
+app.use('/aulas', require('./routes/aulasRouter.js', app.locals.db));
+app.use('/docentes', require('./routes/docentesRouter.js', app.locals.db));
+app.use('/usuarios', require('./routes/usuariosRouter.js', app.locals.db));
+app.use('/cursos', require('./routes/cursosRouter.js', app.locals.db));
+app.use('/matriculas', require('./routes/matriculasRouter.js', app.locals.db));
 app.use('/api', apiRoutes);
+app.use('/' , require('./routes/GeneralRouter.js', app.locals.db));
 
 app.use((req, res) => {
     res.status(404).render('error', {

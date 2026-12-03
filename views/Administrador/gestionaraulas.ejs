@@ -14,8 +14,8 @@
 
     <nav class ="migas" aria-label="Migas de pan">
         <ul class="breadcrumb">
-            <li class="breadcrumb-item"><a href="../General/index.html">Inicio</a></li>
-            <li class="breadcrumb-item"><a href="administracion.html">Administración</a></li>
+            <li class="breadcrumb-item"><a href="/index">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/administracion">Administración</a></li>
             <li class="breadcrumb-item">Gestionar Aulas</li>
         </ul>
     </nav>
@@ -31,7 +31,7 @@
         <button type="button" class="boton-crear" onclick="window.location.href='../General/registroaula.html'">Crear Aula</button>
     </div>
 
-    <ul class="listaadmin" id="listaaulas">
+    <ul class="listaadmin" id="listaaulas" data-aulas="<%= aulas %>">
    <!--     <li>
             <div class="lista">
                 <h3>Id: 1</h3>
@@ -42,7 +42,7 @@
                     <li>Equipamiento: Proyector, Computadoras</li>
                     <li>Estado: Disponible</li>
                     <div class="botonesadmin">
-                        <button type="button" onclick="window.location.href='editaraula.html'">Editar</button>
+                        <button type="button" onclick="window.location.href='/aulas/editar'">Editar</button>
                         <button onclick="window.location.href='dardebaja.html'">Eliminar</button>
                     </div>
                 </ul>
@@ -59,7 +59,7 @@
                     <li>Equipamiento: Proyector, Computadoras</li>
                     <li>Estado: Ocupada</li>
                     <div class="botonesadmin">
-                        <button type="button" onclick="window.location.href='editar-aula.html'">Editar</button>
+                        <button type="button" onclick="window.location.href='/aulas/editar'">Editar</button>
                         <button onclick="window.location.href='dardebaja.html'">Eliminar</button>
                     </div>
                 </ul>

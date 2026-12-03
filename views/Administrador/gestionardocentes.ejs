@@ -13,8 +13,8 @@
 
     <nav class="migas" aria-label="Migas de pan">
         <ul class="breadcrumb">
-            <li class="breadcrumb-item"><a href="../General/index.html">Inicio</a></li>
-            <li class="breadcrumb-item"><a href="administracion.html">Administración</a></li>
+            <li class="breadcrumb-item"><a href="/index">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/administracion">Administración</a></li>
             <li class="breadcrumb-item" aria-current="page">Gestionar Docentes</li>
         </ul>
     </nav>
@@ -25,10 +25,10 @@
             <input type="text" placeholder="Buscar docente..." class="busqueda-docentes">
             <button type="button" class="boton-buscar"><img src="../img/icons/search.svg" alt="Buscar">Buscar</button>
         </nav>
-        <button type="button" class="boton-crear" onclick="window.location.href='../General/registro.html'">Crear Docente</button>
+        <button type="button" class="boton-crear" onclick="window.location.href='/usuarios/registro'">Crear Docente</button>
     </div>
 
-    <ul class="listaadmin" id = "lista-docentes">
+    <ul class="listaadmin" id="lista-docentes" data-docentes="<%= docentes %>">
     <!--    <li>
             <div class="lista lista-con-imagen">
                 <div class="imagen">
@@ -46,7 +46,7 @@
                     </div>
                 </div>
                 <div class="botonesadmin">
-                    <button type="button" onclick="window.location.href='editardocente.html'">Editar</button>
+                    <button type="button" onclick="window.location.href='/docentes/editar'">Editar</button>
                     <button type="button" onclick="window.location.href='dardebaja.html'">Eliminar</button>
                 </div>
             </div>
@@ -68,7 +68,7 @@
                     </div>
                 </div>
                 <div class="botonesadmin">
-                    <button type="button" onclick="window.location.href='editar-docente.html'">Editar</button>
+                    <button type="button" onclick="window.location.href='/docentes/editar'">Editar</button>
                     <button type="button" onclick="window.location.href='dardebaja.html'">Eliminar</button>
                 </div>
             </div>
@@ -80,7 +80,6 @@
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
-    <script src="../js/General/docentes.js"></script>
     <script src="../js/Administrador/gestionardocentes.js"></script>
 </body>
 </html>

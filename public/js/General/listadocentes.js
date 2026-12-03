@@ -2,10 +2,9 @@ const docenteContainer = document.querySelector('#lista-docentes');
 
 if (!docenteContainer) {
     console.error('No se encontró el contenedor #lista-docentes.');
-} else if (!window.docentes) {
-    console.error('No se encontraron datos de docentes.');
 } else {
-    window.docentes.forEach(mostrarDocenteEnLista);   //hace el metodo sobre el array creado en docentes.js
+    const docentes = JSON.parse(docenteContainer.dataset.docentes || '[]');
+    docentes.forEach(mostrarDocenteEnLista);
 }
 
 function mostrarDocenteEnLista(docente) {
@@ -32,9 +31,9 @@ function mostrarDocenteEnLista(docente) {
     nombre.insertBefore(img, nombre.firstChild);
     divinfo.append(nombre);
     //SECCION DE DIVDOCENTE INFO
-    const asignatura = document.createElement('p');
-    asignatura.textContent = `Ubicación: ${docente.asignatura}`;
-    divdocenteinfo.append(asignatura);
+    const especialidad = document.createElement('p');
+    especialidad.textContent = `Especialidad: ${docente.especialidad}`;
+    divdocenteinfo.append(especialidad);
     const correo = document.createElement('p');
     correo.textContent = docente.correo;
     divdocenteinfo.append(correo);
@@ -48,7 +47,7 @@ function mostrarDocenteEnLista(docente) {
     divinfo.append(estado);
     //SECCION DE DIVIMG
     const imagen = document.createElement('img');
-    imagen.src = docente.img;
+    imagen.src = docente.img || '/img/icons/person-vcard.svg';
     imagen.alt = ` ${docente.nombre}`;
     divimagen.append(imagen);
     divlista.append(divimagen);

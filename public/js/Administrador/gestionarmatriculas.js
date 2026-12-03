@@ -2,10 +2,9 @@ const matriculaContainer = document.querySelector('#listamatriculas');
 
 if (!matriculaContainer) {
     console.error('No se encontró el contenedor #listamatriculas.');
-} else if (!window.matriculas) {
-    console.error('No se encontraron datos de matrículas.');
 } else {
-    window.matriculas.forEach(mostrarMatriculaEnLista);   //hace el metodo sobre el array creado en matriculas.js
+    const matriculas = JSON.parse(matriculaContainer.dataset.matriculas || '[]');
+    matriculas.forEach(mostrarMatriculaEnLista);
 }
 
 function mostrarMatriculaEnLista(matricula) {
@@ -29,10 +28,10 @@ function mostrarMatriculaEnLista(matricula) {
     curso.textContent = `Curso: ${matricula.curso}`;
     divinfo.append(curso);
     const fechaMatricula = document.createElement('p');
-    fechaMatricula.textContent = `Fecha de matrícula: ${matricula.FechaMatricula}`;
+    fechaMatricula.textContent = `Fecha de matrícula: ${matricula.fechaMatricula}`;
     divinfo.append(fechaMatricula);
     const estado = document.createElement('p');
-    estado.textContent = `Estado: ${matricula.Estado}`;
+    estado.textContent = `Estado: ${matricula.estado}`;
     divinfo.append(estado);
 
     divlista.append(divinfo);
@@ -41,14 +40,14 @@ function mostrarMatriculaEnLista(matricula) {
     botonEditar.type = 'button';
     botonEditar.textContent = 'Editar';
     botonEditar.addEventListener('click', () => {
-        window.location.href = 'editaraula.html';
+        window.location.href = `/matriculas/editar?id=${matricula.id}`;
     });
 
     const botonEliminar = document.createElement('button');
     botonEliminar.type = 'button';
     botonEliminar.textContent = 'Eliminar';
     botonEliminar.addEventListener('click', () => {
-        window.location.href = 'dardebaja.html';
+        window.location.href = `/matriculas/cancelar?id=${matricula.id}`;
     });
     divbotones.append(botonEliminar);
     divbotones.append(botonEditar);

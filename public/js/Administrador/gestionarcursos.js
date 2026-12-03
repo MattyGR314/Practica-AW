@@ -2,10 +2,9 @@ const cursoContainer = document.querySelector('#listacursos');
 
 if (!cursoContainer) {
     console.error('No se encontró el contenedor #listacursos.');
-} else if (!window.cursos) {
-    console.error('No se encontraron datos de cursos.');
 } else {
-    window.cursos.forEach(mostrarCursoEnLista);
+    const cursos = JSON.parse(cursoContainer.dataset.cursos || '[]');
+    cursos.forEach(mostrarCursoEnLista);
 }
 
 function mostrarCursoEnLista(curso) {
@@ -15,26 +14,31 @@ function mostrarCursoEnLista(curso) {
     const divimg = document.createElement('div');
     const divbotones = document.createElement('div');
 
-    divlista.classList.add('lista');
-    divlista.classList.add('lista-con-imagen');
+    divlista.classList.add('lista', 'lista-con-imagen');
     divinfo.classList.add('info');
     divimg.classList.add('imagen');
     divbotones.classList.add('botonesadmin');
 
-    const imagen = document.createElement('img');
-    imagen.src = curso.img;
-    imagen.alt = `Imagen del curso ${curso.nombre}`;
-    divimg.append(imagen);
+    if (curso.img) {
+        const imagen = document.createElement('img');
+        imagen.src = curso.img;
+        imagen.alt = `Imagen del curso ${curso.nombre}`;
+        divimg.append(imagen);
+        divlista.append(divimg);
+    }
 
     const id = document.createElement('h3');
-    id.textContent = curso.id;
+    id.textContent = `Id: ${curso.id}`;
     divinfo.append(id);
     const nombre = document.createElement('p');
     nombre.textContent = `Nombre: ${curso.nombre}`;
     divinfo.append(nombre);
     const descripcion = document.createElement('p');
-    descripcion.textContent = `Descripción: ${curso.descripcion}`;
+    descripcion.textContent = `Descripción: ${curso.descripcion || 'Sin descripción'}`;
     divinfo.append(descripcion);
+    const docente = document.createElement('p');
+    docente.textContent = `Docente responsable: ${curso.docente}`;
+    divinfo.append(docente);
     const aula = document.createElement('p');
     aula.textContent = `Aula: ${curso.aula}`;
     divinfo.append(aula);
@@ -42,14 +46,14 @@ function mostrarCursoEnLista(curso) {
     fechaInicio.textContent = `Fecha de inicio: ${curso.fechaInicio}`;
     divinfo.append(fechaInicio);
     const fechaFin = document.createElement('p');
-    fechaFin.textContent = `Fecha de fin: ${curso.fechaFin}`;
+    fechaFin.textContent = `Fecha de finalización: ${curso.fechaFin}`;
     divinfo.append(fechaFin);
     const horario = document.createElement('p');
-    horario.textContent = `Horario: ${curso.horario}`;
+    horario.textContent = `Horario: ${curso.horario || 'Sin especificar'}`;
     divinfo.append(horario);
-    const maxPlazas = document.createElement('p');
-    maxPlazas.textContent = `Máximo de plazas: ${curso.maxPlazas}`;
-    divinfo.append(maxPlazas);
+    const plazas = document.createElement('p');
+    plazas.textContent = `Número máximo de plazas: ${curso.maxPlazas}`;
+    divinfo.append(plazas);
     const estado = document.createElement('p');
     estado.textContent = `Estado: ${curso.estado}`;
     divinfo.append(estado);
@@ -58,7 +62,7 @@ function mostrarCursoEnLista(curso) {
     botonEditar.type = 'button';
     botonEditar.textContent = 'Editar';
     botonEditar.addEventListener('click', () => {
-        window.location.href = `editarcurso.html`;
+        window.location.href = `/cursos/editar?id=${curso.id}`;
     });
     divbotones.append(botonEditar);
 
@@ -66,13 +70,11 @@ function mostrarCursoEnLista(curso) {
     botonEliminar.type = 'button';
     botonEliminar.textContent = 'Eliminar';
     botonEliminar.addEventListener('click', () => {
-        window.location.href = `dardebaja.html`;
+        window.location.href = `/cursos/eliminar?id=${curso.id}`;
     });
     divbotones.append(botonEliminar);
 
-    divlista.append(divimg, divinfo, divbotones);
-    divlista.append(divbotones);
+    divlista.append(divinfo, divbotones);
     elemento.append(divlista);
-    //Añado cada cosa de html creada al elemento li y luego ese elemento lo añado al container  
     cursoContainer.append(elemento);
 }

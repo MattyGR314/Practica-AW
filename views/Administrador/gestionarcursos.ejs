@@ -13,8 +13,8 @@
 
     <nav class ="migas" aria-label="Migas de pan">
         <ul class="breadcrumb">
-            <li class="breadcrumb-item"><a href="../General/index.html">Inicio</a></li>
-            <li class="breadcrumb-item"><a href="administracion.html">Administración</a></li>
+            <li class="breadcrumb-item"><a href="/index">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/administracion">Administración</a></li>
             <li class="breadcrumb-item">Gestionar Cursos</li>
         </ul>
     </nav>
@@ -25,10 +25,10 @@
             <input type="text" placeholder="Buscar curso..." class="busqueda-cursos">
             <button type="button" class="boton-buscar"><img src="../img/icons/search.svg" alt="Buscar">Buscar</button>
         </nav>
-        <button type="button" class="boton-crear" onclick="window.location.href='../General/registro.html'">Crear Usuario</button>
+        <button type="button" class="boton-crear" onclick="window.location.href='/usuarios/registro'">Crear Usuario</button>
     </div>
 
-    <ul class="listaadmin" id="listacursos">
+    <ul class="listaadmin" id="listacursos" data-cursos="<%= cursos %>">
 <!--        <li>
             <div class="lista lista-con-imagen">
                 <div class="imagen">
@@ -47,7 +47,7 @@
                     <p>Estado: Activo</p>
                 </div>
                 <div class="botonesadmin">
-                    <button type="button" onclick="window.location.href='editarcurso.html'">Editar</button>
+                    <button type="button" onclick="window.location.href='/cursos/editar'">Editar</button>
                     <button type="button" onclick="window.location.href='dardebaja.html'">Eliminar</button>
                 </div>
             </div>
@@ -59,7 +59,6 @@
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
-    <script src="../js/General/cursos.js"></script>
     <script src="../js/Administrador/gestionarcursos.js"></script>
 </body>
 </html>

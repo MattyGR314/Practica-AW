@@ -402,7 +402,7 @@ li a {
 
 body.modo-oscuro {
     background-image: none;
-    background-color: var(--black-c);
+    background-color: var(--dark-green);
     color: var(--peach-blush);
 }
 
@@ -417,8 +417,8 @@ body.modo-oscuro .footer {
 }
 
 body.modo-oscuro #main-menu {
-    background-color: var(--dark-green-soft);
-    border-color: var(--peach-blush);
+    background-color: var(--dark-green);
+    border-color: transparent;
 }
 
 body.modo-oscuro main,
@@ -429,16 +429,16 @@ body.modo-oscuro .lista-con-imagen,
 body.modo-oscuro .cursoinfo,
 body.modo-oscuro .containertressecciones,
 body.modo-oscuro .divaccesibilidad {
-    background-color: #1A1A1A;
-    border-color: var(--true-red);
-    box-shadow: 0 2px 15px rgba(213, 0, 50, 0.18);
+    background-color: #041A2B;
+    border-color: transparent;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.35);
 }
 
 body.modo-oscuro input:not([type="checkbox"]):not([type="radio"]),
 body.modo-oscuro textarea,
 body.modo-oscuro select {
-    background-color: #262626;
-    border-color: var(--peach-blush);
+    background-color: #041A2B;
+    border-color: transparent;
     color: var(--peach-blush);
     color-scheme: dark;
 }
@@ -448,7 +448,17 @@ body.modo-oscuro input::placeholder {
 }
 
 body.modo-oscuro .breadcrumb-item + .breadcrumb-item::before {
-    color: var(--peach-blush);
+    color: var(--true-red);
+}
+
+body.modo-oscuro input[type="checkbox"],
+body.modo-oscuro input[type="radio"] {
+    accent-color: var(--true-red);
+}
+
+body.modo-oscuro :focus-visible {
+    outline: 2px solid var(--true-red);
+    outline-offset: 2px;
 }
 
 body.contraste-alto {

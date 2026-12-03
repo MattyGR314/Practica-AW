@@ -13,14 +13,14 @@
     
     <nav class ="migas" aria-label="Migas de pan">
         <ul class="breadcrumb">
-            <li class="breadcrumb-item"><a href="../General/index.html">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/index">Inicio</a></li>
             <li class="breadcrumb-item" aria-current="page">Listado de Docentes</li>
         </ul>
     </nav>
 
     <h1>Lista de Docentes</h1>
 
-    <ul class="listadocentes" id="lista-docentes">
+    <ul class="listadocentes" id="lista-docentes" data-docentes="<%= docentes %>">
       <!--  Aqi va la info que está en el código
         -->
     </ul>
@@ -29,7 +29,6 @@
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
-    <script src="../js/General/docentes.js"></script>
     <script src="../js/General/listadocentes.js"></script>
 </body>
 </html>

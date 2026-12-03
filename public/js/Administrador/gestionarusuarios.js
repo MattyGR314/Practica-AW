@@ -2,10 +2,9 @@ const usuarioContainer = document.querySelector('#listausuarios');
 
 if (!usuarioContainer) {
     console.error('No se encontró el contenedor #listausuarios.');
-} else if (!window.usuarios) {
-    console.error('No se encontraron datos de usuarios.');
 } else {
-    window.usuarios.forEach(mostrarUsuarioEnLista);   //hace el metodo sobre el array creado en usuarios.js
+    const usuarios = JSON.parse(usuarioContainer.dataset.usuarios || '[]');
+    usuarios.forEach(mostrarUsuarioEnLista);
 }
 
 function mostrarUsuarioEnLista(usuario) {
@@ -24,9 +23,6 @@ function mostrarUsuarioEnLista(usuario) {
     const nombre = document.createElement('h3');
     nombre.textContent = usuario.nombre;
     divinfo.append(nombre);
-    const asignatura = document.createElement('p');
-    asignatura.textContent = `Contraseña: ${usuario.contraseña}`;
-    divinfo.append(asignatura);
     const correo = document.createElement('p');
     correo.textContent = `Correo: ${usuario.correo}`;
     divinfo.append(correo);
@@ -39,15 +35,15 @@ function mostrarUsuarioEnLista(usuario) {
     const fechaAlta = document.createElement('p');
     fechaAlta.textContent = `Fecha de alta: ${usuario.fechaAlta}`;
     divinfo.append(fechaAlta);
-    const preferenciasAccesibilidad = document.createElement('p');
-    preferenciasAccesibilidad.textContent = `Preferencias de accesibilidad: ${usuario.preferenciasAccesibilidad}`;
-    divinfo.append(preferenciasAccesibilidad);
+    const id = document.createElement('p');
+    id.textContent = `Id: ${usuario.id}`;
+    divinfo.append(id);
 
     const botonEditar = document.createElement('button');
     botonEditar.type = 'button';
     botonEditar.textContent = 'Editar';
     botonEditar.addEventListener('click', () => {
-        window.location.href = 'editarperfil.html';
+        window.location.href = `/usuarios/editar-perfil?id=${usuario.id}`;
     });
     divbotones.append(botonEditar);
 
@@ -55,7 +51,7 @@ function mostrarUsuarioEnLista(usuario) {
     botonEliminar.type = 'button';
     botonEliminar.textContent = 'Eliminar';
     botonEliminar.addEventListener('click', () => {
-        window.location.href = 'dardebaja.html';
+        window.location.href = `/usuarios/eliminar?id=${usuario.id}`;
     });
     divbotones.append(botonEliminar);
 

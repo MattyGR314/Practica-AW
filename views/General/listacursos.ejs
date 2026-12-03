@@ -13,22 +13,21 @@
 
     <nav class ="migas" aria-label="Migas de pan">
         <ul class="breadcrumb">
-            <li class="breadcrumb-item"><a href="../General/index.html">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/index">Inicio</a></li>
             <li class="breadcrumb-item">Listado de Cursos</a></li>
         </ul>
     </nav>
 
     <h1>Lista de Cursos</h1>
 
-    <ol class="lista" id="lista-cursos">
-        <!-- <li><a id="titulo-cursos"href="curso1.html">Curso 1</a><button type="button" onclick="window.location.href='matricula.html'" class="botondorado">Matricularse</button></li>-->
+    <ol class="lista" id="lista-cursos" data-cursos="<%= cursos %>">
+        <!-- <li><a id="titulo-cursos"href="/cursos/curso1">Curso 1</a><button type="button" onclick="window.location.href='/matriculas/crear'" class="botondorado">Matricularse</button></li>-->
     </ol>
 
     <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
-    <script src="../js/General/cursos.js"></script>
     <script src="../js/General/listacursos.js"></script>
 </body>
 </html>

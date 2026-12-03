@@ -2,10 +2,9 @@ const docenteContainer = document.querySelector('#lista-docentes');
 
 if (!docenteContainer) {
     console.error('No se encontró el contenedor #lista-docentes.');
-} else if (!window.docentes) {
-    console.error('No se encontraron datos de docentes.');
 } else {
-    window.docentes.forEach(mostrarDocenteEnLista);   //hace el metodo sobre el array creado en docentes.js
+    const docentes = JSON.parse(docenteContainer.dataset.docentes || '[]');
+    docentes.forEach(mostrarDocenteEnLista);
 }
 
 function mostrarDocenteEnLista(docente) {
@@ -31,9 +30,9 @@ function mostrarDocenteEnLista(docente) {
     const nombre = document.createElement('h3');
     nombre.textContent = docente.nombre;
     divdocenteinfo.append(nombre);
-    const asignatura = document.createElement('p');
-    asignatura.textContent = `Ubicación: ${docente.asignatura}`;
-    divdocenteinfo.append(asignatura);
+    const especialidad = document.createElement('p');
+    especialidad.textContent = `Especialidad: ${docente.especialidad}`;
+    divdocenteinfo.append(especialidad);
     const correo = document.createElement('p');
     correo.textContent = docente.correo;
     divdocenteinfo.append(correo);
@@ -47,21 +46,21 @@ function mostrarDocenteEnLista(docente) {
     divinfo.append(estado);
     //SECCION DE DIVIMG
     const imagen = document.createElement('img');
-    imagen.src = docente.img;
+    imagen.src = docente.img || '/img/icons/person-vcard.svg';
     imagen.alt = ` ${docente.nombre}`;
 
     const botonEditar = document.createElement('button');
     botonEditar.type = 'button';
     botonEditar.textContent = 'Editar';
     botonEditar.addEventListener('click', () => {
-        window.location.href = 'editardocente.html';
+        window.location.href = `/docentes/editar?id=${docente.id}`;
     });
 
     const botonEliminar = document.createElement('button');
     botonEliminar.type = 'button';
     botonEliminar.textContent = 'Eliminar';
     botonEliminar.addEventListener('click', () => {
-        window.location.href = 'dardebaja.html';
+        window.location.href = `/docentes/eliminar?id=${docente.id}`;
     });
     
     divbotones.append(botonEditar);

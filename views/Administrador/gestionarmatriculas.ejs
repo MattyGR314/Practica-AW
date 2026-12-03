@@ -13,8 +13,8 @@
 
     <nav class="migas" aria-label="Migas de pan">
         <ul class="breadcrumb">
-            <li class="breadcrumb-item"><a href="../General/index.html">Inicio</a></li>
-            <li class="breadcrumb-item"><a href="administracion.html">Administración</a></li>
+            <li class="breadcrumb-item"><a href="/index">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/administracion">Administración</a></li>
             <li class="breadcrumb-item" aria-current="page">Gestionar Matrículas</li>
         </ul>
     </nav>
@@ -25,10 +25,10 @@
             <input type="text" placeholder="Buscar matrícula..." class="busqueda-matriculas">
             <button type="button" class="boton-buscar"><img src="../img/icons/search.svg" alt="Buscar">Buscar</button>
         </nav>
-        <button type="button" class="boton-crear" onclick="window.location.href='../General/matricula.html'">Crear Matrícula</button>
+        <button type="button" class="boton-crear" onclick="window.location.href='/matriculas/crear'">Crear Matrícula</button>
     </div>
 
-    <ul class="listaadmin" id="listamatriculas">
+    <ul class="listaadmin" id="listamatriculas" data-matriculas="<%= matriculas %>">
    <!--     <li>
             <div class="lista lista-matricula">
                 <div class="info">
@@ -39,7 +39,7 @@
                     <p>Estado: Activo</p>
                 </div>
                 <div class="botonesadmin">
-                    <button type="button" onclick="window.location.href='editarmatricula.html'">Editar</button>
+                    <button type="button" onclick="window.location.href='/matriculas/editar'">Editar</button>
                     <button type="button" onclick="window.location.href='dardebaja.html'">Eliminar</button>
                 </div>
             </div>
@@ -51,7 +51,6 @@
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
-    <script src="../js/General/matriculas.js"></script>
     <script src="../js/Administrador/gestionarmatriculas.js"></script>
 
 </body>
