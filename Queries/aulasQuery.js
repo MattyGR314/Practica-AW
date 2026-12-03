@@ -9,6 +9,19 @@ async function listarAulas(db) {
     }
 };
 
+async function altaAula(db, nombre, edificio, planta, capacidad, equipamiento) {
+    try {
+        const sql = 'INSERT INTO aulas (nombre, edificio, planta, capacidad, equipamiento, estado) VALUES (?, ?, ?, ?, ?, ?)';
+        const result = await db.query(sql, [nombre, edificio, planta, capacidad, equipamiento, 'activa']);
+        console.log('ID GENERADO:', result.insertId);
+        return result;
+    } catch (error) {
+        console.error('Error dando de alta el aula:', error);
+        throw error;
+    }
+}
+
 module.exports = {
     listarAulas,
+    altaAula
 };

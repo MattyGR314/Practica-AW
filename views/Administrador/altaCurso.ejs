@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../bootstrap-5.1.1-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/form.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Alta de Curso</title>
+</head>
+<body>
+    <div id="header"></div>
+
+    <nav class="migas" aria-label="Migas de pan">
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/index">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/administracion">Administración</a></li>
+            <li class="breadcrumb-item"><a href="/cursos/gestionar">Gestionar Cursos</a></li>
+            <li class="breadcrumb-item" aria-current="page">Alta de Curso</li>
+        </ul>
+    </nav>
+
+    <form action="/cursos/alta" method="post">
+        <h1>Alta de Curso</h1>
+        <div class="form-group">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" maxlength="100" required>
+        </div>
+        <div class="form-group">
+            <label for="descripcion">Descripción:</label>
+            <input type="text" id="descripcion" name="descripcion">
+        </div>
+        <div class="form-group">
+            <label for="id_docente">Docente:</label>
+            <select id="id_docente" name="id_docente" required>
+                <option value="" selected disabled>Selecciona un docente</option>
+                <% docentes.forEach((docente) => { %>
+                    <option value="<%= docente.id %>"><%= docente.nombre %></option>
+                <% }); %>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="id_aula">Aula:</label>
+            <select id="id_aula" name="id_aula" required>
+                <option value="" selected disabled>Selecciona un aula</option>
+                <% aulas.forEach((aula) => { %>
+                    <option value="<%= aula.id_aula %>"><%= aula.nombre %> (capacidad: <%= aula.capacidad %>)</option>
+                <% }); %>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="fecha_inicio">Fecha de inicio:</label>
+            <input type="date" id="fecha_inicio" name="fecha_inicio" required>
+        </div>
+        <div class="form-group">
+            <label for="fecha_fin">Fecha de finalización:</label>
+            <input type="date" id="fecha_fin" name="fecha_fin" required>
+        </div>
+        <div class="form-group">
+            <label for="horario">Horario:</label>
+            <input type="text" id="horario" name="horario" maxlength="100" placeholder="Lunes y miércoles, 10:00-12:00">
+        </div>
+        <div class="form-group">
+            <label for="plazas">Plazas:</label>
+            <input type="number" id="plazas" name="plazas" min="1" required>
+        </div>
+        <div class="form-group">
+            <label for="imagen">Ruta relativa de la imagen (opcional):</label>
+            <input type="text" id="imagen" name="imagen" maxlength="255" placeholder="img/cursos/curso.jpg">
+        </div>
+        <button type="submit">Guardar Curso</button>
+        <button type="button" onclick="window.location.href='/cursos/gestionar'">Volver a Gestionar Cursos</button>
+    </form>
+
+    <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>
+    <div id="footer"></div>
+    <script src="../js/header.js"></script>
+    <script src="../js/footer.js"></script>
+</body>
+</html>

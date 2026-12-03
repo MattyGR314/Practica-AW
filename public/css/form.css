@@ -43,6 +43,15 @@ form input:not([type="checkbox"]):not([type="radio"]){
     border-radius: 5px;
 }
 
+form select{
+    width: min(100%, 32rem);
+    box-sizing: border-box;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+    border: 3px ridge var(--dark-green);
+    border-radius: 5px;
+}
+
 form > button{
     background-color: var(--true-red);
     color: var(--peach-blush);
@@ -81,6 +90,10 @@ form input::placeholder{
     }
 
     form input:not([type="checkbox"]):not([type="radio"]) {
+        width: 100%;
+    }
+
+    form select {
         width: 100%;
     }
 }

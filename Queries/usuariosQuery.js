@@ -14,4 +14,9 @@ async function listarUsuarios(db) {
     }
 }
 
-module.exports = { listarUsuarios };
+async function altaUsuario(db, usuario) {
+    const sql = 'INSERT INTO usuarios (nombre, email, password) VALUES (?, ?, ?)';
+    return db.query(sql, [usuario.nombre, usuario.email, usuario.password]);
+}
+
+module.exports = { listarUsuarios, altaUsuario };

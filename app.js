@@ -49,8 +49,11 @@ app.use((req, res) => {
 
 app.use((err, req, res, next) => {
     console.error(err.stack);
-    res.status(500).render('error', {
-        message: 'Error interno del servidor.'
+    const statusCode = Number.isInteger(err.statusCode) && err.statusCode >= 400 && err.statusCode < 600
+        ? err.statusCode
+        : 500;
+    res.status(statusCode).render('error', {
+        message: statusCode === 500 ? 'Error interno del servidor.' : err.message
     });
 });
 

@@ -14,4 +14,18 @@ async function listarDocentes(db) {
     }
 }
 
-module.exports = { listarDocentes };
+async function altaDocente(db, docente) {
+    const sql = `
+        INSERT INTO docentes (nombre, email, especialidad, telefono, foto)
+        VALUES (?, ?, ?, ?, ?)
+    `;
+    return db.query(sql, [
+        docente.nombre,
+        docente.email,
+        docente.especialidad,
+        docente.telefono,
+        docente.foto
+    ]);
+}
+
+module.exports = { listarDocentes, altaDocente };

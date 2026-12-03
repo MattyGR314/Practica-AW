@@ -18,4 +18,35 @@ async function listarCursos(db) {
     }
 }
 
-module.exports = { listarCursos };
+async function obtenerDatosAlta(db, idDocente, idAula) {
+    const sql = `
+        SELECT d.activo AS docenteActivo, a.estado AS estadoAula, a.capacidad
+        FROM docentes d
+        INNER JOIN aulas a ON a.id_aula = ?
+        WHERE d.id_docente = ?
+    `;
+    const rows = await db.query(sql, [idAula, idDocente]);
+    return rows[0] || null;
+}
+
+async function altaCurso(db, curso) {
+    const sql = `
+        INSERT INTO cursos
+            (id_docente, id_aula, nombre, descripcion, fecha_inicio,
+             fecha_fin, horario, plazas, imagen)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+    `;
+    return db.query(sql, [
+        curso.id_docente,
+        curso.id_aula,
+        curso.nombre,
+        curso.descripcion,
+        curso.fecha_inicio,
+        curso.fecha_fin,
+        curso.horario,
+        curso.plazas,
+        curso.imagen
+    ]);
+}
+
+module.exports = { listarCursos, obtenerDatosAlta, altaCurso };

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../bootstrap-5.1.1-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/form.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Alta de Docente</title>
+</head>
+<body>
+    <div id="header"></div>
+
+    <nav class="migas" aria-label="Migas de pan">
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/index">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/administracion">Administración</a></li>
+            <li class="breadcrumb-item"><a href="/docentes/gestionar">Gestionar Docentes</a></li>
+            <li class="breadcrumb-item" aria-current="page">Alta de Docente</li>
+        </ul>
+    </nav>
+
+    <form action="/docentes/alta" method="post">
+        <h1>Alta de Docente</h1>
+        <div class="form-group">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" maxlength="100" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" maxlength="150" required>
+        </div>
+        <div class="form-group">
+            <label for="especialidad">Especialidad:</label>
+            <input type="text" id="especialidad" name="especialidad" maxlength="100" required>
+        </div>
+        <div class="form-group">
+            <label for="telefono">Teléfono (opcional):</label>
+            <input type="tel" id="telefono" name="telefono" maxlength="20">
+        </div>
+        <div class="form-group">
+            <label for="foto">Ruta relativa de la foto (opcional):</label>
+            <input type="text" id="foto" name="foto" maxlength="255" placeholder="img/docentes/docente.jpg">
+        </div>
+        <button type="submit">Guardar Docente</button>
+        <button type="button" onclick="window.location.href='/docentes/gestionar'">Volver a Gestionar Docentes</button>
+    </form>
+
+    <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>
+    <div id="footer"></div>
+    <script src="../js/header.js"></script>
+    <script src="../js/footer.js"></script>
+</body>
+</html>

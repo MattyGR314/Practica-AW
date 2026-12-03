@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../bootstrap-5.1.1-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/form.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Alta de Aula</title>
+</head>
+<body>
+    <div id="header"></div>
+
+    <nav class="migas" aria-label="Migas de pan">
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/index">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/administracion">Administración</a></li>
+            <li class="breadcrumb-item"><a href="/aulas/gestionar">Gestionar Aulas</a></li>
+            <li class="breadcrumb-item" aria-current="page">Alta de Aula</li>
+        </ul>
+    </nav>
+
+    <form action="/aulas/altaok" method="post">
+        <h1>Alta de Aula</h1>
+        <div class="form-group">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Aula 101" required>
+        </div>
+        <div class="form-group">
+            <label for="edificio">Edificio:</label>
+            <input type="text" id="edificio" name="edificio" placeholder="Edificio A" required>
+        </div>
+        <div class="form-group">
+            <label for="planta">Planta:</label>
+            <input type="text" id="planta" name="planta" placeholder="Planta baja" required>
+        </div>
+        <div class="form-group">
+            <label for="capacidad">Capacidad:</label>
+            <input type="number" id="capacidad" name="capacidad" min="1" placeholder="30" required>
+        </div>
+        <div class="form-group">
+            <label for="equipamiento">Equipamiento:</label>
+            <input type="text" id="equipamiento" name="equipamiento" placeholder="Proyector, ordenadores" required>
+        </div>
+        <button type="submit" id="guardar-aula">Guardar Aula</button>
+        <button type="button" onclick="window.location.href='/aulas/gestionar'">Volver a Gestionar Aulas</button>
+    </form>
+
+    <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>
+    <div id="footer"></div>
+    <script src="../js/header.js"></script>
+    <script src="../js/footer.js"></script>
+</body>
+</html>

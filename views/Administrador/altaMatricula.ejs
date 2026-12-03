@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="../bootstrap-5.1.1-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/form.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <title>Alta de Matrícula</title>
+</head>
+<body>
+    <div id="header"></div>
+
+    <nav class="migas" aria-label="Migas de pan">
+        <ul class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/index">Inicio</a></li>
+            <li class="breadcrumb-item"><a href="/administracion">Administración</a></li>
+            <li class="breadcrumb-item"><a href="/matriculas/gestionar">Gestionar Matrículas</a></li>
+            <li class="breadcrumb-item" aria-current="page">Alta de Matrícula</li>
+        </ul>
+    </nav>
+
+    <form action="/matriculas/alta" method="post">
+        <h1>Alta de Matrícula</h1>
+        <div class="form-group">
+            <label for="id_usuario">Alumno:</label>
+            <select id="id_usuario" name="id_usuario" required>
+                <option value="" selected disabled>Selecciona un alumno</option>
+                <% alumnos.forEach((alumno) => { %>
+                    <option value="<%= alumno.id %>"><%= alumno.nombre %> - <%= alumno.correo %></option>
+                <% }); %>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="id_curso">Curso:</label>
+            <select id="id_curso" name="id_curso" required>
+                <option value="" selected disabled>Selecciona un curso</option>
+                <% cursos.forEach((curso) => { %>
+                    <option value="<%= curso.id %>"><%= curso.nombre %> - plazas: <%= curso.maxPlazas %></option>
+                <% }); %>
+            </select>
+        </div>
+        <p>La matrícula se creará como activa con la fecha actual.</p>
+        <button type="submit">Crear Matrícula</button>
+        <button type="button" onclick="window.location.href='/matriculas/gestionar'">Volver a Gestionar Matrículas</button>
+    </form>
+
+    <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>
+    <div id="footer"></div>
+    <script src="../js/header.js"></script>
+    <script src="../js/footer.js"></script>
+</body>
+</html>
