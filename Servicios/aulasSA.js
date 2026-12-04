@@ -1,5 +1,6 @@
 const aulasQuery = require('../Queries/aulasQuery.js');
 
+
 async function listarAulas(db) {
     const aulas = await aulasQuery.listarAulas(db);
     let aulasActivas = [];
@@ -27,8 +28,13 @@ async function altaAula(db, nombre, edificio, planta, capacidad, equipamiento, i
     return aulasQuery.altaAula(db, nombre, edificio, planta, capacidadNumero, equipamiento, imagen);
 }
 
+async function bajaAula(db, id_aula) {
+    return aulasQuery.bajaAula(db, id_aula);
+}
+ 
 module.exports = {
     listarAulas,
     listarAulasInact,
-    altaAula
+    altaAula,
+    bajaAula
 };

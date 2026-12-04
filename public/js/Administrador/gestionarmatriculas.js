@@ -9,6 +9,7 @@ if (!matriculaContainer) {
 
 function mostrarMatriculaEnLista(matricula) {
     const elemento = document.createElement('li');  //Crea los elementos de html desde document
+    elemento.dataset.searchName = String(matricula.nombre || '');
     const divlista = document.createElement('div');
     const divinfo = document.createElement('div');
     const divbotones = document.createElement('div');
@@ -43,13 +44,15 @@ function mostrarMatriculaEnLista(matricula) {
         window.location.href = `/matriculas/editar?id=${matricula.id}`;
     });
 
-    const botonEliminar = document.createElement('button');
-    botonEliminar.type = 'button';
-    botonEliminar.textContent = 'Eliminar';
-    botonEliminar.addEventListener('click', () => {
-        window.location.href = `/matriculas/cancelar?id=${matricula.id}`;
-    });
-    divbotones.append(botonEliminar);
+    if (matricula.estado === 'activa') {
+        const botonBaja = document.createElement('button');
+        botonBaja.type = 'button';
+        botonBaja.textContent = 'Cancelar';
+        botonBaja.addEventListener('click', () => {
+            window.darDeBajaEntidad(`/api/matriculas/${matricula.id}`, 'la matrícula');
+        });
+        divbotones.append(botonBaja);
+    }
     divbotones.append(botonEditar);
 
     divlista.append(divbotones);

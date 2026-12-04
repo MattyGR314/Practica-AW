@@ -55,9 +55,12 @@ document.querySelectorAll('form[data-api-form]').forEach((form) => {
                 throw new Error(resultado.error || 'No se pudo completar el alta.');
             }
 
-            if(form.dataset.successAction === 'stay') {
-                window.alert(`${resultado.mensaje}\n Creado con ID: ${resultado.id}`);
-            } else {
+            const confirmacion = resultado.id
+                ? `${resultado.mensaje}\nCreado con ID: ${resultado.id}`
+                : resultado.mensaje;
+            await window.mostrarPopup(confirmacion);
+
+            if (form.dataset.successAction !== 'stay') {
                 window.location.assign(form.dataset.redirectUrl);
             }
         } catch (error) {

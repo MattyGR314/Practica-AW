@@ -18,4 +18,8 @@ async function altaMatricula(db, idUsuario, idCurso) {
     return matriculasQuery.altaMatricula(db, id_usuario, id_curso);
 }
 
-module.exports = { listarMatriculas, altaMatricula };
+async function bajaMatricula(db, idMatricula) {
+    return matriculasQuery.bajaMatricula(db, idMatricula);
+}
+
+module.exports = { listarMatriculas, altaMatricula, bajaMatricula };

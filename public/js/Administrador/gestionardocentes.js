@@ -9,6 +9,7 @@ if (!docenteContainer) {
 
 function mostrarDocenteEnLista(docente) {
     const elemento = document.createElement('li');  //Crea los elementos de html desde document
+    elemento.dataset.searchName = String(docente.nombre || '');
     const divlista = document.createElement('div');
     const divimagen = document.createElement('div');
     const divinfo = document.createElement('div');
@@ -59,15 +60,16 @@ function mostrarDocenteEnLista(docente) {
         window.location.href = `/docentes/editar?id=${docente.id}`;
     });
 
-    const botonEliminar = document.createElement('button');
-    botonEliminar.type = 'button';
-    botonEliminar.textContent = 'Eliminar';
-    botonEliminar.addEventListener('click', () => {
-        window.location.href = `/docentes/eliminar?id=${docente.id}`;
-    });
-    
     divbotones.append(botonEditar);
-    divbotones.append(botonEliminar);
+    if (docente.estado === 'Activo') {
+        const botonBaja = document.createElement('button');
+        botonBaja.type = 'button';
+        botonBaja.textContent = 'Dar de Baja';
+        botonBaja.addEventListener('click', () => {
+            window.darDeBajaEntidad(`/api/docentes/${docente.id}`, 'el docente');
+        });
+        divbotones.append(botonBaja);
+    }
     
 
     divimagen.append(imagen);

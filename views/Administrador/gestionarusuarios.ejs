@@ -28,7 +28,7 @@
         <button type="button" class="boton-crear" onclick="window.location.href='/usuarios/alta'">Crear Usuario</button>
     </div>
 
-    <ul class="listaadmin" id="listausuarios" data-usuarios="<%= usuarios %>">
+    <ul class="listaadmin" id="listausuarios" data-usuarios="<%= usuarios %>" data-search-input=".busqueda" data-search-empty="No se encontraron usuarios.">
 
     </ul>
 
@@ -36,6 +36,9 @@
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
+    <script src="/js/popup.js"></script>
+    <script src="../js/Administrador/bajas-entidades.js"></script>
     <script src="../js/Administrador/gestionarusuarios.js"></script>
+    <script src="../js/Administrador/busqueda-listas.js"></script>
 </body>
 </html>

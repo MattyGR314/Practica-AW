@@ -105,4 +105,11 @@ async function altaMatricula(db, idUsuario, idCurso) {
     }
 }
 
-module.exports = { listarMatriculas, altaMatricula };
+async function bajaMatricula(db, idMatricula) {
+    return db.query(
+        "UPDATE matriculas SET estado = 'cancelada' WHERE id_matricula = ? AND estado = 'activa'",
+        [idMatricula]
+    );
+}
+
+module.exports = { listarMatriculas, altaMatricula, bajaMatricula };

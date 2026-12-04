@@ -8,17 +8,28 @@ async function altaUsuario(db, datos) {
     const nombre = typeof datos?.nombre === 'string' ? datos.nombre.trim() : '';
     const email = typeof datos?.email === 'string' ? datos.email.trim().toLowerCase() : '';
     const password = typeof datos?.password === 'string' ? datos.password : '';
+    const foto = typeof datos?.foto === 'string' ? datos.foto.trim() : '';
+    const fotoRelativa = !foto ||
+        (!foto.startsWith('/') &&
+            !foto.startsWith('\\') &&
+            !/^[a-z][a-z\d+.-]*:/i.test(foto) &&
+            !foto.split(/[\\/]/).includes('..'));
 
     if (!nombre || nombre.length > 100 ||
         !email || email.length > 150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-        !password || password.length > 255) {
-        const error = new Error('Revisa el nombre, el email y la contraseña.');
+        !password || password.length > 255 || foto.length > 255 || !fotoRelativa) {
+        const error = new Error('Revisa los campos obligatorios y sus longitudes.');
         error.statusCode = 400;
         throw error;
     }
 
     try {
-        return await usuariosQuery.altaUsuario(db, { nombre, email, password });
+        return await usuariosQuery.altaUsuario(db, {
+            nombre,
+            email,
+            password,
+            foto: foto || null
+        });
     } catch (error) {
         if (error.code === 'ER_DUP_ENTRY') {
             const duplicado = new Error('Ya existe un usuario con ese email.');
@@ -29,4 +40,8 @@ async function altaUsuario(db, datos) {
     }
 }
 
-module.exports = { listarUsuarios, altaUsuario };
+async function bajaUsuario(db, idUsuario) {
+    return usuariosQuery.bajaUsuario(db, idUsuario);
+}
+
+module.exports = { listarUsuarios, altaUsuario, bajaUsuario };

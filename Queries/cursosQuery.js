@@ -49,6 +49,13 @@ async function altaCurso(db, curso) {
     ]);
 }
 
+async function bajaCurso(db, idCurso) {
+    return db.query(
+        "UPDATE cursos SET estado = 'inactivo' WHERE id_curso = ? AND estado = 'activo'",
+        [idCurso]
+    );
+}
+
 async function obtenerDatosCurso(db, idCurso) {
     const sql = `
         SELECT c.id_curso,
@@ -71,4 +78,4 @@ async function obtenerDatosCurso(db, idCurso) {
     return rows[0] || null;
 }
 
-module.exports = { listarCursos, obtenerDatosAlta, altaCurso, obtenerDatosCurso };
+module.exports = { listarCursos, obtenerDatosAlta, altaCurso, bajaCurso, obtenerDatosCurso };

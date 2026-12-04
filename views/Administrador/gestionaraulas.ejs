@@ -24,55 +24,24 @@
 
     <div class="containertressecciones">
         <h1>Lista de Aulas</h1>
-        <nav class="barrabusqueda" aria-label="Barra de búsqueda">
-            <input type="text" placeholder="Buscar aula..." class="busqueda">
+        <nav class="barrabusqueda" id="barrabusquedaaulas" aria-label="Barra de búsqueda">
+            <input type="text" placeholder="Buscar aula por nombre" class="busqueda">
             <button type="button" class="boton-buscar"><img src="../img/icons/search.svg" alt="Buscar">Buscar</button>
         </nav>
         <button type="button" class="boton-crear" onclick="window.location.href='/aulas/alta'">Crear Aula</button>
     </div>
 
-    <ul class="listaadmin" id="listaaulas" data-aulas="<%= aulas %>">
-   <!--     <li>
-            <div class="lista">
-                <h3>Id: 1</h3>
-                <ul>
-                    <li>Nombre: Aula 101</li>
-                    <li>Ubicación: Edificio A, Primer piso</li>
-                    <li>Capacidad: 30 estudiantes</li>
-                    <li>Equipamiento: Proyector, Computadoras</li>
-                    <li>Estado: Disponible</li>
-                    <div class="botonesadmin">
-                        <button type="button" onclick="window.location.href='/aulas/editar'">Editar</button>
-                        <button onclick="window.location.href='dardebaja.html'">Eliminar</button>
-                    </div>
-                </ul>
-            </div>
-            
-        </li>
-        <li>
-            <div class="lista">
-                <h3>Id: 2</h3>
-                <ul>
-                    <li>Nombre: Aula 102</li>
-                    <li>Ubicación: Edificio B, Segundo piso</li>
-                    <li>Capacidad: 25 estudiantes</li>
-                    <li>Equipamiento: Proyector, Computadoras</li>
-                    <li>Estado: Ocupada</li>
-                    <div class="botonesadmin">
-                        <button type="button" onclick="window.location.href='/aulas/editar'">Editar</button>
-                        <button onclick="window.location.href='dardebaja.html'">Eliminar</button>
-                    </div>
-                </ul>
-            </div>
-        </li>
-        -->
+    <ul class="listaadmin" id="listaaulas" data-aulas="<%= aulas %>" data-search-input=".busqueda" data-search-empty="No se encontraron aulas.">
+
     </ul>
 
     <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
-    <script src="../js/General/aulas.js"></script>
+    <script src="/js/popup.js"></script>
+    <script src="/js/Administrador/bajas-entidades.js"></script>
     <script src="../js/Administrador/gestionaraulas.js"></script>
+    <script src="../js/Administrador/busqueda-listas.js"></script>
 </body>
 </html>

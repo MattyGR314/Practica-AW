@@ -24,7 +24,7 @@ if (!form) {
 
         if (passwordInput.value !== confirmPasswordInput.value) {
             event.preventDefault();
-            alert('Las contraseñas no coinciden. Por favor, inténtelo de nuevo.');
+            window.mostrarPopup('Las contraseñas no coinciden. Por favor, inténtelo de nuevo.');
             return;
         }
 
@@ -39,7 +39,7 @@ if (!form) {
             fechaAlta: new Date().toISOString().slice(0, 10),
             preferenciasAccesibilidad: '-'
         });*/
-        alert('Registro exitoso.');
+        window.mostrarPopup('Registro exitoso.');
     });
 }
 

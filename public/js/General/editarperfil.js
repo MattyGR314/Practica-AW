@@ -15,15 +15,15 @@ if (!form) {
             return;
         } else if (emailInput.value.includes('@') === false) { //Falta aqui que la contraseña y el usuario coincidan
             event.preventDefault(); // Evita que el formulario se envíe automáticamente
-            alert('El correo o la contraseña son incorrectos.');
+            window.mostrarPopup('El correo o la contraseña son incorrectos.');
             return;
         } else if (passwordInput.value !== confirmPasswordInput.value) {
             event.preventDefault(); // Evita que el formulario se envíe automáticamente
-            alert('Las contraseñas no coinciden. Por favor, inténtelo de nuevo.');
+            window.mostrarPopup('Las contraseñas no coinciden. Por favor, inténtelo de nuevo.');
             return;
         } else {
             event.preventDefault(); // hastsa q tengamos el procesar.php
-            alert('Perfil editado correctamente.');
+            window.mostrarPopup('Perfil editado correctamente.');
             return;
         }
 

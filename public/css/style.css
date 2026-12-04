@@ -116,8 +116,19 @@ nav > ul{
     flex-direction: column;
     justify-content: flex-start;
     gap: 2rem;
-    margin-top: 2rem;
+    margin: 1rem;
+    padding: 1rem;
     height: auto;
+}
+
+.index .row {
+    align-items: stretch;
+    --bs-gutter-x: 0;
+}
+
+.index .row > .col-md-6 {
+    display: flex;
+    flex-direction: column;
 }
 
 .container.banner {
@@ -159,6 +170,42 @@ nav > ul{
     border-radius: 0px 20px 20px 0px;
 }
 
+.index-gallery {
+    display: flex;
+    flex: 1;
+    min-height: 100%;
+    width: 100%-2rem;
+    margin:1rem;
+}
+
+.index-carousel {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 2px 15px rgba(7, 41, 71, 0.25);
+}
+
+.index-carousel .carousel-inner {
+    flex: 1;
+    min-height: 0;
+}
+
+.index-carousel .carousel-item {
+    height: 100%;
+}
+
+.index-carousel .carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.index-carousel .carousel-indicators [data-bs-target] {
+    background-color: var(--true-red);
+}
+
 @media (max-width: 576px) {
     .container.banner {
         flex-direction: row;
@@ -175,6 +222,20 @@ nav > ul{
     }
 }
 
+@media (max-width: 767.98px) {
+    .container.index {
+        width: 95%;
+        max-width: 95%;
+        margin-left: 0;
+        margin-right: 0;
+        box-sizing: border-box;
+    }
+
+    .index .row > .col-md-6:last-child {
+        min-height: 16rem;
+    }
+}
+
 main {
     flex: 1;
     background-color: var(--peach-blush);
@@ -186,7 +247,7 @@ main {
 .header {
     img{
         border-radius: 100px;
-        width: 8%;
+        width: 7rem;
         max-width: 60px;
         margin-right: clamp(0.5rem, 2vw, 1rem);
     }
@@ -523,4 +584,80 @@ body.contraste-alto :focus-visible {
 
 body.contraste-alto .breadcrumb-item + .breadcrumb-item::before {
     color: #ffffff;
+}
+
+.app-popup {
+    width: min(90vw, 32rem);
+    max-height: 80vh;
+    padding: 0;
+    overflow: auto;
+    border: 3px solid var(--true-red);
+    border-radius: 12px;
+    background-color: var(--peach-blush);
+    color: var(--dark-green);
+    font: inherit;
+    box-shadow: 0 4px 24px rgba(7, 41, 71, 0.35);
+}
+
+.app-popup::backdrop {
+    background-color: rgba(7, 41, 71, 0.6);
+}
+
+.app-popup__content {
+    display: grid;
+    gap: 1rem;
+    padding: 1.5rem;
+}
+
+.app-popup h2,
+.app-popup p {
+    margin: 0;
+    color: inherit;
+}
+
+.app-popup h2 {
+    font-size: 1.25em;
+}
+
+.app-popup p {
+    white-space: pre-line;
+}
+
+.app-popup__button {
+    justify-self: end;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--true-red-dark);
+    border-radius: 5px;
+    background-color: var(--true-red);
+    color: var(--peach-blush);
+    font: inherit;
+    cursor: pointer;
+}
+
+.app-popup__button:hover {
+    background-color: var(--true-red-dark);
+}
+
+.app-popup__button:focus-visible {
+    outline: 2px solid var(--dark-green);
+    outline-offset: 3px;
+}
+
+body.modo-oscuro .app-popup {
+    border-color: var(--true-red);
+    background-color: #041A2B;
+    color: var(--peach-blush);
+}
+
+body.contraste-alto .app-popup {
+    border: 2px solid #ffffff;
+    background-color: #000000;
+    color: #ffffff;
+    box-shadow: none;
+}
+
+body.contraste-alto .app-popup__button {
+    border: 2px solid #ffffff;
+    background-color: #ffff00;
+    color: #000000;
 }

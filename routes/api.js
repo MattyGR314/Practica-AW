@@ -20,7 +20,27 @@ const storage = multer.diskStorage({
         cb(null, file.fieldname + '-' + uniqueSuffix + extension);
     }
 });
-const upload = multer({ storage });
+const imageExtensions = {
+    'image/jpeg': ['.jpg', '.jpeg'],
+    'image/png': ['.png'],
+    'image/gif': ['.gif'],
+    'image/webp': ['.webp']
+};
+const upload = multer({
+    storage,
+    fileFilter: (req, file, callback) => {
+        const extension = path.extname(file.originalname).toLowerCase();
+        const allowedExtensions = Object.prototype.hasOwnProperty.call(imageExtensions, file.mimetype)
+            ? imageExtensions[file.mimetype]
+            : null;
+        if (!allowedExtensions || !allowedExtensions.includes(extension)) {
+            const error = new Error('El archivo debe ser una imagen JPG, PNG, GIF o WEBP.');
+            error.statusCode = 400;
+            return callback(error);
+        }
+        return callback(null, true);
+    }
+});
 
 async function responderAlta(res, crear) {
     try {
@@ -38,6 +58,29 @@ async function responderAlta(res, crear) {
 
         if (statusCode === 500) {
             console.error('Error procesando alta API:', error);
+        }
+
+        return res.status(statusCode).json({
+            error: statusCode === 500 ? 'Error interno del servidor.' : error.message
+        });
+    }
+}
+
+async function responderBaja(res, bajar, mensaje) {
+    try {
+        const resultado = await bajar();
+        if (!resultado || resultado.affectedRows === 0) {
+            return res.status(404).json({ error: 'No se encontró un registro activo con ese ID.' });
+        }
+        return res.json({ mensaje });
+    } catch (error) {
+        const statusCode = Number.isInteger(error.statusCode) &&
+            error.statusCode >= 400 && error.statusCode < 600
+            ? error.statusCode
+            : 500;
+
+        if (statusCode === 500) {
+            console.error('Error procesando baja API:', error);
         }
 
         return res.status(statusCode).json({
@@ -70,12 +113,47 @@ router.post('/aulas', upload.single('imagen'), (req, res) => {
     ));
 });
 
-router.post('/cursos', (req, res) => {
-    return responderAlta(res, () => cursosSA.altaCurso(req.app.locals.db, req.body || {}));
+router.post('/aulas/:id', (req, res) => {
+    const { id } = req.params;
+    return responderBaja(
+        res,
+        () => aulasSA.bajaAula(req.app.locals.db, id),
+        'Aula dada de baja correctamente.'
+    );
 });
 
-router.post('/docentes', (req, res) => {
-    return responderAlta(res, () => docentesSA.altaDocente(req.app.locals.db, req.body || {}));
+router.post('/cursos', upload.single('imagen'), (req, res) => {
+    const datos = { ...(req.body || {}) };
+    if (req.file) {
+        datos.imagen = `uploads/${req.file.filename}`;
+    }
+    return responderAlta(res, () => cursosSA.altaCurso(req.app.locals.db, datos));
+});
+
+router.post('/cursos/:id', (req, res) => {
+    const { id } = req.params;
+    return responderBaja(
+        res,
+        () => cursosSA.bajaCurso(req.app.locals.db, id),
+        'Curso dado de baja correctamente.'
+    );
+});
+
+router.post('/docentes', upload.single('foto'), (req, res) => {
+    const datos = { ...(req.body || {}) };
+    if (req.file) {
+        datos.foto = `uploads/${req.file.filename}`;
+    }
+    return responderAlta(res, () => docentesSA.altaDocente(req.app.locals.db, datos));
+});
+
+router.post('/docentes/:id', (req, res) => {
+    const { id } = req.params;
+    return responderBaja(
+        res,
+        () => docentesSA.bajaDocente(req.app.locals.db, id),
+        'Docente dado de baja correctamente.'
+    );
 });
 
 router.post('/matriculas', (req, res) => {
@@ -87,16 +165,40 @@ router.post('/matriculas', (req, res) => {
     ));
 });
 
-router.post('/usuarios', (req, res) => {
-    const { nombre, email, password, confirmar_password } = req.body || {};
+router.post('/matriculas/:id', (req, res) => {
+    const { id } = req.params;
+    return responderBaja(
+        res,
+        () => matriculasSA.bajaMatricula(req.app.locals.db, id),
+        'Matrícula cancelada correctamente.'
+    );
+});
+
+router.post('/usuarios', upload.single('foto'), (req, res) => {
+    const datos = req.body || {};
+    const { nombre, email, password, confirmar_password } = datos;
     if (password !== confirmar_password) {
         return res.status(400).json({ error: 'Las contraseñas no coinciden.' });
     }
 
     return responderAlta(res, () => usuariosSA.altaUsuario(
         req.app.locals.db,
-        { nombre, email, password }
+        {
+            nombre,
+            email,
+            password,
+            foto: req.file ? `uploads/${req.file.filename}` : datos.foto
+        }
     ));
+});
+
+router.post('/usuarios/:id', (req, res) => {
+    const { id } = req.params;
+    return responderBaja(
+        res,
+        () => usuariosSA.bajaUsuario(req.app.locals.db, id),
+        'Usuario dado de baja correctamente.'
+    );
 });
 
 module.exports = router;

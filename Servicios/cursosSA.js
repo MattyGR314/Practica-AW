@@ -83,4 +83,8 @@ async function detallesCurso(db, idCurso) {
     return cursosQuery.obtenerDatosCurso(db, idCurso);
 }
 
-module.exports = { listarCursos, listarCursosActivos, altaCurso, detallesCurso };
+async function bajaCurso(db, idCurso) {
+    return cursosQuery.bajaCurso(db, idCurso);
+}
+
+module.exports = { listarCursos, listarCursosActivos, altaCurso, bajaCurso, detallesCurso };

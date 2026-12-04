@@ -9,6 +9,7 @@ if (!usuarioContainer) {
 
 function mostrarUsuarioEnLista(usuario) {
     const elemento = document.createElement('li');  //Crea los elementos de html desde document
+    elemento.dataset.searchName = String(usuario.nombre || '');
     const divlista = document.createElement('div');
     const divimagen = document.createElement('div');
     const divinfo = document.createElement('div');
@@ -58,13 +59,15 @@ function mostrarUsuarioEnLista(usuario) {
     });
     divbotones.append(botonEditar);
 
-    const botonEliminar = document.createElement('button');
-    botonEliminar.type = 'button';
-    botonEliminar.textContent = 'Eliminar';
-    botonEliminar.addEventListener('click', () => {
-        window.location.href = `/usuarios/eliminar?id=${usuario.id}`;
-    });
-    divbotones.append(botonEliminar);
+    if (usuario.estado === 'Activo') {
+        const botonBaja = document.createElement('button');
+        botonBaja.type = 'button';
+        botonBaja.textContent = 'Dar de Baja';
+        botonBaja.addEventListener('click', () => {
+            window.darDeBajaEntidad(`/api/usuarios/${usuario.id}`, 'el usuario');
+        });
+        divbotones.append(botonBaja);
+    }
 
     divlista.append(divimagen, divinfo, divbotones);
     elemento.append(divlista);

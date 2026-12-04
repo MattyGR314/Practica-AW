@@ -9,6 +9,7 @@ if (!cursoContainer) {
 
 function mostrarCursoEnLista(curso) {
     const elemento = document.createElement('li');
+    elemento.dataset.searchName = String(curso.nombre || '');
     const divlista = document.createElement('div');
     const divinfo = document.createElement('div');
     const divimg = document.createElement('div');
@@ -65,13 +66,15 @@ function mostrarCursoEnLista(curso) {
     });
     divbotones.append(botonEditar);
 
-    const botonEliminar = document.createElement('button');
-    botonEliminar.type = 'button';
-    botonEliminar.textContent = 'Eliminar';
-    botonEliminar.addEventListener('click', () => {
-        window.location.href = `/cursos/eliminar?id=${curso.id}`;
-    });
-    divbotones.append(botonEliminar);
+    if (curso.estado === 'activo') {
+        const botonBaja = document.createElement('button');
+        botonBaja.type = 'button';
+        botonBaja.textContent = 'Dar de Baja';
+        botonBaja.addEventListener('click', () => {
+            window.darDeBajaEntidad(`/api/cursos/${curso.id}`, 'el curso');
+        });
+        divbotones.append(botonBaja);
+    }
 
     divlista.append(divinfo, divbotones);
     elemento.append(divlista);

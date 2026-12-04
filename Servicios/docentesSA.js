@@ -49,4 +49,8 @@ async function altaDocente(db, datos) {
     }
 }
 
-module.exports = { listarDocentes, listarDocentesActivos, altaDocente };
+async function bajaDocente(db, idDocente) {
+    return docentesQuery.bajaDocente(db, idDocente);
+}
+
+module.exports = { listarDocentes, listarDocentesActivos, altaDocente, bajaDocente };

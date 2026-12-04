@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <form action="/api/docentes" method="post" data-api-form data-redirect-url="/docentes/gestionar">
+    <form action="/api/docentes" method="post" data-api-form data-redirect-url="/docentes/gestionar" enctype="multipart/form-data">
         <h1>Alta de Docente</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
@@ -39,8 +39,8 @@
             <input type="tel" id="telefono" name="telefono" maxlength="20">
         </div>
         <div class="form-group">
-            <label for="foto">Ruta relativa de la foto (opcional):</label>
-            <input type="text" id="foto" name="foto" maxlength="255" placeholder="img/docentes/docente.jpg">
+            <label for="foto">Foto del docente (opcional):</label>
+            <input type="file" id="foto" name="foto" accept=".jpg,.jpeg,.png,.gif,.webp">
         </div>
         <button type="submit">Guardar Docente</button>
         <button type="button" onclick="window.location.href='/docentes/gestionar'">Volver a Gestionar Docentes</button>
@@ -50,6 +50,7 @@
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
-    <script src="/js/Administrador/api-altas.js"></script>
+    <script src="/js/popup.js"></script>
+    <script src="/js/api-altas.js"></script>
 </body>
 </html>

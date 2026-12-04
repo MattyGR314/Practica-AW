@@ -8,7 +8,7 @@ else{
     form.addEventListener('submit', (event) => {
         event.preventDefault(); // Evita que el formulario se envíe automáticamente
         if(!validarCurso()) {
-            alert('El curso no existe. Por favor, ingrese un curso válido.');
+            window.mostrarPopup('El curso no existe. Por favor, ingrese un curso válido.');
         }
     });
 }

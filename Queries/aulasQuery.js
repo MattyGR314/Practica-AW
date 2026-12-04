@@ -21,7 +21,19 @@ async function altaAula(db, nombre, edificio, planta, capacidad, equipamiento, f
     }
 }
 
+async function bajaAula(db, id_aula) {
+    try {
+        const sql = 'UPDATE aulas SET estado = ? WHERE id_aula = ?';
+        const result = await db.query(sql, ['inactiva', id_aula]);
+        return result;
+    } catch (error) {
+        console.error('Error dando de baja el aula:', error);
+        throw error;
+    }
+}
+
 module.exports = {
     listarAulas,
-    altaAula
+    altaAula,
+    bajaAula
 };

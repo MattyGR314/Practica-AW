@@ -112,8 +112,7 @@ li{
     align-items: center;
     gap: 0.5rem;
     justify-self: center;
-    width: 250px;
-    max-width: 90%;
+    max-width: 20rem;
     min-width: 10px;
     button:hover{
         background-color: var(--true-red-dark);

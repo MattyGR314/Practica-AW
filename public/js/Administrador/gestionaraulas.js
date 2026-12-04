@@ -4,11 +4,12 @@ if (!aulaContainer) {
     console.error('No se encontró el contenedor #listaaulas.');
 } else {
     const aulas = JSON.parse(aulaContainer.dataset.aulas || '[]');
-    aulas.forEach(mostrarAulaEnLista);   //hace el metodo sobre el array creado en aulas.js
+    aulas.forEach(mostrarAulaEnLista);
 }
 
 function mostrarAulaEnLista(aula) {
     const elemento = document.createElement('li');  //Crea los elementos de html desde document
+    elemento.dataset.searchName = String(aula.nombre || '');
     const divlista = document.createElement('div');
     const divimagen = document.createElement('div');
     const divinfo = document.createElement('div');
@@ -52,18 +53,19 @@ function mostrarAulaEnLista(aula) {
     botonEditar.addEventListener('click', () => {
         window.location.href = '/aulas/editar';
     });
-
-    const botonEliminar = document.createElement('button');
-    botonEliminar.type = 'button';
-    botonEliminar.textContent = 'Eliminar';
-    botonEliminar.addEventListener('click', () => {
-        window.location.href = 'dardebaja.html';
-    });
-    divbotones.append(botonEliminar);
     divbotones.append(botonEditar);
 
-    divlista.append(divimagen, divinfo, divbotones);
+    if (aula.estado === 'activa') {
+        const botonEliminar = document.createElement('button');
+        botonEliminar.type = 'button';
+        botonEliminar.textContent = 'Dar de Baja';
+        divbotones.append(botonEliminar);
+        botonEliminar.addEventListener('click', () => {
+            window.darDeBajaEntidad(`/api/aulas/${aula.id_aula}`, 'el aula');
+        });
+    }
 
+    divlista.append(divimagen, divinfo, divbotones);
     elemento.append(divlista);
     //Añado cada cosa de html creada al elemento li y luego ese elemento lo añado al container
 

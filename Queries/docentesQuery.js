@@ -28,4 +28,11 @@ async function altaDocente(db, docente) {
     ]);
 }
 
-module.exports = { listarDocentes, altaDocente };
+async function bajaDocente(db, idDocente) {
+    return db.query(
+        'UPDATE docentes SET activo = 0 WHERE id_docente = ? AND activo = 1',
+        [idDocente]
+    );
+}
+
+module.exports = { listarDocentes, altaDocente, bajaDocente };

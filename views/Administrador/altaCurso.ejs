@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <form action="/api/cursos" method="post" data-api-form data-redirect-url="/cursos/gestionar">
+    <form action="/api/cursos" method="post" data-api-form data-redirect-url="/cursos/gestionar" enctype="multipart/form-data">
         <h1>Alta de Curso</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
@@ -65,8 +65,8 @@
             <input type="number" id="plazas" name="plazas" min="1" required>
         </div>
         <div class="form-group">
-            <label for="imagen">Ruta relativa de la imagen (opcional):</label>
-            <input type="text" id="imagen" name="imagen" maxlength="255" placeholder="img/cursos/curso.jpg">
+            <label for="imagen">Imagen del curso (opcional):</label>
+            <input type="file" id="imagen" name="imagen" accept=".jpg,.jpeg,.png,.gif,.webp">
         </div>
         <button type="submit">Guardar Curso</button>
         <button type="button" onclick="window.location.href='/cursos/gestionar'">Volver a Gestionar Cursos</button>
@@ -76,6 +76,7 @@
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
-    <script src="/js/Administrador/api-altas.js"></script>
+    <script src="/js/popup.js"></script>
+    <script src="/js/api-altas.js"></script>
 </body>
 </html>

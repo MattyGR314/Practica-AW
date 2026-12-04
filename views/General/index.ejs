@@ -11,22 +11,44 @@
     <div id="header"></div>
 
     <main class="container index">
-        <div class="row">
-        <div class="col col-md-6">
         <div class="container banner">
-            <img class="img-fluid banner-logo" style="order: 1" src="../img/logo.png" alt="Logo de CFORMA">
-            <img class="img-fluid banner-image" style="order: 2" src="../img/banner.png" alt="Banner del Centro de Formación">
+            <img class="img-fluid banner-logo" style="order: 1" src="../img/new_icons/logo.png" alt="Logo de CFORMA">
+            <img class="img-fluid banner-image" style="order: 2" src="../img/new_icons/banner.png" alt="Banner del Centro de Formación">
         </div>
-        
-
-        
-        <h1>Sobre nosotros</h1>
-        <p>Nuestro Centro de Formación CFORMA, inaugurado en 1973 y con sede en la célebre Comunidad de Madrid, es un referente alabado mundialmente.
-        Acoge a estudiantes internacionales de hasta 25 países, fomentando su crecimiento personal y cultural. </p>
-        </div>
-        <div class="col col-md-6">
-        <p> Carrusel </p> 
-           </div>
+        <div class="row">
+            <div class="col col-md-6">
+                <h1>Sobre nosotros</h1>
+                <p>Nuestro Centro de Formación CFORMA, inaugurado en 1973 y con sede en la célebre Comunidad de Madrid, es un referente alabado mundialmente.
+                Acoge a estudiantes internacionales de hasta 25 países, fomentando su crecimiento personal y cultural.</p>
+            </div>
+            <div class="col col-md-6">
+                <section class="index-gallery" aria-label="Galería de aulas">
+                    <div id="aulasCarousel" class="carousel slide index-carousel" data-bs-ride="carousel" data-bs-interval="2000">
+                        <div class="carousel-indicators">
+                            <button type="button" data-bs-target="#aulasCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Mostrar aula 1"></button>
+                            <button type="button" data-bs-target="#aulasCarousel" data-bs-slide-to="1" aria-label="Mostrar aula 2"></button>
+                            <button type="button" data-bs-target="#aulasCarousel" data-bs-slide-to="2" aria-label="Mostrar aula 3"></button>
+                        </div>
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="../img/aulas/aula1.png" class="d-block w-100" alt="Aula luminosa con mesas para las clases">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="../img/aulas/aula2.png" class="d-block w-100" alt="Aula equipada con ordenadores para la formación">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="../img/aulas/aula3.png" class="d-block w-100" alt="Aula preparada para actividades en grupo">
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#aulasCarousel" data-bs-slide="prev" aria-label="Imagen anterior">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#aulasCarousel" data-bs-slide="next" aria-label="Imagen siguiente">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        </button>
+                    </div>
+                </section>
+            </div>
         </div>
     </main>
 

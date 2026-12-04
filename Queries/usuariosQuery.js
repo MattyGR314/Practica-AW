@@ -15,8 +15,15 @@ async function listarUsuarios(db) {
 }
 
 async function altaUsuario(db, usuario) {
-    const sql = 'INSERT INTO usuarios (nombre, email, password) VALUES (?, ?, ?)';
-    return db.query(sql, [usuario.nombre, usuario.email, usuario.password]);
+    const sql = 'INSERT INTO usuarios (nombre, email, password, foto) VALUES (?, ?, ?, ?)';
+    return db.query(sql, [usuario.nombre, usuario.email, usuario.password, usuario.foto]);
 }
 
-module.exports = { listarUsuarios, altaUsuario };
+async function bajaUsuario(db, idUsuario) {
+    return db.query(
+        'UPDATE usuarios SET activo = 0 WHERE id_usuario = ? AND activo = 1',
+        [idUsuario]
+    );
+}
+
+module.exports = { listarUsuarios, altaUsuario, bajaUsuario };
