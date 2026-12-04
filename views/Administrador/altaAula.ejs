@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <form action="/aulas/altaok" method="post">
+    <form action="/api/aulas" method="post" data-api-form data-redirect-url="/aulas/gestionar">
         <h1>Alta de Aula</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
@@ -50,5 +50,6 @@
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
+    <script src="/js/Administrador/api-altas.js"></script>
 </body>
 </html>

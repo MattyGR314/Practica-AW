@@ -10,29 +10,36 @@ if (!aulaContainer) {
 function mostrarAulaEnLista(aula) {
     const elemento = document.createElement('li');  //Crea los elementos de html desde document
     const divlista = document.createElement('div');
-    const img = document.createElement('img');
-    img.src = "/img/icons/bank.svg";
+    const divimagen = document.createElement('div');
+    const divinfo = document.createElement('div');
+    const imagen = document.createElement('img');
+    const rutaFoto = aula.foto || 'img/icons/bank.svg';
+    imagen.src = rutaFoto.startsWith('/') ? rutaFoto : `/${rutaFoto}`;
+    imagen.alt = `Imagen del aula ${aula.nombre}`;
 
-    divlista.classList.add('lista');
+    divimagen.classList.add('imagen');
+    divinfo.classList.add('info');
+    divlista.classList.add('lista', 'lista-con-imagen');
+    divimagen.append(imagen);
 
     const nombre = document.createElement('h3');
     nombre.textContent = aula.nombre;
-    nombre.insertBefore(img, nombre.firstChild);
 
-    divlista.append(nombre);
+    divinfo.append(nombre);
     const ubi = document.createElement('p');
     ubi.textContent = `Planta: ${aula.planta}`;
-    divlista.append(ubi);
+    divinfo.append(ubi);
     const cap = document.createElement('p');
     cap.textContent = `Capacidad: ${aula.capacidad}`;
-    divlista.append(cap);
+    divinfo.append(cap);
     const equip = document.createElement('p');
     const equipamiento = aula.equipamiento;
     equip.textContent = `Equipamiento: ${equipamiento || 'No especificado'}`;
-    divlista.append(equip);
+    divinfo.append(equip);
     const estado = document.createElement('p');
     estado.textContent = `Estado: ${aula.estado}`;
-    divlista.append(estado);
+    divinfo.append(estado);
+    divlista.append(divimagen, divinfo);
     elemento.append(divlista);
     //Añado cada cosa de html creada al elemento li y luego ese elemento lo añado al container
 

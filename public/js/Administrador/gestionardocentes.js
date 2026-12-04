@@ -46,7 +46,10 @@ function mostrarDocenteEnLista(docente) {
     divinfo.append(estado);
     //SECCION DE DIVIMG
     const imagen = document.createElement('img');
-    imagen.src = docente.img || '/img/icons/person-vcard.svg';
+    if(!docente.img || docente.img.trim() === '') {
+        docente.img = 'img/icons/person-vcard.svg';
+    }
+    imagen.src = ('/' + docente.img );
     imagen.alt = ` ${docente.nombre}`;
 
     const botonEditar = document.createElement('button');

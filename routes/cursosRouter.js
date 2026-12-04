@@ -27,22 +27,16 @@ router.get('/alta', async (req, res, next) => {
     }
 });
 
-router.post('/alta', async (req, res, next) => {
-    try {
-        await cursosSA.altaCurso(req.app.locals.db, req.body);
-        res.redirect('/cursos/gestionar');
-    } catch (error) {
-        next(error);
-    }
-});
-
 router.get('/lista', async (req, res) => {
     const cursos = await cursosSA.listarCursosActivos(req.app.locals.db);
     res.render('General/listacursos', { cursos: JSON.stringify(cursos) });
 });
 
-router.get('/curso1', (req, res) => {
-    res.render('General/curso1');
+router.get('/curso1',async (req, res) => {
+    const idCurso = Number(req.query.idCurso);
+    const curso = await cursosSA.detallesCurso(req.app.locals.db, idCurso);
+    
+    res.render('General/curso1', { curso: JSON.stringify(curso) });
 });
 
 module.exports = router;

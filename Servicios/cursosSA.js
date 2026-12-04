@@ -79,4 +79,8 @@ async function altaCurso(db, datos) {
     });
 }
 
-module.exports = { listarCursos, listarCursosActivos, altaCurso };
+async function detallesCurso(db, idCurso) {
+    return cursosQuery.obtenerDatosCurso(db, idCurso);
+}
+
+module.exports = { listarCursos, listarCursosActivos, altaCurso, detallesCurso };

@@ -42,16 +42,27 @@ app.use('/api', apiRoutes);
 app.use('/' , require('./routes/GeneralRouter.js', app.locals.db));
 
 app.use((req, res) => {
+    if (req.originalUrl === '/api' || req.originalUrl.startsWith('/api/')) {
+        return res.status(404).json({ error: 'Ruta API no encontrada.' });
+    }
     res.status(404).render('error', {
         message: 'Página no encontrada.'
     });
 });
 
 app.use((err, req, res, next) => {
-    console.error(err.stack);
-    const statusCode = Number.isInteger(err.statusCode) && err.statusCode >= 400 && err.statusCode < 600
-        ? err.statusCode
+    const errorStatus = err.statusCode || err.status;
+    const statusCode = Number.isInteger(errorStatus) && errorStatus >= 400 && errorStatus < 600
+        ? errorStatus
         : 500;
+    if (statusCode === 500) {
+        console.error(err.stack);
+    }
+    if (req.originalUrl === '/api' || req.originalUrl.startsWith('/api/')) {
+        return res.status(statusCode).json({
+            error: statusCode === 500 ? 'Error interno del servidor.' : err.message
+        });
+    }
     res.status(statusCode).render('error', {
         message: statusCode === 500 ? 'Error interno del servidor.' : err.message
     });

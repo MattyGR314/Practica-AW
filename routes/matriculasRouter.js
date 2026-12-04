@@ -34,27 +34,8 @@ router.get('/alta', async (req, res, next) => {
     }
 });
 
-router.post('/alta', async (req, res, next) => {
-    try {
-        await matriculasSA.altaMatricula(
-            req.app.locals.db,
-            req.body.id_usuario,
-            req.body.id_curso
-        );
-        res.redirect('/matriculas/gestionar');
-    } catch (error) {
-        next(error);
-    }
-});
-
 router.get('/mis', (req, res) => {
     res.render('Usuario/mismatriculas');
-});
-
-router.post('/alta', (req, res) => {
-    // Aquí puedes manejar la lógica para dar de alta una matrícula
-    // Por ejemplo, podrías insertar los datos en la base de datos
-    res.send('Matrícula dada de alta');
 });
 
 module.exports = router;

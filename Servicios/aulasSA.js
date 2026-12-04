@@ -16,11 +16,15 @@ async function listarAulasInact(db) {
 }
 
 async function altaAula(db, nombre, edificio, planta, capacidad, equipamiento) {
-    if(!nombre || !edificio || !planta || !capacidad || capacidad == 0|| !equipamiento) {
-        throw new Error('Todos los campos son obligatorios');
-
+    const camposTexto = [nombre, edificio, planta, equipamiento];
+    const capacidadNumero = Number(capacidad);
+    if (!camposTexto.every((campo) => typeof campo === 'string' && campo.trim()) ||
+        !Number.isInteger(capacidadNumero) || capacidadNumero <= 0) {
+        const error = new Error('Completa todos los campos con valores válidos.');
+        error.statusCode = 400;
+        throw error;
     }
-    return await aulasQuery.altaAula(db, nombre, edificio, planta, capacidad, equipamiento);
+    return aulasQuery.altaAula(db, nombre, edificio, planta, capacidadNumero, equipamiento);
 }
 
 module.exports = {

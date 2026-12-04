@@ -19,13 +19,12 @@ function mostrarCursoEnLista(curso) {
     divimg.classList.add('imagen');
     divbotones.classList.add('botonesadmin');
 
-    if (curso.img) {
-        const imagen = document.createElement('img');
-        imagen.src = curso.img;
-        imagen.alt = `Imagen del curso ${curso.nombre}`;
-        divimg.append(imagen);
-        divlista.append(divimg);
-    }
+    const imagen = document.createElement('img');
+    const rutaImagen = curso.img || 'img/icons/caret-right-square.svg';
+    imagen.src = rutaImagen.startsWith('/') ? rutaImagen : `/${rutaImagen}`;
+    imagen.alt = `Imagen del curso ${curso.nombre}`;
+    divimg.append(imagen);
+    divlista.append(divimg);
 
     const id = document.createElement('h3');
     id.textContent = `Id: ${curso.id}`;

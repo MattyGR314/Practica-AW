@@ -47,7 +47,8 @@ function mostrarDocenteEnLista(docente) {
     divinfo.append(estado);
     //SECCION DE DIVIMG
     const imagen = document.createElement('img');
-    imagen.src = docente.img || '/img/icons/person-vcard.svg';
+    const rutaFoto = docente.img || 'img/icons/person-vcard.svg';
+    imagen.src = rutaFoto.startsWith('/') ? rutaFoto : `/${rutaFoto}`;
     imagen.alt = ` ${docente.nombre}`;
     divimagen.append(imagen);
     divlista.append(divimagen);

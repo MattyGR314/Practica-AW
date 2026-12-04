@@ -245,6 +245,13 @@ li{
     }
 }
 
+#lista-aulas .imagen {
+    width: clamp(10rem, 35vw, 18rem);
+    aspect-ratio: 16 / 9;
+    height: auto;
+    margin: 0 auto 1rem;
+}
+
 .listaadmin .lista > ul {
     position: relative;
     padding-right: 10rem;

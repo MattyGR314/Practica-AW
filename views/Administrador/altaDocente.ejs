@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <form action="/docentes/alta" method="post">
+    <form action="/api/docentes" method="post" data-api-form data-redirect-url="/docentes/gestionar">
         <h1>Alta de Docente</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
@@ -50,5 +50,6 @@
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
+    <script src="/js/Administrador/api-altas.js"></script>
 </body>
 </html>

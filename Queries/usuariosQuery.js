@@ -1,7 +1,7 @@
 async function listarUsuarios(db) {
     try {
         const sql = `
-            SELECT id_usuario AS id, nombre, email AS correo, rol,
+            SELECT id_usuario AS id, nombre, email AS correo, foto AS img, rol,
                    fecha_registro AS fechaAlta,
                    CASE WHEN activo = 1 THEN 'Activo' ELSE 'Inactivo' END AS estado
             FROM usuarios

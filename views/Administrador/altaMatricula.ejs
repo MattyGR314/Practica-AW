@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <form action="/matriculas/alta" method="post">
+    <form action="/api/matriculas" method="post" data-api-form data-redirect-url="/matriculas/gestionar">
         <h1>Alta de Matrícula</h1>
         <div class="form-group">
             <label for="id_usuario">Alumno:</label>
@@ -49,5 +49,6 @@
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
+    <script src="/js/Administrador/api-altas.js"></script>
 </body>
 </html>

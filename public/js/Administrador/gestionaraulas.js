@@ -10,32 +10,41 @@ if (!aulaContainer) {
 function mostrarAulaEnLista(aula) {
     const elemento = document.createElement('li');  //Crea los elementos de html desde document
     const divlista = document.createElement('div');
+    const divimagen = document.createElement('div');
+    const divinfo = document.createElement('div');
     const divbotones = document.createElement('div');
 
+    divimagen.classList.add('imagen');
+    divinfo.classList.add('info');
     divbotones.classList.add('botonesadmin');
 
-    divlista.classList.add('lista');
-    divlista.classList.add('lista-usuario');
+    divlista.classList.add('lista', 'lista-con-imagen');
+
+    const imagen = document.createElement('img');
+    const rutaFoto = aula.foto || 'img/icons/bank.svg';
+    imagen.src = rutaFoto.startsWith('/') ? rutaFoto : `/${rutaFoto}`;
+    imagen.alt = `Imagen del aula ${aula.nombre}`;
+    divimagen.append(imagen);
 
     const id = document.createElement('h3');
     id.textContent = `Id: ${aula.id_aula}`;
-    divlista.append(id);
+    divinfo.append(id);
     const nombre = document.createElement('h3');
     nombre.textContent = aula.nombre;
-    divlista.append(nombre);
+    divinfo.append(nombre);
     const ubi = document.createElement('p');
     ubi.textContent = `Planta: ${aula.planta}`;
-    divlista.append(ubi);
+    divinfo.append(ubi);
     const cap = document.createElement('p');
     cap.textContent = `Capacidad: ${aula.capacidad}`;
-    divlista.append(cap);
+    divinfo.append(cap);
     const equip = document.createElement('p');
     const equipamiento = aula.equipamiento;
     equip.textContent = `Equipamiento: ${equipamiento || 'No especificado'}`;
-    divlista.append(equip);
+    divinfo.append(equip);
     const estado = document.createElement('p');
     estado.textContent = `Estado: ${aula.estado}`;
-    divlista.append(estado);
+    divinfo.append(estado);
 
     const botonEditar = document.createElement('button');
     botonEditar.type = 'button';
@@ -53,7 +62,7 @@ function mostrarAulaEnLista(aula) {
     divbotones.append(botonEliminar);
     divbotones.append(botonEditar);
 
-    divlista.append(divbotones);
+    divlista.append(divimagen, divinfo, divbotones);
 
     elemento.append(divlista);
     //Añado cada cosa de html creada al elemento li y luego ese elemento lo añado al container

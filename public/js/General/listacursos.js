@@ -18,7 +18,7 @@ function mostrarCursoEnLista(curso) {
     botonDetalles.type = 'button';
     botonDetalles.textContent = curso.nombre;
     botonDetalles.addEventListener('click', () => {
-        window.location.href = `/cursos/curso1?id=${curso.id}`;
+        window.location.href = `/cursos/curso1?idCurso=${curso.id}`;
     });
 
     botonMatricula.type = 'button';

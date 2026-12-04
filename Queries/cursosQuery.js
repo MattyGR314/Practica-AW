@@ -49,4 +49,14 @@ async function altaCurso(db, curso) {
     ]);
 }
 
-module.exports = { listarCursos, obtenerDatosAlta, altaCurso };
+async function obtenerDatosCurso(db, idCurso) {
+    const sql = `
+        SELECT *
+        FROM cursos 
+        WHERE id_curso = ?
+    `;
+    const rows = await db.query(sql, [idCurso]);
+    return rows[0] || null;
+}
+
+module.exports = { listarCursos, obtenerDatosAlta, altaCurso, obtenerDatosCurso };
