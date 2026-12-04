@@ -33,10 +33,10 @@ function mostrarCurso(curso) {  //monta la página desde 0 del cursod e forma di
         ['Descripción', curso.descripcion],
         ['Docente responsable', curso.docente],
         ['Aula asignada', curso.aula],
-        ['Fecha de inicio', curso.fechaInicio],
-        ['Fecha de finalización', curso.fechaFin],
+        ['Fecha de inicio', curso.fecha_inicio],
+        ['Fecha de finalización', curso.fecha_fin],
         ['Horario', curso.horario],
-        ['Número máximo de plazas', curso.maxPlazas],
+        ['Número máximo de plazas', curso.plazas],
         ['Estado', curso.estado]
     ];
 

@@ -15,8 +15,8 @@ async function listarAulasInact(db) {
     return aulas = await aulasQuery.listarAulas(db);
 }
 
-async function altaAula(db, nombre, edificio, planta, capacidad, equipamiento) {
-    const camposTexto = [nombre, edificio, planta, equipamiento];
+async function altaAula(db, nombre, edificio, planta, capacidad, equipamiento, imagen) {
+    const camposTexto = [nombre, edificio, planta, equipamiento, imagen];
     const capacidadNumero = Number(capacidad);
     if (!camposTexto.every((campo) => typeof campo === 'string' && campo.trim()) ||
         !Number.isInteger(capacidadNumero) || capacidadNumero <= 0) {
@@ -24,7 +24,7 @@ async function altaAula(db, nombre, edificio, planta, capacidad, equipamiento) {
         error.statusCode = 400;
         throw error;
     }
-    return aulasQuery.altaAula(db, nombre, edificio, planta, capacidadNumero, equipamiento);
+    return aulasQuery.altaAula(db, nombre, edificio, planta, capacidadNumero, equipamiento, imagen);
 }
 
 module.exports = {

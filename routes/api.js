@@ -4,15 +4,30 @@ const cursosSA = require('../Servicios/cursosSA.js');
 const docentesSA = require('../Servicios/docentesSA.js');
 const matriculasSA = require('../Servicios/matriculasSA.js');
 const usuariosSA = require('../Servicios/usuariosSA.js');
+const multer = require('multer');
+const path = require('path');
 
 const router = express.Router();
+
+const storage = multer.diskStorage({
+    destination: function (req, file, cb) {
+        cb(null, path.join(__dirname, '../public/uploads/'));
+    },
+
+    filename: function (req, file, cb) {
+        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);    //mas seguridad
+        const extension = path.extname(file.originalname);
+        cb(null, file.fieldname + '-' + uniqueSuffix + extension);
+    }
+});
+const upload = multer({ storage });
 
 async function responderAlta(res, crear) {
     try {
         const resultado = await crear();
         const reactivada = Boolean(resultado && resultado.reactivada);
         return res.status(reactivada ? 200 : 201).json({
-            id: resultado && resultado.insertId !== undefined ? resultado.insertId : null,
+            id: resultado && resultado.insertId !== undefined ? String(resultado.insertId) : null,
             mensaje: reactivada ? 'Matrícula reactivada correctamente.' : 'Registro creado correctamente.'
         });
     } catch (error) {
@@ -41,15 +56,17 @@ router.get('/db-check', async (req, res) => {
     }
 });
 
-router.post('/aulas', (req, res) => {
+router.post('/aulas', upload.single('imagen'), (req, res) => {
     const { nombre, edificio, planta, capacidad, equipamiento } = req.body || {};
+    const imagen = req.file ? `uploads/${req.file.filename}` : null;
     return responderAlta(res, () => aulasSA.altaAula(
         req.app.locals.db,
         nombre,
         edificio,
         planta,
         capacidad,
-        equipamiento
+        equipamiento,
+        imagen
     ));
 });
 

@@ -1,3 +1,5 @@
+
+
 document.querySelectorAll('form[data-api-form]').forEach((form) => {
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -17,36 +19,47 @@ document.querySelectorAll('form[data-api-form]').forEach((form) => {
             }
         }
 
-        const datos = {};
-        new FormData(form).forEach((valor, campo) => {
-            datos[campo] = valor;
-        });
-
-        ['capacidad', 'id_docente', 'id_aula', 'id_usuario', 'id_curso', 'plazas']
-            .forEach((campo) => {
-                if (datos[campo] !== undefined) {
-                    datos[campo] = Number(datos[campo]);
-                }
-            });
-
         if (submitButton) {
             submitButton.disabled = true;
         }
         feedback.textContent = '';
 
         try {
-            const respuesta = await fetch(form.action, {
+            const formData = new FormData(form);
+            const opciones = {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(datos)
-            });
+                body: formData
+            };
+
+            if (!form.querySelector('input[type="file"]')) {
+                const datos = {};
+                formData.forEach((valor, campo) => {
+                    datos[campo] = valor;
+                });
+
+                ['capacidad', 'id_docente', 'id_aula', 'id_usuario', 'id_curso', 'plazas']
+                    .forEach((campo) => {
+                        if (datos[campo] !== undefined) {
+                            datos[campo] = Number(datos[campo]);
+                        }
+                    });
+
+                opciones.headers = { 'Content-Type': 'application/json' };
+                opciones.body = JSON.stringify(datos);
+            }
+
+            const respuesta = await fetch(form.action, opciones);
             const resultado = await respuesta.json();
 
             if (!respuesta.ok) {
                 throw new Error(resultado.error || 'No se pudo completar el alta.');
             }
 
-            window.location.assign(form.dataset.redirectUrl);
+            if(form.dataset.successAction === 'stay') {
+                window.alert(`${resultado.mensaje}\n Creado con ID: ${resultado.id}`);
+            } else {
+                window.location.assign(form.dataset.redirectUrl);
+            }
         } catch (error) {
             feedback.textContent = error.message || 'No se pudo completar el alta.';
         } finally {

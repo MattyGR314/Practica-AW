@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <form action="/api/aulas" method="post" data-api-form data-redirect-url="/aulas/gestionar">
+    <form action="/api/aulas" method="post" data-api-form data-success-action="stay" data-redirect-url="/aulas/gestionar" enctype="multipart/form-data">
         <h1>Alta de Aula</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
@@ -41,6 +41,10 @@
         <div class="form-group">
             <label for="equipamiento">Equipamiento:</label>
             <input type="text" id="equipamiento" name="equipamiento" placeholder="Proyector, ordenadores" required>
+        </div>
+        <div class="form-group">
+            <label for="imagen">Imagen:</label>
+            <input type="file" id="imagen" name="imagen" accept="image/*">
         </div>
         <button type="submit" id="guardar-aula">Guardar Aula</button>
         <button type="button" onclick="window.location.href='/aulas/gestionar'">Volver a Gestionar Aulas</button>

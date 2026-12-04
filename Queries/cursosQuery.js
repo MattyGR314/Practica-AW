@@ -51,9 +51,21 @@ async function altaCurso(db, curso) {
 
 async function obtenerDatosCurso(db, idCurso) {
     const sql = `
-        SELECT *
-        FROM cursos 
-        WHERE id_curso = ?
+        SELECT c.id_curso,
+        c.nombre,
+        c.descripcion,
+        d.nombre AS docente,
+        a.nombre AS aula,
+        c.imagen,
+        c.fecha_inicio AS fecha_inicio,
+        c.fecha_fin AS fecha_fin,
+        c.horario,
+        c.plazas,
+        c.estado
+        FROM cursos c
+        JOIN docentes d ON d.id_docente = c.id_docente
+        JOIN aulas a ON a.id_aula = c.id_aula
+        WHERE c.id_curso = ?
     `;
     const rows = await db.query(sql, [idCurso]);
     return rows[0] || null;
