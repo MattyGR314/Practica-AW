@@ -68,6 +68,19 @@ async function contarUsuariosActivos(db) {
     }
 }
 
+async function obtenerUsuarioPorEmail(db, email) {
+    if (typeof email !== 'string' || !email.trim()) {
+        const error = new Error('Email inválido.');
+        error.statusCode = 400;
+        throw error;
+    }
+    const rows = await db.query(
+        'SELECT id_usuario, nombre, email, foto, rol, password, activo FROM usuarios WHERE email = ?',
+        [email.trim().toLowerCase()]
+    );
+    return rows[0] || null;
+}
+
 module.exports = {
     listarUsuarios,
     altaUsuario,
@@ -75,5 +88,6 @@ module.exports = {
     listarRoles,
     editarUsuario,
     bajaUsuario,
-    contarUsuariosActivos
+    contarUsuariosActivos,
+    obtenerUsuarioPorEmail
 };

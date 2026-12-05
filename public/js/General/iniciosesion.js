@@ -13,16 +13,35 @@ if (!form) {
             event.preventDefault(); // Evita que el formulario se envíe automáticamente
             console.error('No se encontraron los campos de entrada requeridos.');
             return;
-        } else if (emailInput.value.includes('@') === false) { //Falta aqui que la contraseña y el usuario coincidan
+        } else if (emailInput.value.includes('@') === false) {
             event.preventDefault(); // Evita que el formulario se envíe automáticamente
             window.mostrarPopup('El correo o la contraseña son incorrectos.');
             return;
-        } else {
-            event.preventDefault(); // hastsa q tengamos el procesar.php
-            window.mostrarPopup('Ingreso exitoso.');
-            return;
         }
-        
+
+        event.preventDefault();
+        fetch('/usuarios/inicio-sesion', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                email: emailInput.value,
+                password: passwordInput.value
+            })
+        })
+            .then(async (response) => {
+                const data = await response.json();
+                if (!response.ok) {
+                    throw new Error(data.error || 'Correo o contraseña incorrectos.');
+                }
+                window.mostrarPopup('Ingreso exitoso.', () => {
+                    window.location.href = data.usuario.rol === 'admin'
+                        ? '/administracion'
+                        : '/usuarios/perfil';
+                });
+            })
+            .catch((error) => {
+                window.mostrarPopup(error.message);
+            });
     });
 }
 

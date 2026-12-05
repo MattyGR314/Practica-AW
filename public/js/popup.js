@@ -1,4 +1,4 @@
-window.mostrarPopup = (mensaje) => {
+window.mostrarPopup = (mensaje, alAceptar) => {
     let popup;
     let textoPopup;
 
@@ -21,9 +21,14 @@ window.mostrarPopup = (mensaje) => {
     botonCerrar.type = 'button';
     botonCerrar.className = 'app-popup__button';
     botonCerrar.textContent = 'Aceptar';
-    botonCerrar.addEventListener('click', () => {popup.close(); 
+    botonCerrar.addEventListener('click', () => {
+        popup.close();
         popup.remove();
-        window.location.reload();
+        if (typeof alAceptar === 'function') {
+            alAceptar();
+        } else {
+            window.location.reload();
+        }
     });
     contenido.append(titulo, textoPopup, botonCerrar);
     popup.append(contenido);

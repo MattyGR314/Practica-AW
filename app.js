@@ -20,8 +20,25 @@ const pool = mariadb.createPool({
 
 app.locals.db = pool;
 
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production'
+    }
+
+}));
+
 app.set('views', path.join(__dirname, 'views'));
 app.set('view engine', 'ejs');
+
+app.use((req, res, next) => {
+    res.locals.usuario = req.session.usuario || null;
+    next();
+});
 
 app.use(morgan('dev')); //mostrar peticiones en la consola
 app.use(express.json());
@@ -73,17 +90,7 @@ app.use((err, req, res, next) => {
     });
 });
 
-app.use(session({
-    secret: process.env.SESSION_SECRET,
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-        httpOnly: true,
-        sameSite: 'lax',
-        secure: process.env.NODE_ENV === 'production'
-    }
 
-}));
 
 if (require.main === module) {
     app.listen(PORT, () => {

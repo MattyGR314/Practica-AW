@@ -13,6 +13,38 @@ if (!headerContainer) {
         .then(html => {
             headerContainer.innerHTML = html;
 
+            const botonCerrarSesion = headerContainer.querySelector('#cerrar-sesion');
+            const activarCerrarSesion = () => {
+                botonCerrarSesion.addEventListener('click', async () => {
+                    try {
+                        const response = await fetch('/usuarios/cerrar-sesion', {
+                            method: 'POST'
+                        });
+                        const data = await response.json();
+                        if (!response.ok) {
+                            throw new Error(data.error || 'No se pudo cerrar la sesión.');
+                        }
+                        window.mostrarPopup('Has cerrado sesión correctamente.', () => {
+                            window.location.href = '/index';
+                        });
+                    } catch (error) {
+                        window.mostrarPopup(error.message);
+                    }
+                });
+            };
+
+            if (botonCerrarSesion && typeof window.mostrarPopup === 'function') {
+                activarCerrarSesion();
+            } else if (botonCerrarSesion) {
+                const popupScript = document.createElement('script');
+                popupScript.src = '/js/popup.js';
+                popupScript.onload = activarCerrarSesion;
+                popupScript.onerror = () => {
+                    console.error('No se pudo cargar js/popup.js.');
+                };
+                document.body.appendChild(popupScript);
+            }
+
             if (typeof window.aplicarPreferencias === 'function') {
                 window.aplicarPreferencias();
             } else {

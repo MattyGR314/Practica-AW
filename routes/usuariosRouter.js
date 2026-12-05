@@ -69,6 +69,33 @@ router.get('/inicio-sesion', (req, res) => {
     res.render('General/inicio-sesion');
 });
 
+router.post('/inicio-sesion', async (req, res, next) => {
+    try {
+        const usuario = await usuariosSA.iniciarSesion(
+            req.app.locals.db,
+            req.body.email,
+            req.body.password
+        );
+
+        req.session.usuario = usuario; //guarda la sesion
+        res.json({ ok: true, usuario });
+    } catch (error) {
+        return res.status(error.statusCode || 500).json({
+            error: error.statusCode ? error.message : 'Error interno del servidor.'
+        });
+    }
+});
+
+router.post('/cerrar-sesion', (req, res) => {
+    req.session.destroy(err => {
+        if (err) {
+            return res.status(500).json({ error: 'Error al cerrar sesión.' });
+        }
+        res.clearCookie('connect.sid');
+        res.json({ ok: true });
+    });
+});
+
 router.post('/usuarios', upload.single('foto'), (req, res) => {
     const datos = req.body || {};
     const { nombre, email, password, confirmar_password } = datos;

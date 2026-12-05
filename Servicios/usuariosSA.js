@@ -1,4 +1,7 @@
 const usuariosQuery = require('../Queries/usuariosQuery.js');
+const bcrypt = require('bcrypt');
+
+const SALT_ROUNDS = 12;
 
 async function listarUsuarios(db) {
     return usuariosQuery.listarUsuarios(db);
@@ -24,10 +27,11 @@ async function altaUsuario(db, datos) {
     }
 
     try {
+        const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
         return await usuariosQuery.altaUsuario(db, {
             nombre,
             email,
-            password,
+            password: passwordHash,
             foto: foto || null
         });
     } catch (error) {
@@ -115,6 +119,30 @@ async function contarUsuariosActivos(db) {
     }
 }
 
+async function iniciarSesion(db, email, password) {
+    if (typeof email !== 'string' || typeof password !== 'string') {
+        const error = new Error('Credenciales inválidas.');
+        error.statusCode = 401;
+        throw error;
+    }
+
+    const usuario = await usuariosQuery.obtenerUsuarioPorEmail(db, email.trim().toLowerCase());
+    if (!usuario || usuario.activo !== 1 ||
+        usuario.password !== password) {//para contraseñas encruiptadas: !await bcrypt.compare(password, usuario.password)
+        const error = new Error('Correo o contraseña incorrectos.');
+        error.statusCode = 401;
+        throw error;
+    }
+
+    return {
+        id: usuario.id_usuario,
+        nombre: usuario.nombre,
+        email: usuario.email,
+        foto: usuario.foto,
+        rol: usuario.rol
+    };
+}
+
 module.exports = {
     listarUsuarios,
     obtenerUsuario,
@@ -122,5 +150,6 @@ module.exports = {
     altaUsuario,
     editarUsuario,
     bajaUsuario,
-    contarUsuariosActivos
+    contarUsuariosActivos,
+    iniciarSesion
 };

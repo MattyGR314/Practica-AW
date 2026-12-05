@@ -10,7 +10,7 @@
 </head>
 <body>
     <div id="header"></div>
-    <form id="forminiciosesion" action="procesar.php" method="post">
+    <form id="forminiciosesion" action="/usuarios/inicio-sesion" method="post">
          
         <nav class ="migas" aria-label="Migas de pan">
         <ul class="breadcrumb">
@@ -20,10 +20,9 @@
     </nav>
         
         <h1><img src="../img/icons/person-circle.svg" alt="Iniciar Sesión"> Iniciar Sesión</h1>
-        <!-- el procesar.php es donde se mandan los datos del formulario, queremos que vayan a la BBDD-->
          <div class="form-gupo">
             <p>Email: </p>
-            <input id="email" type="email" name="mail" placeholder="ejemplo@gmail.com" required>
+            <input id="email" type="email" name="email" placeholder="ejemplo@gmail.com" required>
          </div>
         
          <div class="form-gupo">
