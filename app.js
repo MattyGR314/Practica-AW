@@ -48,6 +48,7 @@ app.use((req, res) => {
         return res.status(404).json({ error: 'Ruta API no encontrada.' });
     }
     res.status(404).render('error', {
+        statusCode: 404,
         message: 'Página no encontrada.'
     });
 });
@@ -67,6 +68,7 @@ app.use((err, req, res, next) => {
         });
     }
     res.status(statusCode).render('error', {
+        statusCode,
         message: statusCode === 500 ? 'Error interno del servidor.' : err.message
     });
 });

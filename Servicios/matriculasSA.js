@@ -60,8 +60,13 @@ async function bajaMatricula(db, idMatricula) {
 }
 
 async function contarMatriculasActivas(db) {
-    const numeroMatriculas = await matriculasQuery.contarMatriculasActivas(db);
-    return numeroMatriculas;
+    try {
+        const numeroMatriculas = await matriculasQuery.contarMatriculasActivas(db);
+        return numeroMatriculas;
+    } catch (error) {
+        console.error('Error contando matrículas activas:', error);
+        throw error;
+    }
 }
 
 module.exports = {

@@ -661,3 +661,84 @@ body.contraste-alto .app-popup__button {
     background-color: #ffff00;
     color: #000000;
 }
+
+.error-page {
+    display: grid;
+    place-items: center;
+    box-sizing: border-box;
+    padding: clamp(2rem, 6vw, 5rem) 1rem;
+}
+
+.error-card {
+    box-sizing: border-box;
+    width: min(100%, 48rem);
+    padding: clamp(1.5rem, 5vw, 3rem);
+    border: 2px solid var(--true-red);
+    border-radius: 12px;
+    background-color: var(--old-green);
+    box-shadow: 0 2px 15px rgba(7, 41, 71, 0.25);
+}
+
+.error-code {
+    margin: 0 0 0.75rem;
+    color: var(--true-red);
+    font-size: clamp(1.25rem, 4vw, 2rem);
+    font-weight: bold;
+}
+
+.error-card h1 {
+    margin: 0 0 1rem;
+    font-size: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.error-message {
+    margin: 0 auto 1.5rem;
+    max-width: 38rem;
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+}
+
+.error-home {
+    display: inline-block;
+    padding: 0.65rem 1rem;
+    border-radius: 5px;
+    background-color: var(--true-red);
+    color: var(--peach-blush);
+    font-weight: bold;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.error-home:hover,
+.error-home:focus-visible {
+    background-color: var(--true-red-dark);
+    color: var(--peach-blush);
+    transform: translateY(1px);
+}
+
+.error-home:focus-visible {
+    outline: 2px solid var(--dark-green);
+    outline-offset: 3px;
+}
+
+body.modo-oscuro .error-card {
+    border-color: var(--true-red);
+    background-color: #041A2B;
+}
+
+body.modo-oscuro .error-home {
+    color: var(--peach-blush);
+}
+
+body.contraste-alto .error-card {
+    border: 2px solid #ffffff;
+    background-color: #000000;
+    box-shadow: none;
+}
+
+body.contraste-alto .error-home {
+    border: 2px solid #ffffff;
+    background-color: #ffff00;
+    color: #000000;
+    text-decoration: underline;
+}

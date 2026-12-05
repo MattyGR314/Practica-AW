@@ -13,7 +13,7 @@ router.get('/', (req, res) => {
 });
 
 router.get('/estadisticas', async (req, res) => {
-     const [numeroAulas, numeroCursos, numeroUsuarios, numeroDocentes, numeroMatriculas] = await Promise.all([
+    const [numeroAulas, numeroCursos, numeroUsuarios, numeroDocentes, numeroMatriculas] = await Promise.all([
         aulasSA.contarAulasActivas(req.app.locals.db),
         cursosSA.contarCursosActivos(req.app.locals.db),
         usuariosSA.contarUsuariosActivos(req.app.locals.db),

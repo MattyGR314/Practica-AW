@@ -3,12 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Error</title>
+    <base href="/">
+    <title>Error <%= statusCode %> | Centro de Formación</title>
+    <link rel="stylesheet" href="/bootstrap-5.1.1-dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-    <main>
-        <h1><%= message %></h1>
-        <a href="/index">Volver al inicio</a>
+    <%- include('../public/header.html') %>
+
+    <main class="error-page">
+        <section class="error-card" role="alert" aria-labelledby="error-title">
+            <p class="error-code">Error <%= statusCode %></p>
+            <h1 id="error-title">No hemos podido completar tu solicitud</h1>
+            <p class="error-message"><%= message %></p>
+            <a class="error-home" href="/index">Volver al inicio</a>
+        </section>
     </main>
+
+    <%- include('../public/footer.html') %>
+    <script src="/js/General/preferencias.js"></script>
+    <script>window.aplicarPreferencias();</script>
+    <script src="/js/menu.js"></script>
 </body>
 </html>
