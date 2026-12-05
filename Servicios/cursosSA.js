@@ -25,7 +25,9 @@ async function altaCurso(db, datos) {
         fechaFin.toISOString().slice(0, 10) === datos.fecha_fin;
 
     if (!fechaInicioValida || !fechaFinValida || fechaFin < fechaInicio) {
-        window.mostrarPopup('Indica un rango de fechas válido.');
+        const error = new Error('Indica un rango de fechas válido.');
+        error.statusCode = 400;
+        throw error;
         return idNuevo;
     }
     
@@ -33,16 +35,22 @@ async function altaCurso(db, datos) {
     const docente = await docentesQuery.obtenerDocente(db, datos.id_docente);
 
     if (!aula || !docente) {
-        window.mostrarPopup('El docente o el aula seleccionados no existen.');
+        const error = new Error('Indica un rango de fechas válido.');
+        error.statusCode = 400;
+        throw error;
         return idNuevo;
     }
 
     if (!docente.activo || !aula.estado === 'activa') {
-        window.mostrarPopup('El docente y el aula deben estar activos.');
+        const error = new Error('Indica un rango de fechas válido.');
+        error.statusCode = 400;
+        throw error;
         return idNuevo;
     }
     if (datos.plazas > Number(aula.capacidad)) {
-        window.mostrarPopup('Las plazas del curso no pueden superar la capacidad del aula.');
+        const error = new Error('Las plazas del curso no pueden superar la capacidad del aula.');
+        error.statusCode = 400;
+        throw error;
         return idNuevo;
     }
 
@@ -107,15 +115,26 @@ async function editarCurso(db, idCurso, datos) {
         throw errorValidacion('Curso no encontrado.', 404);
     }
 
-    const relaciones = await cursosQuery.obtenerDatosAlta(db, id_docente, id_aula);
-    if (!relaciones) {
-        throw errorValidacion('El docente o el aula seleccionados no existen.', 404);
+    const aula = await aulasQuery.obtenerAula(db, datos.id_aula);
+    const docente = await docentesQuery.obtenerDocente(db, datos.id_docente);
+
+    if (!aula || !docente) {
+        const error = new Error('El docente o el aula seleccionados no existen.');
+        error.statusCode = 404;
+        throw error;
+    }
+
+    if (!docente.activo || aula.estado !== 'activa') {
+        const error = new Error('Docente o aula inactivos');
+        error.statusCode = 400;
+        throw error;
+        return idNuevo;
     }
     if (estado === 'activo' &&
-        (Number(relaciones.docenteActivo) !== 1 || relaciones.estadoAula !== 'activa')) {
+        (Number(docente.activo) !== 1 || aula.estado !== 'activa')) {
         throw errorValidacion('Un curso activo necesita un docente y un aula activos.', 409);
     }
-    if (plazas > Number(relaciones.capacidad)) {
+    if (plazas > Number(aula.capacidad)) {
         throw errorValidacion('Las plazas del curso no pueden superar la capacidad del aula.');
     }
 

@@ -64,7 +64,14 @@ document.querySelectorAll('form[data-api-form]').forEach((form) => {
                 window.location.assign(form.dataset.redirectUrl);
             }
         } catch (error) {
-            feedback.textContent = error.message || 'No se pudo completar el alta.';
+            const mensaje = error.message || 'No se pudo completar el alta.';
+
+            if (typeof window.mostrarPopup === 'function') {
+                window.mostrarPopup(mensaje, () => {});
+            } else {
+                feedback.textContent = mensaje;
+            }
+            
         } finally {
             if (submitButton) {
                 submitButton.disabled = false;
