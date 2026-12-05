@@ -52,12 +52,24 @@ async function obtenerAula(db, id) {
         console.error('Error obteniendo aula:', error);
         throw error;
     }
-}   
+} 
+
+async function contarAulasActivas(db) {
+    try {
+        const sql = 'SELECT COUNT(*) AS total FROM aulas WHERE estado = ?';
+        const result = await db.query(sql, ['activa']);
+        return result[0].total;
+    } catch (error) {
+        console.error('Error contando aulas activas:', error);
+        throw error;
+    }
+}
 
 module.exports = {
     listarAulas,
     altaAula,
     bajaAula,
     editarAula,
-    obtenerAula
+    obtenerAula,
+    contarAulasActivas
 };

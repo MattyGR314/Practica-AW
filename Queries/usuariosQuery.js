@@ -57,11 +57,23 @@ async function bajaUsuario(db, idUsuario) {
     );
 }
 
+async function contarUsuariosActivos(db) {
+    try {
+        const sql = 'SELECT COUNT(*) AS total FROM usuarios WHERE activo = ?';
+        const result = await db.query(sql, [1]);
+        return result[0].total;
+    } catch (error) {
+        console.error('Error contando usuarios activos:', error);
+        throw error;
+    }
+}
+
 module.exports = {
     listarUsuarios,
     altaUsuario,
     obtenerUsuario,
     listarRoles,
     editarUsuario,
-    bajaUsuario
+    bajaUsuario,
+    contarUsuariosActivos
 };

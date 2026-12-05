@@ -114,6 +114,17 @@ async function obtenerDatosCurso(db, idCurso) {
     return rows[0] || null;
 }
 
+async function contarCursosActivos(db) {
+    try {
+        const sql = 'SELECT COUNT(*) AS total FROM cursos WHERE estado = ?';
+        const result = await db.query(sql, ['activo']);
+        return result[0].total;
+    } catch (error) {
+        console.error('Error contando cursos activos:', error);
+        throw error;
+    }
+}
+
 module.exports = {
     listarCursos,
     obtenerDatosAlta,
@@ -121,5 +132,6 @@ module.exports = {
     obtenerCurso,
     editarCurso,
     bajaCurso,
-    obtenerDatosCurso
+    obtenerDatosCurso,
+    contarCursosActivos
 };

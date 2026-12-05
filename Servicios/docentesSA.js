@@ -109,11 +109,22 @@ async function bajaDocente(db, idDocente) {
     return docentesQuery.bajaDocente(db, idDocente);
 }
 
+async function contarDocentesActivos(db) {
+    try {
+        const numeroDocentes = await docentesQuery.contarDocentesActivos(db);
+        return numeroDocentes;
+    } catch (error) {
+        console.error('Error contando docentes activos:', error);
+        throw error;
+    }
+}
+
 module.exports = {
     listarDocentes,
     listarDocentesActivos,
     obtenerDocente,
     altaDocente,
     editarDocente,
-    bajaDocente
+    bajaDocente,
+    contarDocentesActivos
 };

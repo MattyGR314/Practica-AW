@@ -124,6 +124,17 @@ async function bajaMatricula(db, idMatricula) {
     );
 }
 
+async function contarMatriculasActivas(db) {
+    try {
+        const sql = 'SELECT COUNT(*) AS total FROM matriculas WHERE estado = ?';
+        const result = await db.query(sql, ['activa']);
+        return result[0].total;
+    } catch (error) {
+        console.error('Error contando matrículas activas:', error);
+        throw error;
+    }
+}
+
 async function editarMatricula(db, idMatricula, idUsuario, idCurso, fechaMatricula, estado) {
     const connection = await db.getConnection();
     let transaccionIniciada = false;
@@ -219,5 +230,6 @@ module.exports = {
     obtenerMatricula,
     altaMatricula,
     editarMatricula,
-    bajaMatricula
+    bajaMatricula,
+    contarMatriculasActivas
 };

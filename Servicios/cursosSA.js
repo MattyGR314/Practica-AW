@@ -165,6 +165,16 @@ async function bajaCurso(db, idCurso) {
     return cursosQuery.bajaCurso(db, idCurso);
 }
 
+async function contarCursosActivos(db) {
+    try {
+        const numeroCursos = await cursosQuery.contarCursosActivos(db);
+        return numeroCursos;
+    } catch (error) {
+        console.error('Error contando cursos activos:', error);
+        throw error;
+    }       
+}
+
 module.exports = {
     listarCursos,
     listarCursosActivos,
@@ -172,5 +182,6 @@ module.exports = {
     editarCurso,
     bajaCurso,
     detallesCurso,
-    obtenerCurso: cursosQuery.obtenerCurso
+    obtenerCurso: cursosQuery.obtenerCurso,
+    contarCursosActivos
 };

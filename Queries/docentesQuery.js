@@ -60,10 +60,22 @@ async function bajaDocente(db, idDocente) {
     );
 }
 
+async function contarDocentesActivos(db) {
+    try {
+        const sql = 'SELECT COUNT(*) AS total FROM docentes WHERE activo = ?';
+        const result = await db.query(sql, [1]);
+        return result[0].total;
+    } catch (error) {
+        console.error('Error contando docentes activos:', error);
+        throw error;
+    }
+}
+
 module.exports = {
     listarDocentes,
     altaDocente,
     obtenerDocente,
     editarDocente,
-    bajaDocente
+    bajaDocente,
+    contarDocentesActivos
 };

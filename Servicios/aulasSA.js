@@ -53,6 +53,16 @@ async function editarAula(db, id_aula, datos) {
     return aulasQuery.editarAula(db, id_aula, datos.nombre, datos.edificio, datos.planta, capacidadNumero, datos.equipamiento, datos.estado, datos.foto);
 }
 
+async function contarAulasActivas(db) {
+    try {
+        const numeroAulas = await aulasQuery.contarAulasActivas(db);
+        return numeroAulas;
+    } catch (error) {
+        console.error('Error contando aulas activas:', error);
+        throw error;
+    }
+}
+
  
 module.exports = {
     listarAulas,
@@ -60,5 +70,6 @@ module.exports = {
     altaAula,
     bajaAula,
     editarAula,
-    obtenerAula
+    obtenerAula,
+    contarAulasActivas
 };

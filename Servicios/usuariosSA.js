@@ -105,11 +105,22 @@ async function bajaUsuario(db, idUsuario) {
     return usuariosQuery.bajaUsuario(db, idUsuario);
 }
 
+async function contarUsuariosActivos(db) {
+    try {
+        const numeroUsuarios = await usuariosQuery.contarUsuariosActivos(db);
+        return numeroUsuarios;
+    } catch (error) {
+        console.error('Error contando usuarios activos:', error);
+        throw error;
+    }
+}
+
 module.exports = {
     listarUsuarios,
     obtenerUsuario,
     listarRoles,
     altaUsuario,
     editarUsuario,
-    bajaUsuario
+    bajaUsuario,
+    contarUsuariosActivos
 };

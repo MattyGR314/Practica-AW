@@ -59,10 +59,16 @@ async function bajaMatricula(db, idMatricula) {
     return matriculasQuery.bajaMatricula(db, idMatricula);
 }
 
+async function contarMatriculasActivas(db) {
+    const numeroMatriculas = await matriculasQuery.contarMatriculasActivas(db);
+    return numeroMatriculas;
+}
+
 module.exports = {
     listarMatriculas,
     obtenerMatricula,
     altaMatricula,
     editarMatricula,
-    bajaMatricula
+    bajaMatricula,
+    contarMatriculasActivas
 };
