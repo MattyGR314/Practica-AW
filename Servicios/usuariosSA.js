@@ -107,7 +107,7 @@ async function editarUsuario(db, idUsuario, datos) {
 }
 
 async function bajaUsuario(db, idUsuario) {
-    const matriculas = await matriculasQuery.listarMatriculasMatriculasPorUsuario(db, idUsuario);
+    const matriculas = await matriculasQuery.listarMatriculasPorUsuario(db, idUsuario);
 
     for (const matricula of matriculas) {
         await matriculasQuery.bajaMatricula(db, matricula.id_matricula);
