@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <form action="/matriculas/matriculas/<%= matricula.id_matricula %>" method="post" data-api-edit data-redirect-url="/matriculas/gestionar">
+    <form class="form-admin-grid" action="/matriculas/matriculas/<%= matricula.id_matricula %>" method="post" data-api-edit data-redirect-url="/matriculas/gestionar">
         <h1>Editar Matrícula</h1>
         <div class="form-group">
             <label for="id_usuario">Alumno:</label>
@@ -53,8 +53,10 @@
                 <option value="cancelada" <%= matricula.estado === 'cancelada' ? 'selected' : '' %>>Cancelada</option>
             </select>
         </div>
-        <button type="submit">Guardar Cambios</button>
-        <button type="button" onclick="window.location.href='/matriculas/gestionar'">Cancelar</button>
+        <div class="form-actions">
+            <button type="submit">Guardar Cambios</button>
+            <button type="button" onclick="window.location.href='/matriculas/gestionar'">Cancelar</button>
+        </div>
     </form>
 
     <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>

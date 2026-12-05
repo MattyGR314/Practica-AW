@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <form id="form-editar-aula" action="/aulas/aulas/<%= JSON.parse(aula).id_aula %>" method="post" data-api-form data-success-action="stay" data-redirect-url="/aulas/gestionar" enctype="multipart/form-data" data-aula="<%= aula %>">
+    <form class="form-admin-grid" id="form-editar-aula" action="/aulas/aulas/<%= JSON.parse(aula).id_aula %>" method="post" data-api-form data-success-action="stay" data-redirect-url="/aulas/gestionar" enctype="multipart/form-data" data-aula="<%= aula %>">
         <h1>Editar Aula</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
@@ -53,7 +53,9 @@
             <label for="foto">Imagen:</label>
             <input type="file" id="foto" name="foto" accept="image/*" value="<%= JSON.parse(aula).foto %>">
         </div>
-        <button type="submit">Guardar Cambios</button>
+        <div class="form-actions">
+            <button type="submit">Guardar Cambios</button>
+        </div>
     </form>
 
     <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>

@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <form action="/docentes/docentes" method="post" data-api-form data-redirect-url="/docentes/gestionar" enctype="multipart/form-data">
+    <form class="form-admin-grid" action="/docentes/docentes" method="post" data-api-form data-redirect-url="/docentes/gestionar" enctype="multipart/form-data">
         <h1>Alta de Docente</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
@@ -42,8 +42,10 @@
             <label for="foto">Foto del docente (opcional):</label>
             <input type="file" id="foto" name="foto" accept=".jpg,.jpeg,.png,.gif,.webp">
         </div>
-        <button type="submit">Guardar Docente</button>
-        <button type="button" onclick="window.location.href='/docentes/gestionar'">Volver a Gestionar Docentes</button>
+        <div class="form-actions">
+            <button type="submit">Guardar Docente</button>
+            <button type="button" onclick="window.location.href='/docentes/gestionar'">Volver a Gestionar Docentes</button>
+        </div>
     </form>
 
     <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>

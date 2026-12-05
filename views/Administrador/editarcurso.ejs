@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <form action="/cursos/cursos/<%= curso.id_curso %>" method="post" data-api-edit data-api-method="PUT" data-redirect-url="/cursos/gestionar" enctype="multipart/form-data">
+    <form class="form-admin-grid" action="/cursos/cursos/<%= curso.id_curso %>" method="post" data-api-edit data-api-method="PUT" data-redirect-url="/cursos/gestionar" enctype="multipart/form-data">
         <h1>Editar Curso</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
@@ -83,8 +83,10 @@
             <label for="imagen">Cambiar imagen (opcional):</label>
             <input type="file" id="imagen" name="imagen" accept=".jpg,.jpeg,.png,.gif,.webp">
         </div>
-        <button type="submit">Guardar Cambios</button>
-        <button type="button" onclick="window.location.href='/cursos/gestionar'">Cancelar</button>
+        <div class="form-actions">
+            <button type="submit">Guardar Cambios</button>
+            <button type="button" onclick="window.location.href='/cursos/gestionar'">Cancelar</button>
+        </div>
     </form>
 
     <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>

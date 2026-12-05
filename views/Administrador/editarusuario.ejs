@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <form action="/usuarios/usuarios/<%= usuario.id_usuario %>" method="post" data-api-edit data-redirect-url="/usuarios/gestionar" enctype="multipart/form-data">
+    <form class="form-admin-grid" action="/usuarios/usuarios/<%= usuario.id_usuario %>" method="post" data-api-edit data-redirect-url="/usuarios/gestionar" enctype="multipart/form-data">
         <h1>Editar Usuario</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
@@ -55,9 +55,11 @@
             <label for="foto">Cambiar foto (opcional):</label>
             <input type="file" id="foto" name="foto" accept=".jpg,.jpeg,.png,.gif,.webp">
         </div>
-        <p>La contraseña no se modifica desde este formulario.</p>
-        <button type="submit">Guardar Cambios</button>
-        <button type="button" onclick="window.location.href='/usuarios/gestionar'">Cancelar</button>
+        <p class="form-note">La contraseña no se modifica desde este formulario.</p>
+        <div class="form-actions">
+            <button type="submit">Guardar Cambios</button>
+            <button type="button" onclick="window.location.href='/usuarios/gestionar'">Cancelar</button>
+        </div>
     </form>
 
     <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>

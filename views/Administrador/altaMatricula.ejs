@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <form action="/matriculas/matriculas" method="post" data-api-form data-redirect-url="/matriculas/gestionar">
+    <form class="form-admin-grid" action="/matriculas/matriculas" method="post" data-api-form data-redirect-url="/matriculas/gestionar">
         <h1>Alta de Matrícula</h1>
         <div class="form-group">
             <label for="id_usuario">Alumno:</label>
@@ -40,9 +40,11 @@
                 <% }); %>
             </select>
         </div>
-        <p>La matrícula se creará como activa con la fecha actual.</p>
-        <button type="submit">Crear Matrícula</button>
-        <button type="button" onclick="window.location.href='/matriculas/gestionar'">Volver a Gestionar Matrículas</button>
+        <p class="form-note">La matrícula se creará como activa con la fecha actual.</p>
+        <div class="form-actions">
+            <button type="submit">Crear Matrícula</button>
+            <button type="button" onclick="window.location.href='/matriculas/gestionar'">Volver a Gestionar Matrículas</button>
+        </div>
     </form>
 
     <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>

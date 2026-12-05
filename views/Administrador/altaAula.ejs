@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <form action="/aulas/aulas" method="post" data-api-form data-success-action="stay" data-redirect-url="/aulas/gestionar" enctype="multipart/form-data">
+    <form class="form-admin-grid" action="/aulas/aulas" method="post" data-api-form data-success-action="stay" data-redirect-url="/aulas/gestionar" enctype="multipart/form-data">
         <h1>Alta de Aula</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
@@ -46,8 +46,10 @@
             <label for="imagen">Imagen:</label>
             <input type="file" id="imagen" name="imagen" accept="image/*">
         </div>
-        <button type="submit" id="guardar-aula">Guardar Aula</button>
-        <button type="button" onclick="window.location.href='/aulas/gestionar'">Volver a Gestionar Aulas</button>
+        <div class="form-actions">
+            <button type="submit" id="guardar-aula">Guardar Aula</button>
+            <button type="button" onclick="window.location.href='/aulas/gestionar'">Volver a Gestionar Aulas</button>
+        </div>
     </form>
 
     <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>
