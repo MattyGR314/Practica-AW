@@ -114,6 +114,28 @@ async function contarCursosActivos(db) {
     }
 }
 
+async function obtenerCursoPorDocente(db, idDocente) {
+    try {
+    const sql = "SELECT COUNT(*) AS total FROM cursos WHERE id_docente = ? AND estado = 'activo'";
+    const result = await db.query(sql, [idDocente]);
+    return result[0].total;
+    } catch (error) {
+        console.error('Error leyendo cursos por docente', error);
+        throw error;
+    }
+}
+
+async function obtenerCursoPorAula(db, idAula) {
+    try {
+        const sql = 'SELECT COUNT(*) AS total FROM cursos WHERE id_aula = ?';
+        const result = await db.query(sql, [idAula]);
+        return result[0].total;
+    } catch (error) {
+        console.error('Error leyendo cursos por aula:', error);
+        throw error;
+    }
+}
+
 module.exports = {
     listarCursos,
     altaCurso,
@@ -121,5 +143,7 @@ module.exports = {
     editarCurso,
     bajaCurso,
     obtenerDatosCurso,
-    contarCursosActivos
+    contarCursosActivos,
+    obtenerCursoPorDocente,
+    obtenerCursoPorAula
 };

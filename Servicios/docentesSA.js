@@ -1,4 +1,5 @@
 const docentesQuery = require('../Queries/docentesQuery.js');
+const cursosQuery = require('../Queries/cursosQuery.js')
 
 async function listarDocentes(db) {
     return docentesQuery.listarDocentes(db);
@@ -106,7 +107,19 @@ async function editarDocente(db, idDocente, datos) {
 }
 
 async function bajaDocente(db, idDocente) {
-    return docentesQuery.bajaDocente(db, idDocente);
+
+    const contador = await cursosQuery.obtenerCursoPorDocente(db, idDocente);
+
+    if(Number(contador) === 0){
+        console.log("num", contador);
+        return await docentesQuery.bajaDocente(db, idDocente);
+    }
+    else{
+        const error = new Error('El docente tiene cursos activos.');
+        error.statusCode = 409;
+        throw error;
+    }
+    
 }
 
 async function contarDocentesActivos(db) {

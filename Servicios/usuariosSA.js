@@ -1,4 +1,5 @@
 const usuariosQuery = require('../Queries/usuariosQuery.js');
+const matriculasQuery = require('../Queries/matriculasQuery.js')
 const bcrypt = require('bcrypt');
 
 const SALT_ROUNDS = 12;
@@ -106,6 +107,12 @@ async function editarUsuario(db, idUsuario, datos) {
 }
 
 async function bajaUsuario(db, idUsuario) {
+    const matriculas = await matriculasQuery.listarMatriculasMatriculasPorUsuario(db, idUsuario);
+
+    for (const matricula of matriculas) {
+        await matriculasQuery.bajaMatricula(db, matricula.id_matricula);
+    }
+
     return usuariosQuery.bajaUsuario(db, idUsuario);
 }
 

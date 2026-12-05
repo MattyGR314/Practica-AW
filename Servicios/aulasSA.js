@@ -1,4 +1,5 @@
 const aulasQuery = require('../Queries/aulasQuery.js');
+const cursosQuery = require('../Queries/cursosQuery.js');
 
 
 async function listarAulas(db) {
@@ -33,6 +34,13 @@ async function altaAula(db, nombre, edificio, planta, capacidad, equipamiento, i
 }
 
 async function bajaAula(db, id_aula) {
+    const cursosVinculados = await cursosQuery.obtenerCursoPorAula(db, id_aula);
+    if (Number(cursosVinculados) > 0) {
+        const error = new Error('El aula tiene cursos vinculados y no se puede dar de baja.');
+        error.statusCode = 409;
+        throw error;
+    }
+
     return aulasQuery.bajaAula(db, id_aula);
 }
 
