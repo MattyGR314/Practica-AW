@@ -3,8 +3,7 @@ const docenteContainer = document.querySelector('#lista-docentes');
 if (!docenteContainer) {
     console.error('No se encontró el contenedor #lista-docentes.');
 } else {
-    const docentes = JSON.parse(docenteContainer.dataset.docentes || '[]');
-    docentes.forEach(mostrarDocenteEnLista);
+    window.cargarListaJson(docenteContainer, '/api/docentes/admin', mostrarDocenteEnLista);
 }
 
 function mostrarDocenteEnLista(docente) {
@@ -66,7 +65,7 @@ function mostrarDocenteEnLista(docente) {
         botonBaja.type = 'button';
         botonBaja.textContent = 'Dar de Baja';
         botonBaja.addEventListener('click', () => {
-            window.darDeBajaEntidad(`/docentes/docentes/${docente.id}`, 'el docente');
+            window.darDeBajaEntidad(`/api/docentes/${docente.id}`, 'el docente');
         });
         divbotones.append(botonBaja);
     }

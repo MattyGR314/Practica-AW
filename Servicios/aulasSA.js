@@ -22,15 +22,24 @@ async function obtenerAula(db, id) {
 }
 
 async function altaAula(db, nombre, edificio, planta, capacidad, equipamiento, imagen) {
-    const camposTexto = [nombre, edificio, planta, equipamiento, imagen];
+    const camposTexto = [nombre, edificio, planta, equipamiento];
     const capacidadNumero = Number(capacidad);
     if (!camposTexto.every((campo) => typeof campo === 'string' && campo.trim()) ||
-        !Number.isInteger(capacidadNumero) || capacidadNumero <= 0) {
+        !Number.isInteger(capacidadNumero) || capacidadNumero <= 0 ||
+        (imagen != null && typeof imagen !== 'string')) {
         const error = new Error('Completa todos los campos con valores válidos.');
         error.statusCode = 400;
         throw error;
     }
-    return aulasQuery.altaAula(db, nombre, edificio, planta, capacidadNumero, equipamiento, imagen);
+    return aulasQuery.altaAula(
+        db,
+        nombre,
+        edificio,
+        planta,
+        capacidadNumero,
+        equipamiento,
+        imagen || null
+    );
 }
 
 async function bajaAula(db, id_aula) {
@@ -45,7 +54,7 @@ async function bajaAula(db, id_aula) {
 }
 
 async function editarAula(db, id_aula, datos) {
-    const camposTexto = [datos.nombre, datos.edificio, datos.planta, datos.equipamiento, datos.foto];
+    const camposTexto = [datos.nombre, datos.edificio, datos.planta, datos.equipamiento];
     const capacidadNumero = Number(datos.capacidad);
     if (datos.estado !== 'activa' && datos.estado !== 'inactiva') {
         const error = new Error('El estado debe ser activa o inactiva.');
@@ -53,12 +62,23 @@ async function editarAula(db, id_aula, datos) {
         throw error;
     }
     if (!camposTexto.every((campo) => typeof campo === 'string' && campo.trim()) ||
-        !Number.isInteger(capacidadNumero) || capacidadNumero <= 0) {
+        !Number.isInteger(capacidadNumero) || capacidadNumero <= 0 ||
+        (datos.foto != null && typeof datos.foto !== 'string')) {
         const error = new Error('Completa todos los campos con valores válidos.');
         error.statusCode = 400;
         throw error;
     }
-    return aulasQuery.editarAula(db, id_aula, datos.nombre, datos.edificio, datos.planta, capacidadNumero, datos.equipamiento, datos.estado, datos.foto);
+    return aulasQuery.editarAula(
+        db,
+        id_aula,
+        datos.nombre,
+        datos.edificio,
+        datos.planta,
+        capacidadNumero,
+        datos.equipamiento,
+        datos.estado,
+        datos.foto || null
+    );
 }
 
 async function contarAulasActivas(db) {

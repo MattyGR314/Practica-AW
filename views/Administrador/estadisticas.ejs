@@ -24,11 +24,11 @@
     <h1>Estadísticas</h1>
 
     <ul class="listaadmin">
-        <li>Número de Aulas Activas: <%= numeroAulas %></li>
-        <li>Número de Cursos Activos: <%= numeroCursos %></li>
-        <li>Número de Usuarios Activos: <%= numeroUsuarios %></li>
-        <li>Número de Docentes Activos: <%= numeroDocentes %></li>
-        <li>Número de Matrículas Activas: <%= numeroMatriculas %></li>
+        <li>Número de Aulas Activas: <span id="estadistica-aulas">Cargando...</span></li>
+        <li>Número de Cursos Activos: <span id="estadistica-cursos">Cargando...</span></li>
+        <li>Número de Usuarios Activos: <span id="estadistica-usuarios">Cargando...</span></li>
+        <li>Número de Docentes Activos: <span id="estadistica-docentes">Cargando...</span></li>
+        <li>Número de Matrículas Activas: <span id="estadistica-matriculas">Cargando...</span></li>
     </ul>
     </div>
 
@@ -36,5 +36,6 @@
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
+    <script src="/js/Administrador/estadisticas.js"></script>
 </body>
 </html>

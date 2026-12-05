@@ -3,8 +3,7 @@ const aulaContainer = document.querySelector('#listaaulas');
 if (!aulaContainer) {
     console.error('No se encontró el contenedor #listaaulas.');
 } else {
-    const aulas = JSON.parse(aulaContainer.dataset.aulas || '[]');
-    aulas.forEach(mostrarAulaEnLista);
+    window.cargarListaJson(aulaContainer, '/api/aulas/admin', mostrarAulaEnLista);
 }
 
 function mostrarAulaEnLista(aula) {
@@ -61,7 +60,7 @@ function mostrarAulaEnLista(aula) {
         botonEliminar.textContent = 'Dar de Baja';
         divbotones.append(botonEliminar);
         botonEliminar.addEventListener('click', () => {
-            window.darDeBajaEntidad(`/aulas/aulas/${aula.id_aula}`, 'el aula');
+            window.darDeBajaEntidad(`/api/aulas/${aula.id_aula}`, 'el aula');
         });
     }
 

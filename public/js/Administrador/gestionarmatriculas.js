@@ -3,8 +3,7 @@ const matriculaContainer = document.querySelector('#listamatriculas');
 if (!matriculaContainer) {
     console.error('No se encontró el contenedor #listamatriculas.');
 } else {
-    const matriculas = JSON.parse(matriculaContainer.dataset.matriculas || '[]');
-    matriculas.forEach(mostrarMatriculaEnLista);
+    window.cargarListaJson(matriculaContainer, '/api/matriculas/admin', mostrarMatriculaEnLista);
 }
 
 function mostrarMatriculaEnLista(matricula) {
@@ -42,7 +41,7 @@ function mostrarMatriculaEnLista(matricula) {
         botonBaja.type = 'button';
         botonBaja.textContent = 'Cancelar';
         botonBaja.addEventListener('click', () => {
-            window.darDeBajaEntidad(`/matriculas/matriculas/${matricula.id}`, 'la matrícula');
+            window.darDeBajaEntidad(`/api/matriculas/${matricula.id}`, 'la matrícula');
         });
         divbotones.append(botonBaja);
     }

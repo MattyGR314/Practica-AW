@@ -1,4 +1,4 @@
-window.darDeBajaEntidad = async (url, entidad, metodo = 'POST') => {
+window.darDeBajaEntidad = async (url, entidad, metodo = 'DELETE') => {
     try {
         const respuesta = await fetch(url, { method: metodo });
         const resultado = await respuesta.json();

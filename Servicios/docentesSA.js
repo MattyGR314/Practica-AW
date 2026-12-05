@@ -1,5 +1,5 @@
 const docentesQuery = require('../Queries/docentesQuery.js');
-const cursosQuery = require('../Queries/cursosQuery.js')
+const cursosQuery = require('../Queries/cursosQuery.js');
 
 async function listarDocentes(db) {
     return docentesQuery.listarDocentes(db);
@@ -8,6 +8,29 @@ async function listarDocentes(db) {
 async function listarDocentesActivos(db) {
     const docentes = await docentesQuery.listarDocentes(db);
     return docentes.filter((docente) => docente.estado === 'Activo');
+}
+
+async function listarDocentesActivosConCursos(db) {
+    const [docentes, cursos] = await Promise.all([
+        docentesQuery.listarDocentes(db),
+        cursosQuery.listarCursosActivosPorDocente(db)
+    ]);
+    const cursosPorDocente = new Map();
+
+    cursos.forEach((curso) => {
+        const idDocente = String(curso.id_docente);
+        if (!cursosPorDocente.has(idDocente)) {
+            cursosPorDocente.set(idDocente, []);
+        }
+        cursosPorDocente.get(idDocente).push(curso.nombre);
+    });
+
+    return docentes
+        .filter((docente) => docente.estado === 'Activo')
+        .map((docente) => ({
+            ...docente,
+            cursos: cursosPorDocente.get(String(docente.id)) || []
+        }));
 }
 
 async function altaDocente(db, datos) {
@@ -135,6 +158,7 @@ async function contarDocentesActivos(db) {
 module.exports = {
     listarDocentes,
     listarDocentesActivos,
+    listarDocentesActivosConCursos,
     obtenerDocente,
     altaDocente,
     editarDocente,

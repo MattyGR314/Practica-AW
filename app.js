@@ -60,8 +60,7 @@ app.use('/api', apiRoutes);
 app.use('/' , require('./routes/GeneralRouter.js', app.locals.db));
 
 app.use((req, res) => {
-    if (req.originalUrl === '/api' || req.originalUrl.startsWith('/api/') ||
-        req.path === '/cursos/cursos' || req.path.startsWith('/cursos/cursos/')) {
+    if (req.originalUrl === '/api' || req.originalUrl.startsWith('/api/')) {
         return res.status(404).json({ error: 'Ruta API no encontrada.' });
     }
     res.status(404).render('error', {
@@ -78,8 +77,7 @@ app.use((err, req, res, next) => {
     if (statusCode === 500) {
         console.error(err.stack);
     }
-    if (req.originalUrl === '/api' || req.originalUrl.startsWith('/api/') ||
-        req.path === '/cursos/cursos' || req.path.startsWith('/cursos/cursos/')) {
+    if (req.originalUrl === '/api' || req.originalUrl.startsWith('/api/')) {
         return res.status(statusCode).json({
             error: statusCode === 500 ? 'Error interno del servidor.' : err.message
         });

@@ -20,65 +20,55 @@
         </ul>
     </nav>
 
-    <form class="form-admin-grid" action="/cursos/cursos/<%= curso.id_curso %>" method="post" data-api-edit data-api-method="PUT" data-redirect-url="/cursos/gestionar" enctype="multipart/form-data">
+    <form class="form-admin-grid" action="/api/cursos/" method="post" data-api-edit data-api-method="PUT" data-api-load="curso" data-redirect-url="/cursos/gestionar" enctype="multipart/form-data">
         <h1>Editar Curso</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
-            <input type="text" id="nombre" name="nombre" maxlength="100" value="<%= curso.nombre %>" required>
+            <input type="text" id="nombre" name="nombre" maxlength="100" required>
         </div>
         <div class="form-group">
             <label for="descripcion">Descripción:</label>
-            <input type="text" id="descripcion" name="descripcion" value="<%= curso.descripcion || '' %>">
+            <input type="text" id="descripcion" name="descripcion">
         </div>
         <div class="form-group">
             <label for="id_docente">Docente responsable:</label>
             <select id="id_docente" name="id_docente" required>
-                <% docentes.forEach((docente) => { %>
-                    <option value="<%= docente.id %>" <%= String(docente.id) === String(curso.id_docente) ? 'selected' : '' %>>
-                        <%= docente.nombre %><%= docente.estado === 'Inactivo' ? ' (inactivo)' : '' %>
-                    </option>
-                <% }); %>
+                <option value="" selected disabled>Selecciona un docente</option>
             </select>
         </div>
         <div class="form-group">
             <label for="id_aula">Aula asignada:</label>
             <select id="id_aula" name="id_aula" required>
-                <% aulas.forEach((aula) => { %>
-                    <option value="<%= aula.id_aula %>" <%= String(aula.id_aula) === String(curso.id_aula) ? 'selected' : '' %>>
-                        <%= aula.nombre %><%= aula.estado === 'inactiva' ? ' (inactiva)' : '' %>
-                    </option>
-                <% }); %>
+                <option value="" selected disabled>Selecciona un aula</option>
             </select>
         </div>
         <div class="form-group">
             <label for="fecha_inicio">Fecha de inicio:</label>
-            <input type="date" id="fecha_inicio" name="fecha_inicio" value="<%= curso.fecha_inicio %>" required>
+            <input type="date" id="fecha_inicio" name="fecha_inicio" required>
         </div>
         <div class="form-group">
             <label for="fecha_fin">Fecha de finalización:</label>
-            <input type="date" id="fecha_fin" name="fecha_fin" value="<%= curso.fecha_fin %>" required>
+            <input type="date" id="fecha_fin" name="fecha_fin" required>
         </div>
         <div class="form-group">
             <label for="horario">Horario:</label>
-            <input type="text" id="horario" name="horario" maxlength="100" value="<%= curso.horario || '' %>">
+            <input type="text" id="horario" name="horario" maxlength="100">
         </div>
         <div class="form-group">
             <label for="plazas">Número máximo de plazas:</label>
-            <input type="number" id="plazas" name="plazas" min="1" value="<%= curso.plazas %>" required>
+            <input type="number" id="plazas" name="plazas" min="1" required>
         </div>
         <div class="form-group">
             <label for="estado">Estado:</label>
             <select id="estado" name="estado" required>
-                <option value="activo" <%= curso.estado === 'activo' ? 'selected' : '' %>>Activo</option>
-                <option value="inactivo" <%= curso.estado === 'inactivo' ? 'selected' : '' %>>Inactivo</option>
+                <option value="activo">Activo</option>
+                <option value="inactivo">Inactivo</option>
             </select>
         </div>
-        <% if (curso.imagen) { %>
-            <div class="form-group">
-                <p>Imagen actual:</p>
-                <img src="<%= curso.imagen.startsWith('/') ? curso.imagen : '/' + curso.imagen %>" alt="Imagen actual del curso" style="max-width: 240px;">
-            </div>
-        <% } %>
+        <div class="form-group" id="imagen-actual-container" hidden>
+            <p>Imagen actual:</p>
+            <img id="imagen-actual" alt="Imagen actual del curso" style="max-width: 240px;">
+        </div>
         <div class="form-group">
             <label for="imagen">Cambiar imagen (opcional):</label>
             <input type="file" id="imagen" name="imagen" accept=".jpg,.jpeg,.png,.gif,.webp">
@@ -93,6 +83,7 @@
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
+    <script src="/js/Administrador/cargar-edicion.js"></script>
     <script src="/js/Administrador/editar-entidad.js"></script>
 </body>
 </html>

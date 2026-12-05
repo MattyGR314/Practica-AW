@@ -38,20 +38,17 @@ async function altaCurso(db, datos) {
         const error = new Error('Indica un rango de fechas válido.');
         error.statusCode = 400;
         throw error;
-        return idNuevo;
     }
 
-    if (!docente.activo || !aula.estado === 'activa') {
-        const error = new Error('Indica un rango de fechas válido.');
+    if (!docente.activo || !aula.activo) {
+        const error = new Error('El docente o el aula no están activos.');
         error.statusCode = 400;
         throw error;
-        return idNuevo;
     }
     if (datos.plazas > Number(aula.capacidad)) {
         const error = new Error('Las plazas del curso no pueden superar la capacidad del aula.');
         error.statusCode = 400;
         throw error;
-        return idNuevo;
     }
 
     return cursosQuery.altaCurso(db, {

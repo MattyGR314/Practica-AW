@@ -3,8 +3,7 @@ const usuarioContainer = document.querySelector('#listausuarios');
 if (!usuarioContainer) {
     console.error('No se encontró el contenedor #listausuarios.');
 } else {
-    const usuarios = JSON.parse(usuarioContainer.dataset.usuarios || '[]');
-    usuarios.forEach(mostrarUsuarioEnLista);
+    window.cargarListaJson(usuarioContainer, '/api/usuarios/admin', mostrarUsuarioEnLista);
 }
 
 function mostrarUsuarioEnLista(usuario) {
@@ -64,7 +63,7 @@ function mostrarUsuarioEnLista(usuario) {
         botonBaja.type = 'button';
         botonBaja.textContent = 'Dar de Baja';
         botonBaja.addEventListener('click', () => {
-            window.darDeBajaEntidad(`/usuarios/usuarios/${usuario.id}`, 'el usuario');
+            window.darDeBajaEntidad(`/api/usuarios/${usuario.id}`, 'el usuario');
         });
         divbotones.append(botonBaja);
     }

@@ -31,7 +31,10 @@ document.querySelectorAll('form[data-api-form]').forEach((form) => {
                 body: formData
             };
 
-            if (!form.querySelector('input[type="file"]')) {
+            const hayArchivo = Array.from(form.querySelectorAll('input[type="file"]'))
+                .some((input) => input.files && input.files.length > 0);
+
+            if (!hayArchivo) {
                 const datos = {};
                 formData.forEach((valor, campo) => {
                     datos[campo] = valor;

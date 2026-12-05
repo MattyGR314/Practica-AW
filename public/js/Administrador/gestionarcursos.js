@@ -3,8 +3,7 @@ const cursoContainer = document.querySelector('#listacursos');
 if (!cursoContainer) {
     console.error('No se encontró el contenedor #listacursos.');
 } else {
-    const cursos = JSON.parse(cursoContainer.dataset.cursos || '[]');
-    cursos.forEach(mostrarCursoEnLista);
+    window.cargarListaJson(cursoContainer, '/api/cursos/admin', mostrarCursoEnLista);
 }
 
 function mostrarCursoEnLista(curso) {
@@ -71,7 +70,7 @@ function mostrarCursoEnLista(curso) {
         botonBaja.type = 'button';
         botonBaja.textContent = 'Dar de Baja';
         botonBaja.addEventListener('click', () => {
-            window.darDeBajaEntidad(`/cursos/cursos/${curso.id}`, 'el curso', 'DELETE');
+            window.darDeBajaEntidad(`/api/cursos/${curso.id}`, 'el curso', 'DELETE');
         });
         divbotones.append(botonBaja);
     }

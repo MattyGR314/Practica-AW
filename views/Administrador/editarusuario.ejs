@@ -20,37 +20,33 @@
         </ul>
     </nav>
 
-    <form class="form-admin-grid" action="/usuarios/usuarios/<%= usuario.id_usuario %>" method="post" data-api-edit data-redirect-url="/usuarios/gestionar" enctype="multipart/form-data">
+    <form class="form-admin-grid" action="/api/usuarios/" method="post" data-api-edit data-api-load="usuario" data-redirect-url="/usuarios/gestionar" enctype="multipart/form-data">
         <h1>Editar Usuario</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
-            <input type="text" id="nombre" name="nombre" maxlength="100" value="<%= usuario.nombre %>" required>
+            <input type="text" id="nombre" name="nombre" maxlength="100" required>
         </div>
         <div class="form-group">
             <label for="email">Correo electrónico:</label>
-            <input type="email" id="email" name="email" maxlength="150" value="<%= usuario.email %>" required>
+            <input type="email" id="email" name="email" maxlength="150" required>
         </div>
         <div class="form-group">
             <label for="rol">Rol:</label>
             <select id="rol" name="rol" required>
-                <% roles.forEach((rol) => { %>
-                    <option value="<%= rol %>" <%= usuario.rol === rol ? 'selected' : '' %>><%= rol %></option>
-                <% }); %>
+                <option value="" selected disabled>Selecciona un rol</option>
             </select>
         </div>
         <div class="form-group">
             <label for="activo">Estado:</label>
             <select id="activo" name="activo" required>
-                <option value="1" <%= Number(usuario.activo) === 1 ? 'selected' : '' %>>Activo</option>
-                <option value="0" <%= Number(usuario.activo) === 0 ? 'selected' : '' %>>Inactivo</option>
+                <option value="1">Activo</option>
+                <option value="0">Inactivo</option>
             </select>
         </div>
-        <% if (usuario.foto) { %>
-            <div class="form-group">
-                <p>Foto actual:</p>
-                <img src="<%= usuario.foto.startsWith('/') ? usuario.foto : '/' + usuario.foto %>" alt="Foto actual de <%= usuario.nombre %>" style="max-width: 240px;">
-            </div>
-        <% } %>
+        <div class="form-group" id="foto-actual-container" hidden>
+            <p>Foto actual:</p>
+            <img id="foto-actual" alt="Foto actual del usuario" style="max-width: 240px;">
+        </div>
         <div class="form-group">
             <label for="foto">Cambiar foto (opcional):</label>
             <input type="file" id="foto" name="foto" accept=".jpg,.jpeg,.png,.gif,.webp">
@@ -66,6 +62,7 @@
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
+    <script src="/js/Administrador/cargar-edicion.js"></script>
     <script src="/js/Administrador/editar-entidad.js"></script>
 </body>
 </html>

@@ -3,8 +3,12 @@ const cursoContainer = document.querySelector('#lista-cursos');
 if (!cursoContainer) {
     console.error('No se encontró el contenedor #lista-cursos.');
 } else {
-    const cursos = JSON.parse(cursoContainer.dataset.cursos || '[]');
-    cursos.forEach(mostrarCursoEnLista);
+    window.cargarListaJson(
+        cursoContainer,
+        '/api/cursos/lista',
+        mostrarCursoEnLista,
+        'No hay cursos disponibles.'
+    );
 }
 
 function mostrarCursoEnLista(curso) {
@@ -35,7 +39,7 @@ function mostrarCursoEnLista(curso) {
 
 window.matricularUsuario = async (idCurso) => {
     try {
-        const respuesta = await fetch('/matriculas/crear', {
+        const respuesta = await fetch('/api/matriculas/crear', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ id_curso: idCurso })

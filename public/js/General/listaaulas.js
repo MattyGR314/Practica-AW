@@ -3,8 +3,12 @@ const aulaContainer = document.querySelector('#lista-aulas');
 if (!aulaContainer) {
     console.error('No se encontró el contenedor #lista-aulas.');
 } else {
-    const aulas = JSON.parse(aulaContainer.dataset.aulas || '[]');
-    aulas.forEach(mostrarAulaEnLista);   //hace el metodo sobre el array creado en aulas.js
+    window.cargarListaJson(
+        aulaContainer,
+        '/api/aulas/lista',
+        mostrarAulaEnLista,
+        'No hay aulas disponibles.'
+    );
 }
 
 function mostrarAulaEnLista(aula) {

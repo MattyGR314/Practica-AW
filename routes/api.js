@@ -4,49 +4,13 @@ const cursosSA = require('../Servicios/cursosSA.js');
 const docentesSA = require('../Servicios/docentesSA.js');
 const matriculasSA = require('../Servicios/matriculasSA.js');
 const usuariosSA = require('../Servicios/usuariosSA.js');
-const multer = require('multer');
-const path = require('path');
+const { requerirAdministradorApi } = require('../middleware/autorizacion.js');
 
 const router = express.Router();
 
-const storage = multer.diskStorage({
-    destination: function (req, file, cb) {
-        cb(null, path.join(__dirname, '../public/uploads/'));
-    },
-
-    filename: function (req, file, cb) {
-        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);    //mas seguridad
-        const extension = path.extname(file.originalname);
-        cb(null, file.fieldname + '-' + uniqueSuffix + extension);
-    }
-});
-const imageExtensions = {
-    'image/jpeg': ['.jpg', '.jpeg'],
-    'image/png': ['.png'],
-    'image/gif': ['.gif'],
-    'image/webp': ['.webp']
-};
-const upload = multer({
-    storage,
-    fileFilter: (req, file, callback) => {
-        const extension = path.extname(file.originalname).toLowerCase();
-        const allowedExtensions = Object.prototype.hasOwnProperty.call(imageExtensions, file.mimetype)
-            ? imageExtensions[file.mimetype]
-            : null;
-        if (!allowedExtensions || !allowedExtensions.includes(extension)) {
-            const error = new Error('El archivo debe ser una imagen JPG, PNG, GIF o WEBP.');
-            error.statusCode = 400;
-            return callback(error);
-        }
-        return callback(null, true);
-    }
-});
-
-
-
 router.get('/db-check', async (req, res) => {
     try {
-        await req.app.locals.db.query('SELECT 1'); // Realiza una consulta simple para verificar la conexión
+        await req.app.locals.db.query('SELECT 1');
         res.json({ conectado: true });
     } catch (error) {
         console.error('Error conectando con MariaDB:', error.message);
@@ -54,7 +18,32 @@ router.get('/db-check', async (req, res) => {
     }
 });
 
+router.get('/estadisticas', requerirAdministradorApi, async (req, res, next) => {
+    const db = req.app.locals.db;
+    try {
+        const [aulas, cursos, usuarios, docentes, matriculas] = await Promise.all([
+            aulasSA.contarAulasActivas(db),
+            cursosSA.contarCursosActivos(db),
+            usuariosSA.contarUsuariosActivos(db),
+            docentesSA.contarDocentesActivos(db),
+            matriculasSA.contarMatriculasActivas(db)
+        ]);
+        return res.status(200).json({
+            aulas: Number(aulas),
+            cursos: Number(cursos),
+            usuarios: Number(usuarios),
+            docentes: Number(docentes),
+            matriculas: Number(matriculas)
+        });
+    } catch (error) {
+        return next(error);
+    }
+});
 
-
+router.use('/aulas', require('./apiAulasRouter.js'));
+router.use('/cursos', require('./apiCursosRouter.js'));
+router.use('/docentes', require('./apiDocentesRouter.js'));
+router.use('/matriculas', require('./apiMatriculasRouter.js'));
+router.use('/usuarios', require('./apiUsuariosRouter.js'));
 
 module.exports = router;

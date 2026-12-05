@@ -186,7 +186,7 @@ async function listarMatriculasPorUsuario(db, idUsuario) {
                    c.nombre AS nombre_curso
             FROM matriculas m
             JOIN cursos c ON m.id_curso = c.id_curso
-            WHERE m.id_usuario = ? AND m.estado = 'activa'
+            WHERE m.id_usuario = ?
             ORDER BY m.fecha_matricula DESC
         `;
         const result = await db.query(sql, [idUsuario]);

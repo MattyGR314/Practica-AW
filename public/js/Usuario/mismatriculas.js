@@ -3,14 +3,35 @@ const matriculasContainer = document.querySelector('#lista-matriculas');
 if (!matriculasContainer) {
     console.error('No se encontró el contenedor #lista-matriculas.');
 } else {
-    const matriculas = JSON.parse(matriculasContainer.dataset.matriculas || '[]');
+    cargarMatriculas();
+}
 
-    if (matriculas.length === 0) {
+async function cargarMatriculas() {
+    try {
+        const respuesta = await fetch('/api/matriculas/mis', {
+            headers: { Accept: 'application/json' }
+        });
+        const matriculas = await respuesta.json();
+        if (!respuesta.ok) {
+            throw new Error(matriculas.error || 'No se pudieron cargar tus matrículas.');
+        }
+        if (!Array.isArray(matriculas)) {
+            throw new Error('La respuesta de matrículas no tiene un formato válido.');
+        }
+        matriculasContainer.replaceChildren();
+        if (matriculas.length === 0) {
+            const mensaje = document.createElement('li');
+            mensaje.textContent = 'No tienes matrículas activas.';
+            matriculasContainer.append(mensaje);
+        } else {
+            matriculas.forEach(mostrarMatricula);
+        }
+    } catch (error) {
+        console.error('Error cargando matrículas:', error);
         const mensaje = document.createElement('li');
-        mensaje.textContent = 'No tienes matrículas activas.';
+        mensaje.textContent = error.message || 'No se pudieron cargar tus matrículas.';
+        mensaje.setAttribute('role', 'alert');
         matriculasContainer.append(mensaje);
-    } else {
-        matriculas.forEach(mostrarMatricula);
     }
 }
 
@@ -35,14 +56,15 @@ function mostrarMatricula(matricula) {
         botonCancelar.disabled = true;
         try {
             const response = await fetch(
-                `/matriculas/mis/${encodeURIComponent(matricula.id_matricula)}/cancelar`,
-                { method: 'POST' }
+                `/api/matriculas/mis/${encodeURIComponent(matricula.id_matricula)}`,
+                { method: 'DELETE' }
             );
             const data = await response.json();
             if (!response.ok) {
                 throw new Error(data.error || 'No se pudo cancelar la matrícula.');
             }
             window.mostrarPopup(data.mensaje);
+            await cargarMatriculas();
         } catch (error) {
             window.mostrarPopup(error.message);
         } finally {
