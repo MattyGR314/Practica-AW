@@ -83,8 +83,40 @@ router.get('/alta', async (req, res, next) => {
     }
 });
 
-router.get('/mis', (req, res) => {
-    res.render('Usuario/mismatriculas');
+router.get('/mis', async (req, res, next) => {
+    const usuario = req.session.usuario;
+    if (!usuario) {
+        return res.redirect('/usuarios/inicio-sesion');
+    }
+
+    try {
+        const matriculas = await matriculasSA.listarMatriculasPorUsuario(
+            req.app.locals.db,
+            usuario.id
+        );
+        res.render('Usuario/mismatriculas', {
+            matriculas: JSON.stringify(matriculas)
+        });
+    } catch (error) {
+        next(error);
+    }
+});
+
+router.post('/mis/:id/cancelar', (req, res) => {
+    const usuario = req.session.usuario;
+    if (!usuario) {
+        return res.status(401).json({ error: 'Inicia sesión para cancelar una matrícula.' });
+    }
+
+    return responder.responderBaja(
+        res,
+        () => matriculasSA.bajaMatriculaPorUsuario(
+            req.app.locals.db,
+            req.params.id,
+            usuario.id
+        ),
+        'Matrícula cancelada correctamente.'
+    );
 });
 
 router.post('/matriculas', (req, res) => {

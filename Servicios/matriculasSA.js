@@ -25,6 +25,23 @@ async function bajaMatricula(db, idMatricula) {
     return matriculasQuery.bajaMatricula(db, idMatricula);
 }
 
+async function bajaMatriculaPorUsuario(db, idMatricula, idUsuario) {
+    const idMatriculaNumero = Number(idMatricula);
+    const idUsuarioNumero = Number(idUsuario);
+    if (!Number.isInteger(idMatriculaNumero) || idMatriculaNumero <= 0 ||
+        !Number.isInteger(idUsuarioNumero) || idUsuarioNumero <= 0) {
+        const error = new Error('Indica una matrícula válida.');
+        error.statusCode = 400;
+        throw error;
+    }
+
+    return matriculasQuery.bajaMatriculaPorUsuario(
+        db,
+        idMatriculaNumero,
+        idUsuarioNumero
+    );
+}
+
 async function contarMatriculasActivas(db) {
     try {
         const numeroMatriculas = await matriculasQuery.contarMatriculasActivas(db);
@@ -35,10 +52,16 @@ async function contarMatriculasActivas(db) {
     }
 }
 
+async function listarMatriculasPorUsuario(db, idUsuario) {
+    return matriculasQuery.listarMatriculasPorUsuario(db, idUsuario);
+}
+
 module.exports = {
     listarMatriculas,
     obtenerMatricula,
     altaMatricula,
     bajaMatricula,
+    bajaMatriculaPorUsuario,
     contarMatriculasActivas,
+    listarMatriculasPorUsuario
 };

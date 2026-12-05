@@ -21,15 +21,13 @@
 
     <h1>Mis Matrículas</h1>
 
-    <ul class="listamatriculas" id="lista-matriculas">
-        <li><div class="lista"> Matricula curso 1<br><br><button class="botondorado" type="submit"
-             onclick="window.location.href='/index'"><img src="../img/icons/dash-circle.svg" alt="Desmatricularse">&nbsp;Desmatricularse</button>
-            </div></li>
-        
+    <ul class="listamatriculas" id="lista-matriculas" data-matriculas="<%= matriculas %>">
     </ul>
 
     <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
+    <script src="/js/popup.js"></script>
+    <script src="../js/Usuario/mismatriculas.js"></script>
 </body>

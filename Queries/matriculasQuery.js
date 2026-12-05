@@ -124,6 +124,13 @@ async function bajaMatricula(db, idMatricula) {
     );
 }
 
+async function bajaMatriculaPorUsuario(db, idMatricula, idUsuario) {
+    return db.query(
+        "UPDATE matriculas SET estado = 'cancelada' WHERE id_matricula = ? AND id_usuario = ? AND estado = 'activa'",
+        [idMatricula, idUsuario]
+    );
+}
+
 async function contarMatriculasActivas(db) {
     try {
         const sql = 'SELECT COUNT(*) AS total FROM matriculas WHERE estado = ?';
@@ -171,13 +178,34 @@ async function contarMatriculasPorCurso(db, idCurso) {
     }
 }
 
+async function listarMatriculasPorUsuario(db, idUsuario) {
+    try {
+        const sql = `
+            SELECT m.id_matricula, m.estado,
+                   DATE_FORMAT(m.fecha_matricula, '%d/%m/%Y') AS fecha_matricula,
+                   c.nombre AS nombre_curso
+            FROM matriculas m
+            JOIN cursos c ON m.id_curso = c.id_curso
+            WHERE m.id_usuario = ? AND m.estado = 'activa'
+            ORDER BY m.fecha_matricula DESC
+        `;
+        const result = await db.query(sql, [idUsuario]);
+        return result;
+    } catch (error) {
+        console.error('Error listando matrículas por usuario:', error);
+        throw error;
+    }
+}
+
 module.exports = {
     listarMatriculas,
     obtenerMatricula,
     altaMatricula,
     editarMatricula,
     bajaMatricula,
+    bajaMatriculaPorUsuario,
     contarMatriculasActivas,
     matriculaPorCursoNombre,
-    contarMatriculasPorCurso
+    contarMatriculasPorCurso,
+    listarMatriculasPorUsuario
 };
