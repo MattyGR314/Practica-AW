@@ -312,6 +312,25 @@ main {
     }
 }
 
+#barra-principal .menu-action {
+    background: transparent;
+    border: 0;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    padding: 0;
+    text-shadow: inherit;
+}
+
+.header .menu-action-icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    max-width: none;
+    margin: 0;
+    border-radius: 0;
+    filter: brightness(0) invert(1);
+}
+
 #main-menu {
     background-color: var(--dark-green);
     border: 1px solid var(--peach-blush);

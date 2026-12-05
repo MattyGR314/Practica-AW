@@ -24,10 +24,30 @@ function mostrarCursoEnLista(curso) {
     botonMatricula.type = 'button';
     botonMatricula.textContent = 'Matricularse';
     botonMatricula.classList.add('botondorado');
+    
     botonMatricula.addEventListener('click', () => {
-        window.location.href = '/matriculas/crear';
+            window.matricularUsuario(curso.id);
     });
 
     elemento.append(img, botonDetalles, botonMatricula);
     cursoContainer.append(elemento);
 }
+
+window.matricularUsuario = async (idCurso) => {
+    try {
+        const respuesta = await fetch('/matriculas/crear', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id_curso: idCurso })
+        });
+        const resultado = await respuesta.json();
+        if (!respuesta.ok) {
+            throw new Error(resultado.error || 'No se pudo completar la matrícula.');
+        }
+
+        window.mostrarPopup(resultado.mensaje);
+    } catch (error) {
+        console.error('Error al matricularse:', error);
+        window.mostrarPopup(error.message || 'No se pudo completar la matrícula.');
+    }
+};

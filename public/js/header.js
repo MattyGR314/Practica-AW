@@ -13,8 +13,7 @@ if (!headerContainer) {
         .then(html => {
             headerContainer.innerHTML = html;
 
-            const botonCerrarSesion = headerContainer.querySelector('#cerrar-sesion');
-            const activarCerrarSesion = () => {
+            const activarCerrarSesion = (botonCerrarSesion) => {
                 botonCerrarSesion.addEventListener('click', async () => {
                     try {
                         const response = await fetch('/usuarios/cerrar-sesion', {
@@ -33,17 +32,55 @@ if (!headerContainer) {
                 });
             };
 
-            if (botonCerrarSesion && typeof window.mostrarPopup === 'function') {
-                activarCerrarSesion();
-            } else if (botonCerrarSesion) {
-                const popupScript = document.createElement('script');
-                popupScript.src = '/js/popup.js';
-                popupScript.onload = activarCerrarSesion;
-                popupScript.onerror = () => {
-                    console.error('No se pudo cargar js/popup.js.');
-                };
-                document.body.appendChild(popupScript);
-            }
+            const mostrarAccesoSesion = async () => {
+                try {
+                    const response = await fetch('/usuarios/estado-sesion', {
+                        cache: 'no-store'
+                    });
+                    const data = await response.json();
+                    if (!response.ok) {
+                        throw new Error(data.error || 'No se pudo comprobar la sesión.');
+                    }
+                    if (!data.autenticado) {
+                        return;
+                    }
+
+                    const enlaceSesion = headerContainer.querySelector('#acceso-sesion');
+                    if (!enlaceSesion) {
+                        return;
+                    }
+
+                    const botonCerrarSesion = document.createElement('button');
+                    botonCerrarSesion.id = 'cerrar-sesion';
+                    botonCerrarSesion.type = 'button';
+                    botonCerrarSesion.className = 'menu-action';
+                    botonCerrarSesion.setAttribute('aria-label', 'Cerrar sesión');
+                    botonCerrarSesion.title = 'Cerrar sesión';
+                    const iconoCerrarSesion = document.createElement('img');
+                    iconoCerrarSesion.src = '/img/icons/box-arrow-left.svg';
+                    iconoCerrarSesion.alt = '';
+                    iconoCerrarSesion.setAttribute('aria-hidden', 'true');
+                    iconoCerrarSesion.className = 'menu-action-icon';
+                    botonCerrarSesion.appendChild(iconoCerrarSesion);
+                    enlaceSesion.replaceWith(botonCerrarSesion);
+
+                    if (typeof window.mostrarPopup === 'function') {
+                        activarCerrarSesion(botonCerrarSesion);
+                    } else {
+                        const popupScript = document.createElement('script');
+                        popupScript.src = '/js/popup.js';
+                        popupScript.onload = () => activarCerrarSesion(botonCerrarSesion);
+                        popupScript.onerror = () => {
+                            console.error('No se pudo cargar js/popup.js.');
+                        };
+                        document.body.appendChild(popupScript);
+                    }
+                } catch (error) {
+                    console.error('Error al comprobar la sesión:', error);
+                }
+            };
+
+            mostrarAccesoSesion();
 
             if (typeof window.aplicarPreferencias === 'function') {
                 window.aplicarPreferencias();

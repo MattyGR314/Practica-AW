@@ -7,8 +7,6 @@ if (!form) {
     console.error('No se encontró el formulario #forminiciosesion');
 } else{
     form.addEventListener('submit', (event) => {
-        
-
         if(!emailInput || !passwordInput) {
             event.preventDefault(); // Evita que el formulario se envíe automáticamente
             console.error('No se encontraron los campos de entrada requeridos.');

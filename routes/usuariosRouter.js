@@ -69,6 +69,11 @@ router.get('/inicio-sesion', (req, res) => {
     res.render('General/inicio-sesion');
 });
 
+router.get('/estado-sesion', (req, res) => {
+    res.set('Cache-Control', 'no-store');
+    res.json({ autenticado: Boolean(req.session.usuario) });
+});
+
 router.post('/inicio-sesion', async (req, res, next) => {
     try {
         const usuario = await usuariosSA.iniciarSesion(
@@ -80,8 +85,17 @@ router.post('/inicio-sesion', async (req, res, next) => {
         req.session.usuario = usuario; //guarda la sesion
         res.json({ ok: true, usuario });
     } catch (error) {
-        return res.status(error.statusCode || 500).json({
-            error: error.statusCode ? error.message : 'Error interno del servidor.'
+        const statusCode = Number.isInteger(error.statusCode) &&
+            error.statusCode >= 400 && error.statusCode < 600
+            ? error.statusCode
+            : 500;
+
+        if (statusCode === 500) {
+            console.error('Error al iniciar sesión:', error);
+        }
+
+        return res.status(statusCode).json({
+            error: statusCode === 500 ? 'Error interno del servidor.' : error.message
         });
     }
 });

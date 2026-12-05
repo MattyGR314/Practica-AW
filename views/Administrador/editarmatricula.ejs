@@ -24,7 +24,7 @@
         <h1>Editar Matrícula</h1>
         <div class="form-group">
             <label for="id_usuario">Alumno:</label>
-            <select id="id_usuario" name="id_usuario" required>
+            <select id="id_usuario" name="id_usuario">
                 <% alumnos.forEach((alumno) => { %>
                     <option value="<%= alumno.id %>" <%= String(alumno.id) === String(matricula.id_usuario) ? 'selected' : '' %>>
                         <%= alumno.nombre %> - <%= alumno.correo %>
@@ -34,7 +34,7 @@
         </div>
         <div class="form-group">
             <label for="id_curso">Curso:</label>
-            <select id="id_curso" name="id_curso" required>
+            <select id="id_curso" name="id_curso">
                 <% cursos.forEach((curso) => { %>
                     <option value="<%= curso.id %>" <%= String(curso.id) === String(matricula.id_curso) ? 'selected' : '' %>>
                         <%= curso.nombre %><%= curso.estado === 'inactivo' ? ' (inactivo)' : '' %>
@@ -44,11 +44,11 @@
         </div>
         <div class="form-group">
             <label for="fecha_matricula">Fecha de matrícula:</label>
-            <input type="date" id="fecha_matricula" name="fecha_matricula" value="<%= matricula.fecha_matricula %>" required>
+            <input type="date" id="fecha_matricula" name="fecha_matricula" value="<%= matricula.fecha_matricula %>">
         </div>
         <div class="form-group">
             <label for="estado">Estado:</label>
-            <select id="estado" name="estado" required>
+            <select id="estado" name="estado">
                 <option value="activa" <%= matricula.estado === 'activa' ? 'selected' : '' %>>Activa</option>
                 <option value="cancelada" <%= matricula.estado === 'cancelada' ? 'selected' : '' %>>Cancelada</option>
             </select>

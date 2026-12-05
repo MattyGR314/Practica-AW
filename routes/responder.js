@@ -1,10 +1,10 @@
-async function responderAlta(res, crear) {
+async function responderAlta(res, crear, mensajeCreacion = 'Registro creado correctamente.') {
     try {
         const resultado = await crear();
         const reactivada = Boolean(resultado && resultado.reactivada);
         return res.status(reactivada ? 200 : 201).json({
             id: resultado && resultado.insertId !== undefined ? String(resultado.insertId) : null,
-            mensaje: reactivada ? 'Matrícula reactivada correctamente.' : 'Registro creado correctamente.'
+            mensaje: reactivada ? 'Matrícula reactivada correctamente.' : mensajeCreacion
         });
     } catch (error) {
         const statusCode = Number.isInteger(error.statusCode) &&

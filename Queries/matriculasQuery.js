@@ -47,10 +47,10 @@ async function altaMatricula(db, idUsuario, idCurso) {
             [idCurso]
         );
         if (cursos.length === 0) {
-            throw errorDeSolicitud('El curso seleccionado no existe.', 404);
+            throw errorDeSolicitud('El curso no existe.', 404);
         }
         if (cursos[0].estado !== 'activo') {
-            throw errorDeSolicitud('No se puede matricular en un curso inactivo.', 409);
+            throw errorDeSolicitud('No puedes matricularte en un curso inactivo.', 409);
         }
 
         const usuarios = await connection.query(
@@ -58,7 +58,7 @@ async function altaMatricula(db, idUsuario, idCurso) {
             [idUsuario]
         );
         if (usuarios.length === 0) {
-            throw errorDeSolicitud('El usuario seleccionado no existe.', 404);
+            throw errorDeSolicitud('El usuario no existe.', 404);
         }
         if (usuarios[0].rol !== 'alumno' || Number(usuarios[0].activo) !== 1) {
             throw errorDeSolicitud('Solo los alumnos activos pueden matricularse.', 409);
@@ -71,8 +71,9 @@ async function altaMatricula(db, idUsuario, idCurso) {
              FOR UPDATE`,
             [idUsuario, idCurso]
         );
-        if (existentes.length > 0 && existentes[0].estado === 'activa') {
-            throw errorDeSolicitud('El alumno ya está matriculado en este curso.', 409);
+        const matriculaExistente = existentes[0] || null;
+        if (matriculaExistente && matriculaExistente.estado === 'activa') {
+            throw errorDeSolicitud('Ya estás matriculado en este curso.', 409);
         }
 
         const recuentos = await connection.query(
@@ -80,19 +81,18 @@ async function altaMatricula(db, idUsuario, idCurso) {
             [idCurso]
         );
         if (Number(recuentos[0].total) >= Number(cursos[0].plazas)) {
-            throw errorDeSolicitud('El curso no tiene plazas disponibles.', 409);
+            throw errorDeSolicitud('No hay plazas disponibles para este curso.', 409);
         }
 
         let resultado;
-        if (existentes.length > 0) {
-            const idMatricula = existentes[0].id_matricula;
+        if (matriculaExistente) {
             await connection.query(
                 `UPDATE matriculas
                  SET estado = 'activa', fecha_matricula = CURRENT_TIMESTAMP
                  WHERE id_matricula = ?`,
-                [idMatricula]
+                [matriculaExistente.id_matricula]
             );
-            resultado = { insertId: idMatricula, reactivada: true };
+            resultado = { insertId: matriculaExistente.id_matricula, reactivada: true };
         } else {
             resultado = await connection.query(
                 "INSERT INTO matriculas (id_usuario, id_curso, estado) VALUES (?, ?, 'activa')",
@@ -136,92 +136,38 @@ async function contarMatriculasActivas(db) {
 }
 
 async function editarMatricula(db, idMatricula, idUsuario, idCurso, fechaMatricula, estado) {
-    const connection = await db.getConnection();
-    let transaccionIniciada = false;
+    return db.query(
+        `UPDATE matriculas
+         SET id_usuario = ?, id_curso = ?, fecha_matricula = ?, estado = ?
+         WHERE id_matricula = ?`,
+        [idUsuario, idCurso, fechaMatricula, estado, idMatricula]
+    );
+}
 
-    try {
-        await connection.beginTransaction();
-        transaccionIniciada = true;
-
-        const cursos = await connection.query(
-            'SELECT estado, plazas FROM cursos WHERE id_curso = ? FOR UPDATE',
-            [idCurso]
-        );
-        if (cursos.length === 0) {
-            throw errorDeSolicitud('El curso seleccionado no existe.', 404);
-        }
-
-        const usuarios = await connection.query(
-            'SELECT rol, activo FROM usuarios WHERE id_usuario = ? FOR UPDATE',
-            [idUsuario]
-        );
-        if (usuarios.length === 0) {
-            throw errorDeSolicitud('El alumno seleccionado no existe.', 404);
-        }
-        if (usuarios[0].rol !== 'alumno') {
-            throw errorDeSolicitud('Solo se puede matricular a un alumno.', 409);
-        }
-
-        const matriculas = await connection.query(
-            'SELECT id_matricula FROM matriculas WHERE id_matricula = ? FOR UPDATE',
-            [idMatricula]
-        );
-        if (matriculas.length === 0) {
-            throw errorDeSolicitud('La matrícula no existe.', 404);
-        }
-
-        if (estado === 'activa') {
-            if (Number(usuarios[0].activo) !== 1) {
-                throw errorDeSolicitud('Solo los alumnos activos pueden tener una matrícula activa.', 409);
-            }
-            if (cursos[0].estado !== 'activo') {
-                throw errorDeSolicitud('No se puede activar una matrícula de un curso inactivo.', 409);
-            }
-
-            const duplicadas = await connection.query(
-                `SELECT id_matricula
-                 FROM matriculas
-                 WHERE id_usuario = ? AND id_curso = ?
-                   AND estado = 'activa' AND id_matricula <> ?
-                 FOR UPDATE`,
-                [idUsuario, idCurso, idMatricula]
-            );
-            if (duplicadas.length > 0) {
-                throw errorDeSolicitud('El alumno ya tiene una matrícula activa en ese curso.', 409);
-            }
-
-            const recuentos = await connection.query(
-                `SELECT COUNT(*) AS total
-                 FROM matriculas
-                 WHERE id_curso = ? AND estado = 'activa' AND id_matricula <> ?`,
-                [idCurso, idMatricula]
-            );
-            if (Number(recuentos[0].total) >= Number(cursos[0].plazas)) {
-                throw errorDeSolicitud('El curso no tiene plazas disponibles.', 409);
-            }
-        }
-
-        const resultado = await connection.query(
-            `UPDATE matriculas
-             SET id_usuario = ?, id_curso = ?, fecha_matricula = ?, estado = ?
-             WHERE id_matricula = ?`,
-            [idUsuario, idCurso, fechaMatricula, estado, idMatricula]
-        );
-
-        await connection.commit();
-        transaccionIniciada = false;
-        return resultado;
+async function matriculaPorCursoNombre(db, usuario, curso) {
+    try{
+        const id_matricula = await db.query(
+            `SELECT m.id_matricula
+            FROM matriculas m WHERE m.id_usuario = ? AND m.id_curso = ?`, [usuario, curso]);
+        return id_matricula.length > 0 ? id_matricula[0] : null;
     } catch (error) {
-        if (transaccionIniciada) {
-            try {
-                await connection.rollback();
-            } catch (rollbackError) {
-                console.error('Error revirtiendo la edición de matrícula:', rollbackError);
-            }
-        }
+        console.error('Error obteniendo matrícula por nombre de curso:', error);
         throw error;
-    } finally {
-        connection.release();
+    }
+}
+
+async function contarMatriculasPorCurso(db, idCurso) {
+    try {
+        const sql = `
+            SELECT COUNT(*) AS total
+            FROM matriculas m
+            WHERE m.id_curso = ? AND m.estado = 'activa'
+        `;
+        const result = await db.query(sql, [idCurso]);
+        return result[0].total;
+    } catch (error) {
+        console.error('Error contando matrículas por curso:', error);
+        throw error;
     }
 }
 
@@ -231,5 +177,7 @@ module.exports = {
     altaMatricula,
     editarMatricula,
     bajaMatricula,
-    contarMatriculasActivas
+    contarMatriculasActivas,
+    matriculaPorCursoNombre,
+    contarMatriculasPorCurso
 };

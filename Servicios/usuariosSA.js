@@ -127,8 +127,7 @@ async function iniciarSesion(db, email, password) {
     }
 
     const usuario = await usuariosQuery.obtenerUsuarioPorEmail(db, email.trim().toLowerCase());
-    if (!usuario || usuario.activo !== 1 ||
-        usuario.password !== password) {//para contraseñas encruiptadas: !await bcrypt.compare(password, usuario.password)
+    if (!usuario || Number(usuario.activo) !== 1 || usuario.password !== password) {
         const error = new Error('Correo o contraseña incorrectos.');
         error.statusCode = 401;
         throw error;

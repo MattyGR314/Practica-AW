@@ -24,7 +24,7 @@
         <h1>Alta de Matrícula</h1>
         <div class="form-group">
             <label for="id_usuario">Alumno:</label>
-            <select id="id_usuario" name="id_usuario" required>
+            <select id="id_usuario" name="id_usuario">
                 <option value="" selected disabled>Selecciona un alumno</option>
                 <% alumnos.forEach((alumno) => { %>
                     <option value="<%= alumno.id %>"><%= alumno.nombre %> - <%= alumno.correo %></option>
@@ -33,7 +33,7 @@
         </div>
         <div class="form-group">
             <label for="id_curso">Curso:</label>
-            <select id="id_curso" name="id_curso" required>
+            <select id="id_curso" name="id_curso">
                 <option value="" selected disabled>Selecciona un curso</option>
                 <% cursos.forEach((curso) => { %>
                     <option value="<%= curso.id %>"><%= curso.nombre %> - plazas: <%= curso.maxPlazas %></option>

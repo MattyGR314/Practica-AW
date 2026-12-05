@@ -18,17 +18,6 @@ async function listarCursos(db) {
     }
 }
 
-async function obtenerDatosAlta(db, idDocente, idAula) {
-    const sql = `
-        SELECT d.activo AS docenteActivo, a.estado AS estadoAula, a.capacidad
-        FROM docentes d
-        INNER JOIN aulas a ON a.id_aula = ?
-        WHERE d.id_docente = ?
-    `;
-    const rows = await db.query(sql, [idAula, idDocente]);
-    return rows[0] || null;
-}
-
 async function altaCurso(db, curso) {
     const sql = `
         INSERT INTO cursos
@@ -127,7 +116,6 @@ async function contarCursosActivos(db) {
 
 module.exports = {
     listarCursos,
-    obtenerDatosAlta,
     altaCurso,
     obtenerCurso,
     editarCurso,

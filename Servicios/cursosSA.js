@@ -1,4 +1,6 @@
 const cursosQuery = require('../Queries/cursosQuery.js');
+const docentesQuery = require('../Queries/docentesQuery.js');
+const aulasQuery = require('../Queries/aulasQuery.js');
 
 async function listarCursos(db) {
     return cursosQuery.listarCursos(db);
@@ -10,73 +12,56 @@ async function listarCursosActivos(db) {
 }
 
 async function altaCurso(db, datos) {
-    const texto = (valor) => typeof valor === 'string' ? valor.trim() : '';
-    const id_docente = Number(datos?.id_docente);
-    const id_aula = Number(datos?.id_aula);
-    const plazas = Number(datos?.plazas);
-    const nombre = texto(datos?.nombre);
-    const fecha_inicio = texto(datos?.fecha_inicio);
-    const fecha_fin = texto(datos?.fecha_fin);
-    const descripcion = texto(datos?.descripcion);
-    const horario = texto(datos?.horario);
-    const imagen = texto(datos?.imagen);
+    try {
+    
+    
 
-    const errorValidacion = (mensaje) => {
-        const error = new Error(mensaje);
-        error.statusCode = 400;
-        return error;
-    };
-
-    if (!Number.isInteger(id_docente) || id_docente <= 0 ||
-        !Number.isInteger(id_aula) || id_aula <= 0 ||
-        !nombre || nombre.length > 100 ||
-        !Number.isInteger(plazas) || plazas <= 0 ||
-        horario.length > 100 || imagen.length > 255) {
-        throw errorValidacion('Completa los campos obligatorios con valores válidos.');
-    }
-
-    const imagenRelativa = !imagen ||
-        (!imagen.startsWith('/') &&
-            !imagen.startsWith('\\') &&
-            !/^[a-z][a-z\d+.-]*:/i.test(imagen) &&
-            !imagen.split(/[\\/]/).includes('..'));
-    if (!imagenRelativa) {
-        throw errorValidacion('La imagen debe ser una ruta relativa válida.');
-    }
-
-    const fechaInicio = new Date(`${fecha_inicio}T00:00:00Z`);
-    const fechaFin = new Date(`${fecha_fin}T00:00:00Z`);
+    let idNuevo = -1;
+    const fechaInicio = new Date(`${datos.fecha_inicio}T00:00:00Z`);
+    const fechaFin = new Date(`${datos.fecha_fin}T00:00:00Z`);
     const fechaInicioValida = !Number.isNaN(fechaInicio.getTime()) &&
-        fechaInicio.toISOString().slice(0, 10) === fecha_inicio;
+        fechaInicio.toISOString().slice(0, 10) === datos.fecha_inicio;
     const fechaFinValida = !Number.isNaN(fechaFin.getTime()) &&
-        fechaFin.toISOString().slice(0, 10) === fecha_fin;
+        fechaFin.toISOString().slice(0, 10) === datos.fecha_fin;
 
-    if (!fechaInicioValida || !fechaFinValida || fecha_fin < fecha_inicio) {
-        throw errorValidacion('Indica un rango de fechas válido.');
+    if (!fechaInicioValida || !fechaFinValida || fechaFin < fechaInicio) {
+        window.mostrarPopup('Indica un rango de fechas válido.');
+        return idNuevo;
+    }
+    
+    const aula = await aulasQuery.obtenerAula(db, datos.id_aula);
+    const docente = await docentesQuery.obtenerDocente(db, datos.id_docente);
+
+    if (!aula || !docente) {
+        window.mostrarPopup('El docente o el aula seleccionados no existen.');
+        return idNuevo;
     }
 
-    const relaciones = await cursosQuery.obtenerDatosAlta(db, id_docente, id_aula);
-    if (!relaciones) {
-        throw errorValidacion('El docente o el aula seleccionados no existen.');
+    if (!docente.activo || !aula.estado === 'activa') {
+        window.mostrarPopup('El docente y el aula deben estar activos.');
+        return idNuevo;
     }
-    if (Number(relaciones.docenteActivo) !== 1 || relaciones.estadoAula !== 'activa') {
-        throw errorValidacion('El docente y el aula deben estar activos.');
-    }
-    if (plazas > Number(relaciones.capacidad)) {
-        throw errorValidacion('Las plazas del curso no pueden superar la capacidad del aula.');
+    if (datos.plazas > Number(aula.capacidad)) {
+        window.mostrarPopup('Las plazas del curso no pueden superar la capacidad del aula.');
+        return idNuevo;
     }
 
     return cursosQuery.altaCurso(db, {
-        id_docente,
-        id_aula,
-        nombre,
-        descripcion: descripcion || null,
-        fecha_inicio,
-        fecha_fin,
-        horario: horario || null,
-        plazas,
-        imagen: imagen || null
+        id_docente: datos.id_docente,
+        id_aula: datos.id_aula,
+        nombre: datos.nombre,
+        descripcion: datos.descripcion || null,
+        fecha_inicio: datos.fecha_inicio,
+        fecha_fin: datos.fecha_fin,
+        horario: datos.horario || null,
+        plazas: datos.plazas,
+        imagen: datos.imagen || null
     });
+    }
+    catch (error) {
+        console.error('Error al dar de alta el curso:', error);
+        throw error;
+    }   
 }
 
 async function editarCurso(db, idCurso, datos) {

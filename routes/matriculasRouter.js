@@ -53,8 +53,18 @@ router.get('/editar', async (req, res, next) => {
     }
 });
 
-router.get('/crear', (req, res) => {
-    res.render('General/matricula');
+router.post('/crear', (req, res) => {
+    const usuario = req.session.usuario;
+    if (!usuario) {
+        return res.status(401).json({ error: 'Inicia sesión para matricularte.' });
+    }
+
+    const { id_curso } = req.body || {};
+    return responder.responderAlta(res, () => matriculasSA.altaMatricula(
+        req.app.locals.db,
+        usuario.id,
+        id_curso
+    ), 'Matrícula realizada correctamente.');
 });
 
 router.get('/alta', async (req, res, next) => {
