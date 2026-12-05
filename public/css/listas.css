@@ -201,6 +201,10 @@ li{
     border-bottom: 0;
 }
 
+#header #main-menu li[hidden] {
+    display: none;
+}
+
 .lista{
     display: block;
     gap: 2rem;
