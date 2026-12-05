@@ -37,13 +37,6 @@ function mostrarMatriculaEnLista(matricula) {
 
     divlista.append(divinfo);
 
-    const botonEditar = document.createElement('button');
-    botonEditar.type = 'button';
-    botonEditar.textContent = 'Editar';
-    botonEditar.addEventListener('click', () => {
-        window.location.href = `/matriculas/editar?id=${matricula.id}`;
-    });
-
     if (matricula.estado === 'activa') {
         const botonBaja = document.createElement('button');
         botonBaja.type = 'button';
@@ -53,8 +46,6 @@ function mostrarMatriculaEnLista(matricula) {
         });
         divbotones.append(botonBaja);
     }
-    divbotones.append(botonEditar);
-
     divlista.append(divbotones);
 
     elemento.append(divlista);

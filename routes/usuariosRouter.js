@@ -53,8 +53,25 @@ router.get('/alta', (req, res) => {
     res.render('Administrador/altaUsuario');
 });
 
-router.get('/perfil', (req, res) => {
-    res.render('Usuario/perfil');
+router.get('/perfil', async (req, res, next) => {
+    const usuarioSesion = req.session.usuario;
+    if (!usuarioSesion) {
+        return res.redirect('/usuarios/inicio-sesion');
+    }
+
+    try {
+        const usuario = await usuariosSA.obtenerUsuario(
+            req.app.locals.db,
+            usuarioSesion.id
+        );
+        if (!usuario || Number(usuario.activo) !== 1) {
+            return res.redirect('/usuarios/inicio-sesion');
+        }
+
+        res.render('Usuario/perfil', { usuario });
+    } catch (error) {
+        next(error);
+    }
 });
 
 router.get('/editar-perfil', (req, res) => {
@@ -149,6 +166,14 @@ router.patch('/usuarios/:id', upload.single('foto'), (req, res) => {
         () => usuariosSA.editarUsuario(req.app.locals.db, id, datos),
         'Usuario editado correctamente.'
     );
+});
+
+router.get('/miperfil', (req, res) => {
+    const usuario = req.session.usuario;
+    if (!usuario) {
+        return res.redirect('/usuarios/inicio-sesion');
+    }
+    res.render('Usuario/miperfil', { usuario });
 });
 
 module.exports = router;

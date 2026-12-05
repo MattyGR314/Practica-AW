@@ -22,15 +22,13 @@
     <h1><img src="../img/icons/person-vcard.svg" alt="Mi Perfil"> Mi Perfil</h1>
 
     <ul class="cursoinfo">
-        <li>Id: 1</li>
-        <li>Nombre: Mateo</li>
-        <li>Apellidos: Gutierrez Rios</li>
-        <li>Correo: mateo@fdi.ucm.es</li>
-        <li>Rol: Estudiante</li>
-        <li>Estado: Defenestrada</li>
-        <li>Fecha de Alta: 2023-01-15</li>
-        <li>Preferencias de Accesibilidad: -</li>
-        <button onclick="window.location.href='/usuarios/editar-perfil'">Editar</button>
+        <li>ID: <%= usuario.id_usuario %></li>
+        <li>Nombre: <%= usuario.nombre %></li>
+        <li>Correo: <%= usuario.email %></li>
+        <li>Rol: <%= usuario.rol %></li>
+        <li>Estado: <%= Number(usuario.activo) === 1 ? 'Activo' : 'Inactivo' %></li>
+        <li>Fecha de alta: <%= usuario.fecha_registro %></li>
+        <li><button type="button" onclick="window.location.href='/usuarios/editar-perfil'">Editar</button></li>
     </ul>
 
     

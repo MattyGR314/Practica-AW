@@ -21,7 +21,10 @@ async function altaUsuario(db, usuario) {
 
 async function obtenerUsuario(db, idUsuario) {
     const rows = await db.query(
-        'SELECT id_usuario, nombre, email, foto, rol, activo FROM usuarios WHERE id_usuario = ?',
+        `SELECT id_usuario, nombre, email, foto, rol, activo,
+                DATE_FORMAT(fecha_registro, '%d/%m/%Y') AS fecha_registro
+         FROM usuarios
+         WHERE id_usuario = ?`,
         [idUsuario]
     );
     return rows[0] || null;
