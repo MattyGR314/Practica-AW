@@ -41,8 +41,20 @@ if (!headerContainer) {
                     if (!response.ok) {
                         throw new Error(data.error || 'No se pudo comprobar la sesión.');
                     }
+                    const rol = typeof data.rol === 'string' ? data.rol.trim().toLowerCase() : '';
+                    const enlaceAdministracion = headerContainer.querySelector('#acceso-administracion');
+                    if (enlaceAdministracion) {
+                        enlaceAdministracion.closest('li').hidden =
+                            !data.autenticado || !['admin', 'administrador'].includes(rol);
+                    }
+
                     if (!data.autenticado) {
                         return;
+                    }
+
+                    const enlaceMatriculas = headerContainer.querySelector('#acceso-mis-matriculas');
+                    if (['admin', 'administrador'].includes(rol) && enlaceMatriculas) {
+                        enlaceMatriculas.closest('li').hidden = true;
                     }
 
                     const enlaceSesion = headerContainer.querySelector('#acceso-sesion');

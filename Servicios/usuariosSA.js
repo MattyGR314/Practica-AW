@@ -12,6 +12,7 @@ async function altaUsuario(db, datos) {
     const nombre = typeof datos?.nombre === 'string' ? datos.nombre.trim() : '';
     const email = typeof datos?.email === 'string' ? datos.email.trim().toLowerCase() : '';
     const password = typeof datos?.password === 'string' ? datos.password : '';
+    const rol = typeof datos?.rol === 'string' ? datos.rol.trim().toLowerCase() : '';
     const foto = typeof datos?.foto === 'string' ? datos.foto.trim() : '';
     const fotoRelativa = !foto ||
         (!foto.startsWith('/') &&
@@ -21,18 +22,25 @@ async function altaUsuario(db, datos) {
 
     if (!nombre || nombre.length > 100 ||
         !email || email.length > 150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-        !password || password.length > 255 || foto.length > 255 || !fotoRelativa) {
+        !password || password.length > 255 || !rol ||
+        foto.length > 255 || !fotoRelativa) {
         const error = new Error('Revisa los campos obligatorios y sus longitudes.');
         error.statusCode = 400;
         throw error;
     }
 
     try {
-        const passwordHash = await bcrypt.hash(password, SALT_ROUNDS);
+        const roles = await usuariosQuery.listarRoles(db);
+        if (!roles.includes(rol)) {
+            const error = new Error('Selecciona un rol existente.');
+            error.statusCode = 400;
+            throw error;
+        }
         return await usuariosQuery.altaUsuario(db, {
             nombre,
             email,
-            password: passwordHash,
+            password: password,
+            rol,
             foto: foto || null
         });
     } catch (error) {
@@ -134,7 +142,8 @@ async function iniciarSesion(db, email, password) {
     }
 
     const usuario = await usuariosQuery.obtenerUsuarioPorEmail(db, email.trim().toLowerCase());
-    if (!usuario || Number(usuario.activo) !== 1 || usuario.password !== password) {
+    if (!usuario || Number(usuario.activo) !== 1 ||
+        !(password === usuario.password)) {
         const error = new Error('Correo o contraseña incorrectos.');
         error.statusCode = 401;
         throw error;

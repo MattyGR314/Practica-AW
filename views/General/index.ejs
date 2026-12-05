@@ -11,45 +11,86 @@
     <div id="header"></div>
 
     <main class="container index">
-        <div class="container banner">
-            <img class="img-fluid banner-logo" style="order: 1" src="../img/new_icons/logo.png" alt="Logo de CFORMA">
-            <img class="img-fluid banner-image" style="order: 2" src="../img/new_icons/banner.png" alt="Banner del Centro de Formación">
+        <div class="container banner" aria-label="Centro de Formación CFORMA">
+            <img class="img-fluid banner-logo" src="../img/new_icons/logo.png" alt="Logo de CFORMA">
+            <img class="img-fluid banner-image" src="../img/new_icons/banner.png" alt="">
         </div>
-        <div class="row">
-            <div class="col col-md-6">
-                <h1>Sobre nosotros</h1>
-                <p>Nuestro Centro de Formación CFORMA, inaugurado en 1973 y con sede en la célebre Comunidad de Madrid, es un referente alabado mundialmente.
-                Acoge a estudiantes internacionales de hasta 25 países, fomentando su crecimiento personal y cultural.</p>
+
+        <section class="index-hero" aria-labelledby="index-title">
+            <div class="index-hero-copy">
+                <p class="index-eyebrow">Centro de Formación</p>
+                <h1 id="index-title">Aprende hoy. Avanza mañana.</h1>
+                <p>Encuentra cursos, conoce a nuestro equipo docente y descubre los espacios donde aprender.</p>
+                <div class="index-actions">
+                    <a class="index-link index-link-primary" href="/cursos/lista">Explorar cursos</a>
+                    <a class="index-link index-link-secondary" href="/usuarios/registro">Crear una cuenta</a>
+                </div>
             </div>
-            <div class="col col-md-6">
-                <section class="index-gallery" aria-label="Galería de aulas">
-                    <div id="aulasCarousel" class="carousel slide index-carousel" data-bs-ride="carousel" data-bs-interval="2000">
-                        <div class="carousel-indicators">
-                            <button type="button" data-bs-target="#aulasCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Mostrar aula 1"></button>
-                            <button type="button" data-bs-target="#aulasCarousel" data-bs-slide-to="1" aria-label="Mostrar aula 2"></button>
-                            <button type="button" data-bs-target="#aulasCarousel" data-bs-slide-to="2" aria-label="Mostrar aula 3"></button>
-                        </div>
-                        <div class="carousel-inner">
-                            <div class="carousel-item active">
-                                <img src="../img/aulas/aula1.png" class="d-block w-100" alt="Aula luminosa con mesas para las clases">
-                            </div>
-                            <div class="carousel-item">
-                                <img src="../img/aulas/aula2.png" class="d-block w-100" alt="Aula equipada con ordenadores para la formación">
-                            </div>
-                            <div class="carousel-item">
-                                <img src="../img/aulas/aula3.png" class="d-block w-100" alt="Aula preparada para actividades en grupo">
-                            </div>
-                        </div>
-                        <button class="carousel-control-prev" type="button" data-bs-target="#aulasCarousel" data-bs-slide="prev" aria-label="Imagen anterior">
-                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                        </button>
-                        <button class="carousel-control-next" type="button" data-bs-target="#aulasCarousel" data-bs-slide="next" aria-label="Imagen siguiente">
-                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                        </button>
+
+            <div class="index-gallery" aria-label="Galería de aulas">
+                <div id="aulasCarousel" class="carousel slide index-carousel" data-bs-ride="carousel" data-bs-interval="5000">
+                    <div class="carousel-indicators">
+                        <button type="button" data-bs-target="#aulasCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Mostrar aula 1"></button>
+                        <button type="button" data-bs-target="#aulasCarousel" data-bs-slide-to="1" aria-label="Mostrar aula 2"></button>
+                        <button type="button" data-bs-target="#aulasCarousel" data-bs-slide-to="2" aria-label="Mostrar aula 3"></button>
                     </div>
-                </section>
+                    <div class="carousel-inner">
+                        <div class="carousel-item active">
+                            <img src="../img/aulas/aula1.png" class="d-block w-100" alt="Aula luminosa con mesas para las clases">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="../img/aulas/aula2.png" class="d-block w-100" alt="Aula equipada con ordenadores para la formación">
+                        </div>
+                        <div class="carousel-item">
+                            <img src="../img/aulas/aula3.png" class="d-block w-100" alt="Aula preparada para actividades en grupo">
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#aulasCarousel" data-bs-slide="prev" aria-label="Imagen anterior">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#aulasCarousel" data-bs-slide="next" aria-label="Imagen siguiente">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    </button>
+                </div>
             </div>
-        </div>
+        </section>
+
+        <section class="index-explore" aria-labelledby="index-explore-title">
+            <div class="index-section-heading">
+                <p class="index-eyebrow">Explora CFORMA</p>
+                <h2 id="index-explore-title">Todo lo que necesitas para empezar</h2>
+                <p>Accede fácilmente a la información del centro.</p>
+            </div>
+            <div class="index-cards">
+                <a class="index-card" href="/cursos/lista">
+                    <img src="../img/icons/journal-richtext.svg" alt="" aria-hidden="true">
+                    <h3>Cursos</h3>
+                    <p>Consulta la oferta formativa disponible.</p>
+                    <span>Ver cursos <span aria-hidden="true">&rarr;</span></span>
+                </a>
+                <a class="index-card" href="/aulas/lista">
+                    <img src="../img/icons/bank.svg" alt="" aria-hidden="true">
+                    <h3>Aulas</h3>
+                    <p>Conoce los espacios donde se imparten las clases.</p>
+                    <span>Ver aulas <span aria-hidden="true">&rarr;</span></span>
+                </a>
+                <a class="index-card" href="/docentes/lista">
+                    <img src="../img/icons/person-vcard.svg" alt="" aria-hidden="true">
+                    <h3>Equipo docente</h3>
+                    <p>Descubre a las personas que te acompañarán en tu formación.</p>
+                    <span>Conocer docentes <span aria-hidden="true">&rarr;</span></span>
+                </a>
+            </div>
+        </section>
+
+        <section class="index-about" aria-labelledby="index-about-title">
+            <div>
+                <p class="index-eyebrow">Sobre nosotros</p>
+                <h2 id="index-about-title">Un espacio para aprender y compartir</h2>
+                <p>En CFORMA queremos que encuentres la información y los recursos necesarios para dar el siguiente paso en tu formación.</p>
+            </div>
+            <a class="index-link index-link-light" href="/accesibilidad">Información de accesibilidad</a>
+        </section>
     </main>
 
     <div id="footer"></div>

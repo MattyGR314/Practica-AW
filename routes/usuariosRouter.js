@@ -18,12 +18,34 @@ const upload = multer({ storage });
 
 const router = express.Router();
 
-router.get('/gestionar', async (req, res) => {
+function esAdministrador(req) {
+    const rol = req.session.usuario && req.session.usuario.rol;
+    return typeof rol === 'string' &&
+        ['admin', 'administrador'].includes(rol.trim().toLowerCase());
+}
+
+function requerirAdministradorPagina(req, res, next) {
+    if (esAdministrador(req)) {
+        return next();
+    }
+    return res.redirect(req.session.usuario ? '/index' : '/usuarios/inicio-sesion');
+}
+
+function requerirAdministradorApi(req, res, next) {
+    if (esAdministrador(req)) {
+        return next();
+    }
+    return res.status(req.session.usuario ? 403 : 401).json({
+        error: 'Se requiere una sesión de administrador.'
+    });
+}
+
+router.get('/gestionar', requerirAdministradorPagina, async (req, res) => {
     const usuarios = await usuariosSA.listarUsuarios(req.app.locals.db);
     res.render('Administrador/gestionarusuarios', { usuarios: JSON.stringify(usuarios) });
 });
 
-router.get('/editar', async (req, res, next) => {
+router.get('/editar', requerirAdministradorPagina, async (req, res, next) => {
     try {
         const id = Number(req.query.id);
         if (!Number.isInteger(id) || id <= 0) {
@@ -49,7 +71,7 @@ router.get('/editar', async (req, res, next) => {
     }
 });
 
-router.get('/alta', (req, res) => {
+router.get('/alta', requerirAdministradorPagina, (req, res) => {
     res.render('Administrador/altaUsuario');
 });
 
@@ -88,7 +110,11 @@ router.get('/inicio-sesion', (req, res) => {
 
 router.get('/estado-sesion', (req, res) => {
     res.set('Cache-Control', 'no-store');
-    res.json({ autenticado: Boolean(req.session.usuario) });
+    const usuario = req.session.usuario;
+    res.json({
+        autenticado: Boolean(usuario),
+        rol: usuario ? usuario.rol : null
+    });
 });
 
 router.post('/inicio-sesion', async (req, res, next) => {
@@ -134,18 +160,32 @@ router.post('/usuarios', upload.single('foto'), (req, res) => {
         return res.status(400).json({ error: 'Las contraseñas no coinciden.' });
     }
 
+    const rolSolicitado = typeof datos.rol === 'string'
+        ? datos.rol.trim().toLowerCase()
+        : 'alumno';
+    const rolAdministrativo = ['admin', 'administrador'].includes(rolSolicitado);
+    if (rolAdministrativo && !esAdministrador(req)) {
+        return res.status(403).json({
+            error: 'Sólo un administrador puede crear usuarios administradores.'
+        });
+    }
+    if (esAdministrador(req) && !['alumno', 'admin'].includes(rolSolicitado)) {
+        return res.status(400).json({ error: 'Selecciona un rol válido.' });
+    }
+
     return responder.responderAlta(res, () => usuariosSA.altaUsuario(
         req.app.locals.db,
         {
             nombre,
             email,
             password,
+            rol: esAdministrador(req) ? rolSolicitado : 'alumno',
             foto: req.file ? `uploads/${req.file.filename}` : datos.foto
         }
     ));
 });
 
-router.post('/usuarios/:id', (req, res) => {
+router.post('/usuarios/:id', requerirAdministradorApi, (req, res) => {
     const { id } = req.params;
     return responder.responderBaja(
         res,
@@ -154,7 +194,7 @@ router.post('/usuarios/:id', (req, res) => {
     );
 });
 
-router.patch('/usuarios/:id', upload.single('foto'), (req, res) => {
+router.patch('/usuarios/:id', requerirAdministradorApi, upload.single('foto'), (req, res) => {
     const { id } = req.params;
     const datos = { ...(req.body || {}) };
     if (req.file) {

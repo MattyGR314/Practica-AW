@@ -15,8 +15,14 @@ async function listarUsuarios(db) {
 }
 
 async function altaUsuario(db, usuario) {
-    const sql = 'INSERT INTO usuarios (nombre, email, password, foto) VALUES (?, ?, ?, ?)';
-    return db.query(sql, [usuario.nombre, usuario.email, usuario.password, usuario.foto]);
+    const sql = 'INSERT INTO usuarios (nombre, email, password, foto, rol) VALUES (?, ?, ?, ?, ?)';
+    return db.query(sql, [
+        usuario.nombre,
+        usuario.email,
+        usuario.password,
+        usuario.foto,
+        usuario.rol
+    ]);
 }
 
 async function obtenerUsuario(db, idUsuario) {
