@@ -20,33 +20,46 @@
         </ul>
     </nav>
 
-    <form>
+    <form id="form-editar-aula" action="/api/aulas/<%= JSON.parse(aula).id_aula %>" method="get" data-api-form data-success-action="stay" data-redirect-url="/aulas/gestionar" enctype="multipart/form-data" data-aula="<%= aula %>">
         <h1>Editar Aula</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Aula 101">
+            <input type="text" id="nombre" name="nombre" value="<%= JSON.parse(aula).nombre %>" placeholder="Aula 101">
         </div>
         <div class="form-group">
-            <label for="ubicacion">Ubicación:</label>
-            <input type="text" id="ubicacion" name="ubicacion" placeholder="Edificio y planta">
+            <label for="edificio">Edificio:</label>
+            <input type="text" id="edificio" name="edificio" value="<%= JSON.parse(aula).edificio %>" placeholder="Edificio A">
+        </div>
+        <div class="form-group">
+            <label for="planta">Planta:</label>
+            <input type="text" id="planta" name="planta" value="<%= JSON.parse(aula).planta %>" placeholder="Primer piso">
         </div>
         <div class="form-group">
             <label for="capacidad">Capacidad:</label>
-            <input type="number" id="capacidad" name="capacidad" min="1" placeholder="30">
+            <input type="number" id="capacidad" name="capacidad" min="1" value="<%= JSON.parse(aula).capacidad %>" placeholder="30">
         </div>
         <div class="form-group">
             <label for="equipamiento">Equipamiento:</label>
-            <input type="text" id="equipamiento" name="equipamiento" placeholder="Proyector, computadoras">
+            <input type="text" id="equipamiento" name="equipamiento" value="<%= JSON.parse(aula).equipamiento %>" placeholder="Proyector, computadoras">
         </div>
         <div class="form-group">
             <label for="estado">Estado:</label>
-            <input type="text" id="estado" name="estado" placeholder="Disponible">
+            <select id="estado" name="estado" required>
+                <option value="activa" <%= JSON.parse(aula).estado === 'activa' ? 'selected' : '' %>>Activa</option>
+                <option value="inactiva" <%= JSON.parse(aula).estado === 'inactiva' ? 'selected' : '' %>>Inactiva</option>
+            </select>
         </div>
-        <button type="button" onclick="window.location.href='/aulas/gestionar'">Guardar Cambios</button>
+        <div class="form-group">
+            <label for="foto">Imagen:</label>
+            <input type="file" id="foto" name="foto" accept="image/*" value="<%= JSON.parse(aula).foto %>">
+        </div>
+        <button type="submit">Guardar Cambios</button>
     </form>
 
     <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>
     <div id="footer"></div>
+    <script src="../js/Administrador/editaraula.js"></script>
+    <script src="/js/popup.js"></script>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
 </body>

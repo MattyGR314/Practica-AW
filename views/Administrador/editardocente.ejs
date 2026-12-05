@@ -20,38 +20,49 @@
         </ul>
     </nav>
 
-    <form>
+    <form action="/api/docentes/<%= docente.id_docente %>" method="post" data-api-edit data-redirect-url="/docentes/gestionar" enctype="multipart/form-data">
         <h1>Editar Docente</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
-            <input type="text" id="nombre" name="nombre" placeholder="Nombre">
+            <input type="text" id="nombre" name="nombre" maxlength="100" value="<%= docente.nombre %>" required>
         </div>
         <div class="form-group">
-            <label for="apellidos">Apellidos:</label>
-            <input type="text" id="apellidos" name="apellidos" placeholder="Apellidos">
+            <label for="email">Correo electrónico:</label>
+            <input type="email" id="email" name="email" maxlength="150" value="<%= docente.email %>" required>
         </div>
         <div class="form-group">
             <label for="especialidad">Especialidad:</label>
-            <input type="text" id="especialidad" name="especialidad" placeholder="Especialidad">
-        </div>
-        <div class="form-group">
-            <label for="correo">Correo electrónico:</label>
-            <input type="email" id="correo" name="correo" placeholder="correo@fdi.ucm.es">
+            <input type="text" id="especialidad" name="especialidad" maxlength="100" value="<%= docente.especialidad %>" required>
         </div>
         <div class="form-group">
             <label for="telefono">Teléfono:</label>
-            <input type="tel" id="telefono" name="telefono" placeholder="Teléfono">
+            <input type="tel" id="telefono" name="telefono" maxlength="20" value="<%= docente.telefono || '' %>">
         </div>
         <div class="form-group">
-            <label for="estado">Estado:</label>
-            <input type="text" id="estado" name="estado" placeholder="Activo">
+            <label for="activo">Estado:</label>
+            <select id="activo" name="activo" required>
+                <option value="1" <%= Number(docente.activo) === 1 ? 'selected' : '' %>>Activo</option>
+                <option value="0" <%= Number(docente.activo) === 0 ? 'selected' : '' %>>Inactivo</option>
+            </select>
         </div>
-        <button type="button" onclick="window.location.href='/docentes/gestionar'">Guardar Cambios</button>
+        <% if (docente.foto) { %>
+            <div class="form-group">
+                <p>Foto actual:</p>
+                <img src="<%= docente.foto.startsWith('/') ? docente.foto : '/' + docente.foto %>" alt="Foto actual de <%= docente.nombre %>" style="max-width: 240px;">
+            </div>
+        <% } %>
+        <div class="form-group">
+            <label for="foto">Cambiar foto (opcional):</label>
+            <input type="file" id="foto" name="foto" accept=".jpg,.jpeg,.png,.gif,.webp">
+        </div>
+        <button type="submit">Guardar Cambios</button>
+        <button type="button" onclick="window.location.href='/docentes/gestionar'">Cancelar</button>
     </form>
 
     <script src="../bootstrap-5.1.1-dist/js/bootstrap.bundle.js"></script>
     <div id="footer"></div>
     <script src="../js/header.js"></script>
     <script src="../js/footer.js"></script>
+    <script src="/js/Administrador/editar-entidad.js"></script>
 </body>
 </html>

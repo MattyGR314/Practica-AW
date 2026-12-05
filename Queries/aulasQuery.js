@@ -32,8 +32,32 @@ async function bajaAula(db, id_aula) {
     }
 }
 
+async function editarAula(db, id_aula, nombre, edificio, planta, capacidad, equipamiento, estado, foto) {
+    try {
+        const sql = 'UPDATE aulas SET nombre = ?, edificio = ?, planta = ?, capacidad = ?, equipamiento = ?, estado = ?, foto = ? WHERE id_aula = ?';
+        const result = await db.query(sql, [nombre, edificio, planta, capacidad, equipamiento, estado, foto, id_aula]);
+        return result;
+    } catch (error) {
+        console.error('Error editando el aula:', error);
+        throw error;
+    }
+}
+
+async function obtenerAula(db, id) {
+    try {
+        const sql = 'SELECT * FROM aulas WHERE id_aula = ?';
+        const aula = await db.query(sql, [id]);
+        return aula[0];
+    } catch (error) {
+        console.error('Error obteniendo aula:', error);
+        throw error;
+    }
+}   
+
 module.exports = {
     listarAulas,
     altaAula,
-    bajaAula
+    bajaAula,
+    editarAula,
+    obtenerAula
 };

@@ -19,6 +19,37 @@ async function altaUsuario(db, usuario) {
     return db.query(sql, [usuario.nombre, usuario.email, usuario.password, usuario.foto]);
 }
 
+async function obtenerUsuario(db, idUsuario) {
+    const rows = await db.query(
+        'SELECT id_usuario, nombre, email, foto, rol, activo FROM usuarios WHERE id_usuario = ?',
+        [idUsuario]
+    );
+    return rows[0] || null;
+}
+
+async function listarRoles(db) {
+    const rows = await db.query(
+        "SELECT DISTINCT rol FROM usuarios WHERE rol IS NOT NULL AND rol <> '' ORDER BY rol"
+    );
+    return rows.map((row) => row.rol);
+}
+
+async function editarUsuario(db, idUsuario, usuario) {
+    const sql = `
+        UPDATE usuarios
+        SET nombre = ?, email = ?, foto = ?, rol = ?, activo = ?
+        WHERE id_usuario = ?
+    `;
+    return db.query(sql, [
+        usuario.nombre,
+        usuario.email,
+        usuario.foto,
+        usuario.rol,
+        usuario.activo,
+        idUsuario
+    ]);
+}
+
 async function bajaUsuario(db, idUsuario) {
     return db.query(
         'UPDATE usuarios SET activo = 0 WHERE id_usuario = ? AND activo = 1',
@@ -26,4 +57,11 @@ async function bajaUsuario(db, idUsuario) {
     );
 }
 
-module.exports = { listarUsuarios, altaUsuario, bajaUsuario };
+module.exports = {
+    listarUsuarios,
+    altaUsuario,
+    obtenerUsuario,
+    listarRoles,
+    editarUsuario,
+    bajaUsuario
+};

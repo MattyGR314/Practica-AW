@@ -55,7 +55,7 @@ function mostrarUsuarioEnLista(usuario) {
     botonEditar.type = 'button';
     botonEditar.textContent = 'Editar';
     botonEditar.addEventListener('click', () => {
-        window.location.href = `/usuarios/editar-perfil?id=${usuario.id}`;
+        window.location.href = `/usuarios/editar?id=${usuario.id}`;
     });
     divbotones.append(botonEditar);
 

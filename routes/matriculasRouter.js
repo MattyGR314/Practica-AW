@@ -10,8 +10,32 @@ router.get('/gestionar', async (req, res) => {
     res.render('Administrador/gestionarmatriculas', { matriculas: JSON.stringify(matriculas) });
 });
 
-router.get('/editar', (req, res) => {
-    res.render('Administrador/editarmatricula');
+router.get('/editar', async (req, res, next) => {
+    try {
+        const id = Number(req.query.id);
+        if (!Number.isInteger(id) || id <= 0) {
+            const error = new Error('Indica un ID de matrícula válido.');
+            error.statusCode = 400;
+            throw error;
+        }
+
+        const db = req.app.locals.db;
+        const [matricula, usuarios, cursos] = await Promise.all([
+            matriculasSA.obtenerMatricula(db, id),
+            usuariosSA.listarUsuarios(db),
+            cursosSA.listarCursos(db)
+        ]);
+        if (!matricula) {
+            const error = new Error('Matrícula no encontrada.');
+            error.statusCode = 404;
+            throw error;
+        }
+
+        const alumnos = usuarios.filter((usuario) => usuario.rol === 'alumno');
+        res.render('Administrador/editarmatricula', { matricula, alumnos, cursos });
+    } catch (error) {
+        next(error);
+    }
 });
 
 router.get('/crear', (req, res) => {

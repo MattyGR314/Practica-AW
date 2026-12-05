@@ -66,6 +66,26 @@ async function responderAlta(res, crear) {
     }
 }
 
+async function responderEdicion(res, id, editar, mensaje) {
+    try {
+        await editar();
+        return res.status(200).json({ id: String(id), mensaje });
+    } catch (error) {
+        const statusCode = Number.isInteger(error.statusCode) &&
+            error.statusCode >= 400 && error.statusCode < 600
+            ? error.statusCode
+            : 500;
+
+        if (statusCode === 500) {
+            console.error('Error procesando edición API:', error);
+        }
+
+        return res.status(statusCode).json({
+            error: statusCode === 500 ? 'Error interno del servidor.' : error.message
+        });
+    }
+}
+
 async function responderBaja(res, bajar, mensaje) {
     try {
         const resultado = await bajar();
@@ -139,6 +159,20 @@ router.post('/cursos/:id', (req, res) => {
     );
 });
 
+router.patch('/cursos/:id', upload.single('imagen'), (req, res) => {
+    const { id } = req.params;
+    const datos = { ...(req.body || {}) };
+    if (req.file) {
+        datos.imagen = `uploads/${req.file.filename}`;
+    }
+    return responderEdicion(
+        res,
+        id,
+        () => cursosSA.editarCurso(req.app.locals.db, id, datos),
+        'Curso editado correctamente.'
+    );
+});
+
 router.post('/docentes', upload.single('foto'), (req, res) => {
     const datos = { ...(req.body || {}) };
     if (req.file) {
@@ -153,6 +187,20 @@ router.post('/docentes/:id', (req, res) => {
         res,
         () => docentesSA.bajaDocente(req.app.locals.db, id),
         'Docente dado de baja correctamente.'
+    );
+});
+
+router.patch('/docentes/:id', upload.single('foto'), (req, res) => {
+    const { id } = req.params;
+    const datos = { ...(req.body || {}) };
+    if (req.file) {
+        datos.foto = `uploads/${req.file.filename}`;
+    }
+    return responderEdicion(
+        res,
+        id,
+        () => docentesSA.editarDocente(req.app.locals.db, id, datos),
+        'Docente editado correctamente.'
     );
 });
 
@@ -171,6 +219,16 @@ router.post('/matriculas/:id', (req, res) => {
         res,
         () => matriculasSA.bajaMatricula(req.app.locals.db, id),
         'Matrícula cancelada correctamente.'
+    );
+});
+
+router.patch('/matriculas/:id', (req, res) => {
+    const { id } = req.params;
+    return responderEdicion(
+        res,
+        id,
+        () => matriculasSA.editarMatricula(req.app.locals.db, id, req.body || {}),
+        'Matrícula editada correctamente.'
     );
 });
 
@@ -199,6 +257,40 @@ router.post('/usuarios/:id', (req, res) => {
         () => usuariosSA.bajaUsuario(req.app.locals.db, id),
         'Usuario dado de baja correctamente.'
     );
+});
+
+router.patch('/usuarios/:id', upload.single('foto'), (req, res) => {
+    const { id } = req.params;
+    const datos = { ...(req.body || {}) };
+    if (req.file) {
+        datos.foto = `uploads/${req.file.filename}`;
+    }
+    return responderEdicion(
+        res,
+        id,
+        () => usuariosSA.editarUsuario(req.app.locals.db, id, datos),
+        'Usuario editado correctamente.'
+    );
+});
+
+router.patch('/aulas/:id', upload.single('foto'), async (req, res, next) => {
+    try {
+        const { id } = req.params;
+        const db = req.app.locals.db;
+        const datos = { ...(req.body || {}) };
+        const aulaActual = await aulasSA.obtenerAula(db, id);
+        if (!aulaActual) {
+            return res.status(404).json({ error: 'Aula no encontrada.' });
+        }
+        datos.foto = req.file ? `uploads/${req.file.filename}` : aulaActual.foto;
+        await aulasSA.editarAula(db, id, datos);
+        return res.status(200).json({
+            id: String(id),
+            mensaje: 'Aula editada correctamente.'
+        });
+    } catch (error) {
+        return next(error);
+    }
 });
 
 module.exports = router;

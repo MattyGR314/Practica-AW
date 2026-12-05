@@ -28,6 +28,31 @@ async function altaDocente(db, docente) {
     ]);
 }
 
+async function obtenerDocente(db, idDocente) {
+    const rows = await db.query(
+        'SELECT id_docente, nombre, email, especialidad, telefono, foto, activo FROM docentes WHERE id_docente = ?',
+        [idDocente]
+    );
+    return rows[0] || null;
+}
+
+async function editarDocente(db, idDocente, docente) {
+    const sql = `
+        UPDATE docentes
+        SET nombre = ?, email = ?, especialidad = ?, telefono = ?, foto = ?, activo = ?
+        WHERE id_docente = ?
+    `;
+    return db.query(sql, [
+        docente.nombre,
+        docente.email,
+        docente.especialidad,
+        docente.telefono,
+        docente.foto,
+        docente.activo,
+        idDocente
+    ]);
+}
+
 async function bajaDocente(db, idDocente) {
     return db.query(
         'UPDATE docentes SET activo = 0 WHERE id_docente = ? AND activo = 1',
@@ -35,4 +60,10 @@ async function bajaDocente(db, idDocente) {
     );
 }
 
-module.exports = { listarDocentes, altaDocente, bajaDocente };
+module.exports = {
+    listarDocentes,
+    altaDocente,
+    obtenerDocente,
+    editarDocente,
+    bajaDocente
+};

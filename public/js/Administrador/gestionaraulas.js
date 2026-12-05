@@ -51,7 +51,7 @@ function mostrarAulaEnLista(aula) {
     botonEditar.type = 'button';
     botonEditar.textContent = 'Editar';
     botonEditar.addEventListener('click', () => {
-        window.location.href = '/aulas/editar';
+        window.location.href = `/aulas/editar?id=${aula.id_aula}`;
     });
     divbotones.append(botonEditar);
 

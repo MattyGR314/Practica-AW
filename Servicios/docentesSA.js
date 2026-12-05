@@ -49,8 +49,71 @@ async function altaDocente(db, datos) {
     }
 }
 
+async function obtenerDocente(db, idDocente) {
+    return docentesQuery.obtenerDocente(db, idDocente);
+}
+
+async function editarDocente(db, idDocente, datos) {
+    const texto = (valor) => typeof valor === 'string' ? valor.trim() : '';
+    const id = Number(idDocente);
+    const nombre = texto(datos?.nombre);
+    const email = texto(datos?.email).toLowerCase();
+    const especialidad = texto(datos?.especialidad);
+    const telefono = texto(datos?.telefono);
+    const activo = Number(datos?.activo);
+    const fotoEnviada = texto(datos?.foto);
+    const fotoValida = !fotoEnviada ||
+        (!fotoEnviada.startsWith('/') &&
+            !fotoEnviada.startsWith('\\') &&
+            !/^[a-z][a-z\d+.-]*:/i.test(fotoEnviada) &&
+            !fotoEnviada.split(/[\\/]/).includes('..') &&
+            fotoEnviada.length <= 255);
+
+    const errorValidacion = (mensaje, statusCode) => {
+        const error = new Error(mensaje);
+        error.statusCode = statusCode || 400;
+        return error;
+    };
+
+    if (!Number.isInteger(id) || id <= 0 ||
+        !nombre || nombre.length > 100 ||
+        !email || email.length > 150 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+        !especialidad || especialidad.length > 100 ||
+        telefono.length > 20 || ![0, 1].includes(activo) || !fotoValida) {
+        throw errorValidacion('Revisa los campos obligatorios y sus longitudes.');
+    }
+
+    const docenteActual = await docentesQuery.obtenerDocente(db, id);
+    if (!docenteActual) {
+        throw errorValidacion('Docente no encontrado.', 404);
+    }
+
+    try {
+        return await docentesQuery.editarDocente(db, id, {
+            nombre,
+            email,
+            especialidad,
+            telefono: telefono || null,
+            foto: fotoEnviada || docenteActual.foto || null,
+            activo
+        });
+    } catch (error) {
+        if (error.code === 'ER_DUP_ENTRY') {
+            throw errorValidacion('Ya existe un docente con ese email.', 409);
+        }
+        throw error;
+    }
+}
+
 async function bajaDocente(db, idDocente) {
     return docentesQuery.bajaDocente(db, idDocente);
 }
 
-module.exports = { listarDocentes, listarDocentesActivos, altaDocente, bajaDocente };
+module.exports = {
+    listarDocentes,
+    listarDocentesActivos,
+    obtenerDocente,
+    altaDocente,
+    editarDocente,
+    bajaDocente
+};

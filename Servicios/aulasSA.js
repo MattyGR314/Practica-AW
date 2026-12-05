@@ -16,6 +16,10 @@ async function listarAulasInact(db) {
     return aulas = await aulasQuery.listarAulas(db);
 }
 
+async function obtenerAula(db, id) {
+    return aulasQuery.obtenerAula(db, id);
+}
+
 async function altaAula(db, nombre, edificio, planta, capacidad, equipamiento, imagen) {
     const camposTexto = [nombre, edificio, planta, equipamiento, imagen];
     const capacidadNumero = Number(capacidad);
@@ -31,10 +35,30 @@ async function altaAula(db, nombre, edificio, planta, capacidad, equipamiento, i
 async function bajaAula(db, id_aula) {
     return aulasQuery.bajaAula(db, id_aula);
 }
+
+async function editarAula(db, id_aula, datos) {
+    const camposTexto = [datos.nombre, datos.edificio, datos.planta, datos.equipamiento, datos.foto];
+    const capacidadNumero = Number(datos.capacidad);
+    if (datos.estado !== 'activa' && datos.estado !== 'inactiva') {
+        const error = new Error('El estado debe ser activa o inactiva.');
+        error.statusCode = 400;
+        throw error;
+    }
+    if (!camposTexto.every((campo) => typeof campo === 'string' && campo.trim()) ||
+        !Number.isInteger(capacidadNumero) || capacidadNumero <= 0) {
+        const error = new Error('Completa todos los campos con valores válidos.');
+        error.statusCode = 400;
+        throw error;
+    }
+    return aulasQuery.editarAula(db, id_aula, datos.nombre, datos.edificio, datos.planta, capacidadNumero, datos.equipamiento, datos.estado, datos.foto);
+}
+
  
 module.exports = {
     listarAulas,
     listarAulasInact,
     altaAula,
-    bajaAula
+    bajaAula,
+    editarAula,
+    obtenerAula
 };

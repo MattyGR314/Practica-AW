@@ -49,6 +49,42 @@ async function altaCurso(db, curso) {
     ]);
 }
 
+async function obtenerCurso(db, idCurso) {
+    const sql = `
+        SELECT id_curso, id_docente, id_aula, nombre, descripcion,
+               DATE_FORMAT(fecha_inicio, '%Y-%m-%d') AS fecha_inicio,
+               DATE_FORMAT(fecha_fin, '%Y-%m-%d') AS fecha_fin,
+               horario, plazas, estado, imagen
+        FROM cursos
+        WHERE id_curso = ?
+    `;
+    const rows = await db.query(sql, [idCurso]);
+    return rows[0] || null;
+}
+
+async function editarCurso(db, idCurso, curso) {
+    const sql = `
+        UPDATE cursos
+        SET id_docente = ?, id_aula = ?, nombre = ?, descripcion = ?,
+            fecha_inicio = ?, fecha_fin = ?, horario = ?, plazas = ?,
+            estado = ?, imagen = ?
+        WHERE id_curso = ?
+    `;
+    return db.query(sql, [
+        curso.id_docente,
+        curso.id_aula,
+        curso.nombre,
+        curso.descripcion,
+        curso.fecha_inicio,
+        curso.fecha_fin,
+        curso.horario,
+        curso.plazas,
+        curso.estado,
+        curso.imagen,
+        idCurso
+    ]);
+}
+
 async function bajaCurso(db, idCurso) {
     return db.query(
         "UPDATE cursos SET estado = 'inactivo' WHERE id_curso = ? AND estado = 'activo'",
@@ -78,4 +114,12 @@ async function obtenerDatosCurso(db, idCurso) {
     return rows[0] || null;
 }
 
-module.exports = { listarCursos, obtenerDatosAlta, altaCurso, bajaCurso, obtenerDatosCurso };
+module.exports = {
+    listarCursos,
+    obtenerDatosAlta,
+    altaCurso,
+    obtenerCurso,
+    editarCurso,
+    bajaCurso,
+    obtenerDatosCurso
+};
