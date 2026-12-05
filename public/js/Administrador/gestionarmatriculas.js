@@ -49,7 +49,7 @@ function mostrarMatriculaEnLista(matricula) {
         botonBaja.type = 'button';
         botonBaja.textContent = 'Cancelar';
         botonBaja.addEventListener('click', () => {
-            window.darDeBajaEntidad(`/api/matriculas/${matricula.id}`, 'la matrícula');
+            window.darDeBajaEntidad(`/matriculas/matriculas/${matricula.id}`, 'la matrícula');
         });
         divbotones.append(botonBaja);
     }

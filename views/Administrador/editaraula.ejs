@@ -20,7 +20,7 @@
         </ul>
     </nav>
 
-    <form id="form-editar-aula" action="/api/aulas/<%= JSON.parse(aula).id_aula %>" method="get" data-api-form data-success-action="stay" data-redirect-url="/aulas/gestionar" enctype="multipart/form-data" data-aula="<%= aula %>">
+    <form id="form-editar-aula" action="/aulas/aulas/<%= JSON.parse(aula).id_aula %>" method="post" data-api-form data-success-action="stay" data-redirect-url="/aulas/gestionar" enctype="multipart/form-data" data-aula="<%= aula %>">
         <h1>Editar Aula</h1>
         <div class="form-group">
             <label for="nombre">Nombre:</label>

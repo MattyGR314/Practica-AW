@@ -24,7 +24,7 @@ document.querySelectorAll('form[data-api-edit]').forEach((form) => {
 
         try {
             const formData = new FormData(form);
-            const opciones = { method: 'PATCH' };
+            const opciones = { method: form.dataset.apiMethod || 'PATCH' };
 
             if (form.querySelector('input[type="file"]')) {
                 opciones.body = formData;

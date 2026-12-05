@@ -6,6 +6,7 @@ const morgan = require('morgan');
 const cookieParser = require('cookie-parser');
 const apiRoutes = require('./routes/api.js');
 const mariadb = require('mariadb');
+const session = require('express-session');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -42,7 +43,8 @@ app.use('/api', apiRoutes);
 app.use('/' , require('./routes/GeneralRouter.js', app.locals.db));
 
 app.use((req, res) => {
-    if (req.originalUrl === '/api' || req.originalUrl.startsWith('/api/')) {
+    if (req.originalUrl === '/api' || req.originalUrl.startsWith('/api/') ||
+        req.path === '/cursos/cursos' || req.path.startsWith('/cursos/cursos/')) {
         return res.status(404).json({ error: 'Ruta API no encontrada.' });
     }
     res.status(404).render('error', {
@@ -58,7 +60,8 @@ app.use((err, req, res, next) => {
     if (statusCode === 500) {
         console.error(err.stack);
     }
-    if (req.originalUrl === '/api' || req.originalUrl.startsWith('/api/')) {
+    if (req.originalUrl === '/api' || req.originalUrl.startsWith('/api/') ||
+        req.path === '/cursos/cursos' || req.path.startsWith('/cursos/cursos/')) {
         return res.status(statusCode).json({
             error: statusCode === 500 ? 'Error interno del servidor.' : err.message
         });
@@ -67,6 +70,18 @@ app.use((err, req, res, next) => {
         message: statusCode === 500 ? 'Error interno del servidor.' : err.message
     });
 });
+
+app.use(session({
+    secret: process.env.SESSION_SECRET,
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        httpOnly: true,
+        sameSite: 'lax',
+        secure: process.env.NODE_ENV === 'production'
+    }
+
+}));
 
 if (require.main === module) {
     app.listen(PORT, () => {

@@ -61,7 +61,7 @@ function mostrarAulaEnLista(aula) {
         botonEliminar.textContent = 'Dar de Baja';
         divbotones.append(botonEliminar);
         botonEliminar.addEventListener('click', () => {
-            window.darDeBajaEntidad(`/api/aulas/${aula.id_aula}`, 'el aula');
+            window.darDeBajaEntidad(`/aulas/aulas/${aula.id_aula}`, 'el aula');
         });
     }
 

@@ -2,6 +2,21 @@ const express = require('express');
 const matriculasSA = require('../Servicios/matriculasSA.js');
 const usuariosSA = require('../Servicios/usuariosSA.js');
 const cursosSA = require('../Servicios/cursosSA.js');
+const responder = require('./responder.js');
+const multer = require('multer');
+const path = require('path');
+
+const storage = multer.diskStorage({
+    destination: (req, file, callback) => {
+        callback(null, 'uploads/');
+    },
+    filename: (req, file, callback) => {
+        const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1E9);
+        callback(null, file.fieldname + '-' + uniqueSuffix);
+    }
+});
+
+const upload = multer({ storage });
 
 const router = express.Router();
 
@@ -60,6 +75,34 @@ router.get('/alta', async (req, res, next) => {
 
 router.get('/mis', (req, res) => {
     res.render('Usuario/mismatriculas');
+});
+
+router.post('/matriculas', (req, res) => {
+    const { id_usuario, id_curso } = req.body || {};
+    return responder.responderAlta(res, () => matriculasSA.altaMatricula(
+        req.app.locals.db,
+        id_usuario,
+        id_curso
+    ));
+});
+
+router.post('/matriculas/:id', (req, res) => {
+    const { id } = req.params;
+    return responder.responderBaja(
+        res,
+        () => matriculasSA.bajaMatricula(req.app.locals.db, id),
+        'Matrícula cancelada correctamente.'
+    );
+});
+
+router.patch('/matriculas/:id', (req, res) => {
+    const { id } = req.params;
+    return responder.responderEdicion(
+        res,
+        id,
+        () => matriculasSA.editarMatricula(req.app.locals.db, id, req.body || {}),
+        'Matrícula editada correctamente.'
+    );
 });
 
 module.exports = router;

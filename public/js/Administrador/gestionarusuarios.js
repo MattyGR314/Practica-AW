@@ -64,7 +64,7 @@ function mostrarUsuarioEnLista(usuario) {
         botonBaja.type = 'button';
         botonBaja.textContent = 'Dar de Baja';
         botonBaja.addEventListener('click', () => {
-            window.darDeBajaEntidad(`/api/usuarios/${usuario.id}`, 'el usuario');
+            window.darDeBajaEntidad(`/usuarios/usuarios/${usuario.id}`, 'el usuario');
         });
         divbotones.append(botonBaja);
     }

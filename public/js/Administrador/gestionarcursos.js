@@ -71,7 +71,7 @@ function mostrarCursoEnLista(curso) {
         botonBaja.type = 'button';
         botonBaja.textContent = 'Dar de Baja';
         botonBaja.addEventListener('click', () => {
-            window.darDeBajaEntidad(`/api/cursos/${curso.id}`, 'el curso');
+            window.darDeBajaEntidad(`/cursos/cursos/${curso.id}`, 'el curso', 'DELETE');
         });
         divbotones.append(botonBaja);
     }

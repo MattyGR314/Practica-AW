@@ -1,6 +1,6 @@
-window.darDeBajaEntidad = async (url, entidad) => {
+window.darDeBajaEntidad = async (url, entidad, metodo = 'POST') => {
     try {
-        const respuesta = await fetch(url, { method: 'POST' });
+        const respuesta = await fetch(url, { method: metodo });
         const resultado = await respuesta.json();
         if (!respuesta.ok) {
             throw new Error(resultado.error || `No se pudo dar de baja ${entidad}.`);

@@ -66,7 +66,7 @@ function mostrarDocenteEnLista(docente) {
         botonBaja.type = 'button';
         botonBaja.textContent = 'Dar de Baja';
         botonBaja.addEventListener('click', () => {
-            window.darDeBajaEntidad(`/api/docentes/${docente.id}`, 'el docente');
+            window.darDeBajaEntidad(`/docentes/docentes/${docente.id}`, 'el docente');
         });
         divbotones.append(botonBaja);
     }
