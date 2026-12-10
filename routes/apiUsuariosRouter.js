@@ -1,11 +1,11 @@
 const express = require('express');
 const usuariosSA = require('../Servicios/usuariosSA.js');
 const responder = require('./responder.js');
-const upload = require('../middleware/apiUpload.js');
+const upload = require('../public/js/apiUpload.js');
 const {
     esAdministrador,
     requerirAdministradorApi
-} = require('../middleware/autorizacion.js');
+} = require('../public/js/autorizacion.js');
 
 const router = express.Router();
 

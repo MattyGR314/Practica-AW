@@ -5,13 +5,21 @@ async function listarCursos(db) {
                    d.nombre AS docente, a.nombre AS aula,
                    c.fecha_inicio AS fechaInicio, c.fecha_fin AS fechaFin,
                    c.horario, c.plazas AS maxPlazas, c.estado,
+                   (SELECT COUNT(*)
+                    FROM matriculas m
+                    WHERE m.id_curso = c.id_curso AND m.estado = 'activa'
+                   ) AS plazasOcupadas,
                    c.imagen AS img
             FROM cursos c
             INNER JOIN docentes d ON d.id_docente = c.id_docente
             INNER JOIN aulas a ON a.id_aula = c.id_aula
             ORDER BY c.id_curso
         `;
-        return await db.query(sql);
+        const cursos = await db.query(sql);
+        return cursos.map((curso) => ({
+            ...curso,
+            plazasOcupadas: Number(curso.plazasOcupadas)
+        }));
     } catch (error) {
         console.error('Error listando cursos:', error);
         throw error;

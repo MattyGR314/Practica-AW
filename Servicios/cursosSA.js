@@ -1,6 +1,7 @@
 const cursosQuery = require('../Queries/cursosQuery.js');
 const docentesQuery = require('../Queries/docentesQuery.js');
 const aulasQuery = require('../Queries/aulasQuery.js');
+const matriculasQuery = require('../Queries/matriculasQuery.js');
 
 async function listarCursos(db) {
     return cursosQuery.listarCursos(db);
@@ -33,6 +34,8 @@ async function altaCurso(db, datos) {
     
     const aula = await aulasQuery.obtenerAula(db, datos.id_aula);
     const docente = await docentesQuery.obtenerDocente(db, datos.id_docente);
+    console.log('Aula obtenida:', aula.activo);
+    console.log('Docente obtenido:', docente.activo);
 
     if (!aula || !docente) {
         const error = new Error('Indica un rango de fechas válido.');
@@ -40,7 +43,7 @@ async function altaCurso(db, datos) {
         throw error;
     }
 
-    if (!docente.activo || !aula.activo) {
+    if (!docente.activo || !aula.estado) {  //es aula.estado, no aula.activo
         const error = new Error('El docente o el aula no están activos.');
         error.statusCode = 400;
         throw error;
@@ -163,6 +166,15 @@ async function detallesCurso(db, idCurso) {
 }
 
 async function bajaCurso(db, idCurso) {
+    const matriculasActivas = await matriculasQuery.contarMatriculasPorCurso(db, idCurso);
+    if (Number(matriculasActivas) > 0) {
+        const error = new Error(
+            'No se puede dar de baja el curso porque tiene alumnos matriculados activos.'
+        );
+        error.statusCode = 409;
+        throw error;
+    }
+
     return cursosQuery.bajaCurso(db, idCurso);
 }
 

@@ -19,6 +19,9 @@ function mostrarCursoEnLista(curso) {
     img.src = "../img/icons/caret-right-square.svg";
     img.alt = `Imagen del curso ${curso.nombre}`;
 
+    const plazasOcupadas = document.createElement('p');
+    plazasOcupadas.textContent = `Plazas ocupadas: ${curso.plazasOcupadas} de ${curso.maxPlazas}`;
+
     botonDetalles.type = 'button';
     botonDetalles.textContent = curso.nombre;
     botonDetalles.addEventListener('click', () => {
@@ -33,7 +36,7 @@ function mostrarCursoEnLista(curso) {
             window.matricularUsuario(curso.id);
     });
 
-    elemento.append(img, botonDetalles, botonMatricula);
+    elemento.append(img, botonDetalles, plazasOcupadas, botonMatricula);
     cursoContainer.append(elemento);
 }
 

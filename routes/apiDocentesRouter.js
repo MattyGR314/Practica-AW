@@ -1,8 +1,8 @@
 const express = require('express');
 const docentesSA = require('../Servicios/docentesSA.js');
 const responder = require('./responder.js');
-const upload = require('../middleware/apiUpload.js');
-const { requerirAdministradorApi } = require('../middleware/autorizacion.js');
+const upload = require('../public/js/apiUpload.js');
+const { requerirAdministradorApi } = require('../public/js/autorizacion.js');
 
 const router = express.Router();
 

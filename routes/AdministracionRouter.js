@@ -1,7 +1,7 @@
 const express = require('express');
 
 const router = express.Router();
-const { requerirAdministradorPagina } = require('../middleware/autorizacion.js');
+const { requerirAdministradorPagina } = require('../public/js/autorizacion.js');
 
 router.get('/', requerirAdministradorPagina, (req, res) => {
     res.render('Administrador/administracion');

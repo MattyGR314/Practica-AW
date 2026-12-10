@@ -61,10 +61,14 @@ document.querySelectorAll('form[data-api-form]').forEach((form) => {
             const confirmacion = resultado.id
                 ? `${resultado.mensaje}\nCreado con ID: ${resultado.id}`
                 : resultado.mensaje;
-            await window.mostrarPopup(confirmacion);
+            // await window.mostrarPopup(confirmacion);
 
             if (form.dataset.successAction !== 'stay') {
-                window.location.assign(form.dataset.redirectUrl);
+                await window.mostrarPopup(confirmacion,() => 
+                    window.location.assign(form.dataset.redirectUrl));
+            }
+            else{
+                window.mostrarPopup(confirmacion);
             }
         } catch (error) {
             const mensaje = error.message || 'No se pudo completar el alta.';

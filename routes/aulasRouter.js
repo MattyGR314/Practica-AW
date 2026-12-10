@@ -1,5 +1,5 @@
 const express = require('express');
-const { requerirAdministradorPagina } = require('../middleware/autorizacion.js');
+const { requerirAdministradorPagina } = require('../public/js/autorizacion.js');
 
 const router = express.Router();
 

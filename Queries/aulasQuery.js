@@ -44,9 +44,11 @@ async function editarAula(db, id_aula, nombre, edificio, planta, capacidad, equi
 }
 
 async function obtenerAula(db, id) {
+    
     try {
         const sql = 'SELECT * FROM aulas WHERE id_aula = ?';
         const aula = await db.query(sql, [id]);
+        console.log('acitov de aula', aula[0]);
         return aula[0];
     } catch (error) {
         console.error('Error obteniendo aula:', error);

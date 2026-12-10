@@ -4,7 +4,7 @@ const cursosSA = require('../Servicios/cursosSA.js');
 const docentesSA = require('../Servicios/docentesSA.js');
 const matriculasSA = require('../Servicios/matriculasSA.js');
 const usuariosSA = require('../Servicios/usuariosSA.js');
-const { requerirAdministradorApi } = require('../middleware/autorizacion.js');
+const { requerirAdministradorApi } = require('../public/js/autorizacion.js');
 
 const router = express.Router();
 

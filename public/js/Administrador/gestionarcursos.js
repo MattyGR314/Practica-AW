@@ -53,6 +53,9 @@ function mostrarCursoEnLista(curso) {
     const plazas = document.createElement('p');
     plazas.textContent = `Número máximo de plazas: ${curso.maxPlazas}`;
     divinfo.append(plazas);
+    const plazasOcupadas = document.createElement('p');
+    plazasOcupadas.textContent = `Plazas ocupadas: ${curso.plazasOcupadas}`;
+    divinfo.append(plazasOcupadas);
     const estado = document.createElement('p');
     estado.textContent = `Estado: ${curso.estado}`;
     divinfo.append(estado);
